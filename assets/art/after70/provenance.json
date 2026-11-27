@@ -58,7 +58,7 @@
       ],
       "prompt": "Use case: illustration-story. Asset type: one transparent portrait sprite CGUS10 for CLANNAD remake. Original CGUS10 is identity, age, expression, costume, pose and visible-crop authority. Redraw five-year-old Ushio Okazaki, unmistakably a small young child: short straight chestnut-brown bob with coherent crown roots and layered fringe, warm brown/amber eyes, two small white hair ribbons behind ears. Original quiet front-facing pose with a slight gentle head angle, OPEN eyes, tiny CLOSED neutral mouth, faint cheek warmth, no smile/sweat/tears. Preserve original navy soft sailor outfit, wide white collar with blue double piping, light blue-white hanging necktie, short softly puffed sleeves and exact visible upper torso/upper arms crop. No visible hands added if below the source crop. Refine coherent child skull/ears/short neck/shoulders and gentle moderate anime facial proportions; keep childlike face and small shoulders, no adult anatomy, doll eyes or exaggerated pointy chin. Hair with large and medium connected locks and restrained soft highlights, no dense bright comb-lines/oily shine. Matte soft cloth, clean expressive linework and polished hand-painted anime shading. Gentle neutral diffuse light, no golden sunset or blue nighttime cast. Clean truly transparent RGBA, no background, floor shadow, text/UI/collage or extra objects. Portrait3:4 head-to-lower-torso framing, whole crown and ribbons visible, no hat, backpack or extra gestures. Actual child-size on screen will be set by source alpha bounds in code, do not mimic adult proportions.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e4adf5f4-a762-4112-b8eb-27a8dee3ba62.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e4adf5f4-a762-4112-b8eb-27a8dee3ba62.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/cgus10/cgus10.png",
@@ -98,7 +98,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 painted anime background BG101A. Image1 selected current BG101 is same-place EDIT TARGET; image2 ORIGINAL BG101A is exact empty-bakery authority. Change ONLY bakery bread display to original EMPTY: remove every loaf, roll, pastry, bread basket and bread tray contents from all visible long display shelves behind glass, leaving clean bare wooden shelves. Keep original canned/jar goods and drink fridge stock; do not empty drinks. Preserve exact selected exterior street/camera/wide composition, cream walls/redbrick facade, orange-white striped awning, glass sliding door/window frame/reflections, yellow crate, green summer trees/neighbor roofs/power lines and blue sky with clouds, daytime light and painted detail. No new people, closure sign, shutters, clutter, car/bike, different trees or weather. The shop is unlocked and empty of bread as source, not boarded up. Same opaque16:9 PNG, no UI/text/collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b0a2549e-6906-48db-9e61-d4d2c74976ad.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b0a2549e-6906-48db-9e61-d4d2c74976ad.png",
       "reference_inputs": [
         {
           "path": "assets/art/after40/BG101.png",
@@ -140,7 +140,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 painted anime background BG107A. Image1 selected current BG107 is same-room edit target, image2 ORIGINAL BG107A is exact EMPTY bakery authority. Remove all bread/loaves/pastries/bags, all wicker bread baskets and serving trays, and the customer tray/tongs rack at left that is absent in original A. All long wooden wall/window shelves and foreground tiered wooden display remain completely BARE; retain integral metal display structure/wire basket and yellow crate below. Keep fridge stocked with milk/drinks/jars and preserve original two small bread festival posters. Preserve chosen same camera/wide composition, orange-white awning/window frames/reflections, green summer trees/blue sky outside, cream wall panels/pipes, brick sill, floor, wood shelving/front table and daytime lighting/painted details. No people, new closure sign, shutters, extra furniture/food, nighttime or different room. Same opaque16:9 PNG, no UI/collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-61aac682-a19b-446f-af28-de3fbe95a047.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-61aac682-a19b-446f-af28-de3fbe95a047.png",
       "reference_inputs": [
         {
           "path": "assets/art/after37/BG107.png",
@@ -182,7 +182,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset type: one opaque16:9 painted anime room background BG102N2. Image1 selected current lights-on BG102N1 is same-room EDIT TARGET, image2 ORIGINAL BG102N2 is exact LIGHTS-OFF NIGHT authority. Change ONLY lighting: all room and kitchen electric lights OFF; original soft deep blue night ambient through closed left shoji/frosted window, dark blue visible kitchen window. Clearly night, dim but all same furniture still readable; remove every warm-white lamp glow, warm orange floor reflection and bright day patch, not pitch-black. Preserve selected camera/room/TV cabinet/DVD clock, floor fan, woven sliding panel/open kitchen doorway/fridge/upper cabinets/table/chairs/sink/towels/basin, right wheeled cabinet/phone/framed photo/plant/books/gourd and foreground low table/tatami, unchanged painting/object positions. TV screen remains OFF, no people/child/sleeping figures/bedding, moon object, starry-sky view, added lights, candles, props/text/UI/collage. Same opaque16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a09ed15f-baa9-45b0-9fc1-4dfbe5862857.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a09ed15f-baa9-45b0-9fc1-4dfbe5862857.png",
       "reference_inputs": [
         {
           "path": "assets/art/after59/BG102N1.png",
@@ -224,7 +224,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset type: one opaque16:9 painted anime room background BG144DH. Image1 selected new BG144D is same-room EDIT TARGET. Image2 ORIGINAL BG144DH is exact BRIGHT MORNING sunlight variant authority. Change ONLY light: original stronger, soft pale morning sunlight, brilliant diffused left sliding glass, clearly stronger diagonal light across right plaster wall/furniture/tatami, softly washed sunlit colors as original H. Keep curtain tied OPEN, mint floor fan at extreme lower-left, original NO-DANGO TV top, all exact same selected furniture/camera/wide framing/wood/tatami/table/striped cushion/pink bolster/phone/basket/books/CRT cabinet/tall drawers/wicker ornament/vases/plant/dog/pink lampshade. Lamp stays OFF. No people, bags/clothes/alarm clock, new dango, heater, new objects, different room or golden sunset. No composition or object changes. Same opaque16:9 PNG, no UI/text/collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc28e6cb-bd5c-4107-8152-096e5900266f.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dc28e6cb-bd5c-4107-8152-096e5900266f.png",
       "reference_inputs": [
         {
           "path": "assets/art/after69/BG144D.png",
@@ -268,7 +268,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS12 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus12 is exact expression authority. Change ONLY face expression: OPEN warm brown eyes with the original slightly concerned questioning brows and tiny CLOSED subdued mouth, gently uncertain rather than smiling; no tears. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5675a139-3812-4fc7-86ea-838120075132.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5675a139-3812-4fc7-86ea-838120075132.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -315,7 +315,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS15 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus15 is exact expression authority. Change ONLY face expression: Original worried face about to cry: OPEN brown eyes with subtly lowered upper lids, inner brows raised into a sad arc and tiny CLOSED wavering/downturned mouth; eyes moist but NO falling tears or new sweat. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c1ae70ee-7be7-481c-a2b3-f9cea26b6041.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c1ae70ee-7be7-481c-a2b3-f9cea26b6041.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -362,7 +362,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: one transparent child portrait CGUS10HR for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET. Image2 ORIGINAL cgus10hr is exact hat/backpack authority. Add ONLY original white sailor sun hat with blue-violet band/brim and fine white horizontal stripes, and the two original muted salmon-pink backpack shoulder straps over the navy outfit on both sides. Hat must sit naturally on the SAME head, covering original upper crown as source; no zoom, head/face/body shift, new hat shape or adult proportions. Backpack body stays hidden behind her as original, no backpack in front or additional luggage/hand gesture. Keep exact selected five-year-old Ushio identity and OPEN brown eyes/tiny CLOSED calm neutral mouth, skull/ear/short neck/shoulder geometry, bob/fringe/white side ribbons, navy soft sailor outfit/white-blue collar/light tie/short puff sleeves, crop/camera/scale, matte painting and neutral diffuse light. H/R are source hat/backpack, not zoom. Same portrait3:4 clean transparent PNG. No hands, extra limbs, scenery/text/UI/collage or invented objects.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cc6bfc72-00f4-4b29-b211-878af317cdd6.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-cc6bfc72-00f4-4b29-b211-878af317cdd6.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -409,7 +409,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS16 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus16 is exact expression authority. Change ONLY face expression: Original tearful restrained-crying face: lowered half-lidded/downcast brown eyes, raised inner sad brows and tiny CLOSED wavering mouth, small clear tears gathered at both lower outer eye corners as source. No open sobbing mouth or long tear streams. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-625b2918-e1a4-4c7d-9c7d-86de5c703c6b.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-625b2918-e1a4-4c7d-9c7d-86de5c703c6b.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -456,7 +456,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS18 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus18 is exact expression authority. Change ONLY face expression: Original OPEN brown eyes, mildly intent brows and small round OPEN o-shaped speaking/effort mouth with dark interior and soft pink. No adult anger or extra pushing hands. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3ccbcf8b-dd5b-4f78-804b-05e3bed3a770.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3ccbcf8b-dd5b-4f78-804b-05e3bed3a770.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -503,7 +503,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS19 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus19 is exact expression authority. Change ONLY face expression: Original OPEN bright brown eyes, relaxed gentle brows and tiny CLOSED soft content smile, faint cheek warmth. No broad grin/teeth or closed eyes. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dd6d3b7a-27d8-47d2-9cd9-258e0b2ae11e.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-dd6d3b7a-27d8-47d2-9cd9-258e0b2ae11e.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -550,7 +550,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: transparent child portrait CGUS23 for CLANNAD. Image1 selected new CGUS10 is EDIT TARGET, image2 ORIGINAL cgus23 is exact expression authority. Change ONLY face expression: Original OPEN brown eyes and mildly worried brows, tiny narrow OPEN uncertain mouth with a little soft pink. Original fatigued/hesitant expression, not smiling; no invented sweat/heat symbols or tears. Keep the identical five-year-old Ushio identity/age, skull/ears/short neck/shoulders, child body/pose/camera/scale and head-to-lower-torso crop. Preserve exact short chestnut bob/connected crown roots/fringe/white side ribbons, navy soft sailor outfit/white collar and blue double piping/light blue-white tie/short puff sleeves, all folds, matte painted anime rendering and gentle neutral diffuse light. Keep hands outside original crop, no hat/backpack/props/background/UI/collage or new gesture/extra limbs. Do not alter hair, costume, body or drawing outside face, do not add anything absent in original expression. Same portrait3:4 transparent PNG/clean alpha.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-730c5767-5cfd-4661-972a-e1317036ea66.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-730c5767-5cfd-4661-972a-e1317036ea66.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -597,7 +597,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: one transparent child portrait CGUS12HR for CLANNAD. Image1 selected CGUS10HR is EDIT TARGET, image2 ORIGINAL cgus12hr is exact expression authority. Change ONLY face expression: OPEN warm brown eyes with the original slightly concerned questioning brows and tiny CLOSED subdued mouth, gently uncertain rather than smiling; no tears. Preserve the exact selected original white-blue sailor sun hat and every band/stripe/brim edge, two muted pink backpack straps and hidden backpack body, identical five-year-old Ushio identity/age/skull/ears/short neck/shoulders, bob/fringe/white ribbons, navy soft sailor outfit/white-blue collar/light tie/short puff sleeves, pose/camera/scale and head-to-lower-torso crop. Same matte painted anime rendering/neutral diffuse light and clean transparent alpha. No changes outside face, no hands/extra limbs/new gestures, props/scenery/text/UI/collage. H/R means hat/backpack, not zoom. Same portrait3:4 transparent PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-660ccf0d-8f78-4d7d-8b05-c26e3a8a3fc3.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-660ccf0d-8f78-4d7d-8b05-c26e3a8a3fc3.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10HR.png",
@@ -644,7 +644,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: one transparent child portrait CGUS15HR for CLANNAD. Image1 selected CGUS10HR is EDIT TARGET, image2 ORIGINAL cgus15hr is exact expression authority. Change ONLY face expression: Original worried face about to cry: OPEN brown eyes with subtly lowered upper lids, inner brows raised into a sad arc and tiny CLOSED wavering/downturned mouth; eyes moist but NO falling tears or new sweat. Preserve the exact selected original white-blue sailor sun hat and every band/stripe/brim edge, two muted pink backpack straps and hidden backpack body, identical five-year-old Ushio identity/age/skull/ears/short neck/shoulders, bob/fringe/white ribbons, navy soft sailor outfit/white-blue collar/light tie/short puff sleeves, pose/camera/scale and head-to-lower-torso crop. Same matte painted anime rendering/neutral diffuse light and clean transparent alpha. No changes outside face, no hands/extra limbs/new gestures, props/scenery/text/UI/collage. H/R means hat/backpack, not zoom. Same portrait3:4 transparent PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-553fda65-7f7d-4179-b931-efb2745cf127.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-553fda65-7f7d-4179-b931-efb2745cf127.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10HR.png",
@@ -691,7 +691,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: one transparent child portrait CGUS19HR for CLANNAD. Image1 selected CGUS10HR is EDIT TARGET, image2 ORIGINAL cgus19hr is exact expression authority. Change ONLY face expression: Original OPEN bright brown eyes, relaxed gentle brows and tiny CLOSED soft content smile, faint cheek warmth. No broad grin/teeth or closed eyes. Preserve the exact selected original white-blue sailor sun hat and every band/stripe/brim edge, two muted pink backpack straps and hidden backpack body, identical five-year-old Ushio identity/age/skull/ears/short neck/shoulders, bob/fringe/white ribbons, navy soft sailor outfit/white-blue collar/light tie/short puff sleeves, pose/camera/scale and head-to-lower-torso crop. Same matte painted anime rendering/neutral diffuse light and clean transparent alpha. No changes outside face, no hands/extra limbs/new gestures, props/scenery/text/UI/collage. H/R means hat/backpack, not zoom. Same portrait3:4 transparent PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b606df4e-7289-4868-877c-431865eabd6c.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b606df4e-7289-4868-877c-431865eabd6c.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10HR.png",

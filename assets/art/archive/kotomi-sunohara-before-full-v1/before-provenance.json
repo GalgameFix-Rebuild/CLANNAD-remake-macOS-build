@@ -11,7 +11,7 @@
     "generator": "built-in image_gen",
     "prompt": "Contemporary premium Japanese anime visual novel character art with refined fine linework, natural modern face and eye proportions, coherent soft cel/painterly shading, carefully drawn hands and fabric. Redraw the original rather than upscale or trace old glossy oversized eyes. A single upper-body/bust sprite on a genuinely transparent alpha background. Preserve the original full-canvas framing: head completely inside frame with a little top margin, torso cropped at the lower edge, no full-body pose, centered silhouette and generous transparent margins. No text, logo, scene background, checkerboard or shadows outside the silhouette. Keep the person fully clothed, nonsexual, and recognizable from the supplied original. This is Youhei Sunohara: a male Japanese high-school student with sandy/blond layered chin-length hair, long asymmetric bangs, blue eyes, friendly slightly self-satisfied smile. Wear exactly the original casual WHITE BUTTON-UP SHIRT with very fine lavender/blue vertical pinstripes, relaxed open collar and rolled? NO rolled sleeves: long original sleeves. Preserve the original relaxed angled shoulders and arm extending down to screen left. Do not feminize him, change his outfit, add jewelry, ties, jackets or accessories. This will be the continuity master for all his following expression variants.",
     "reference": "reference/original/images/cgsh10b/cgsh10b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1a91fa2a-6893-46fc-beac-5036793cf621.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1a91fa2a-6893-46fc-beac-5036793cf621.png",
     "opaque_bounds": [
       122,
       32,
@@ -33,8 +33,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, shirt, pinstripes, lighting, drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: eyes closed into joyful arcs, soft cheerful smile. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh11b/cgsh11b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b77204f4-83de-48d0-9f2c-733f3f6ae9a7.png",
+    "reference": "reference/original/images/cgsh11b/cgsh11b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-b77204f4-83de-48d0-9f2c-733f3f6ae9a7.png",
     "opaque_bounds": [
       119,
       36,
@@ -43,7 +43,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh11b/cgsh11b.png"
+      "reference/original/images/cgsh11b/cgsh11b.png"
     ]
   },
   {
@@ -57,8 +57,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, shirt, pinstripes, lighting, drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: half-lidded blue eyes, smug sly closed-mouth smile. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh13b/cgsh13b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-5e4778c7-3273-42d8-ab36-9cadbb599283.png",
+    "reference": "reference/original/images/cgsh13b/cgsh13b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-5e4778c7-3273-42d8-ab36-9cadbb599283.png",
     "opaque_bounds": [
       121,
       31,
@@ -67,7 +67,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh13b/cgsh13b.png"
+      "reference/original/images/cgsh13b/cgsh13b.png"
     ]
   },
   {
@@ -81,8 +81,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, shirt, pinstripes, lighting, drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: skeptical half-lidded blue eyes, slightly displeased neutral mouth. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh15b/cgsh15b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-061bfae5-959a-4f2e-b155-5ec7bb04c1e7.png",
+    "reference": "reference/original/images/cgsh15b/cgsh15b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-061bfae5-959a-4f2e-b155-5ec7bb04c1e7.png",
     "opaque_bounds": [
       118,
       32,
@@ -91,7 +91,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh15b/cgsh15b.png"
+      "reference/original/images/cgsh15b/cgsh15b.png"
     ]
   },
   {
@@ -105,8 +105,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, shirt, pinstripes, lighting, drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: eyes closed, worried brows and wavy pouting mouth. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh16b/cgsh16b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0bdee835-2dc8-41df-b35a-06a64cb79377.png",
+    "reference": "reference/original/images/cgsh16b/cgsh16b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0bdee835-2dc8-41df-b35a-06a64cb79377.png",
     "opaque_bounds": [
       119,
       27,
@@ -115,7 +115,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh16b/cgsh16b.png"
+      "reference/original/images/cgsh16b/cgsh16b.png"
     ]
   },
   {
@@ -129,8 +129,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: angry energetic shout, open mouth and lowered brows. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh17b/cgsh17b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e5423fda-2d6e-4b73-90b4-d957c7faccb1.png",
+    "reference": "reference/original/images/cgsh17b/cgsh17b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e5423fda-2d6e-4b73-90b4-d957c7faccb1.png",
     "opaque_bounds": [
       119,
       25,
@@ -139,7 +139,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh17b/cgsh17b.png"
+      "reference/original/images/cgsh17b/cgsh17b.png"
     ]
   },
   {
@@ -153,8 +153,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: half-lidded blue eyes and round open speaking mouth. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh18b/cgsh18b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-306b80c9-5100-4db6-8a22-89c541dbc81e.png",
+    "reference": "reference/original/images/cgsh18b/cgsh18b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-306b80c9-5100-4db6-8a22-89c541dbc81e.png",
     "opaque_bounds": [
       121,
       23,
@@ -163,7 +163,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh18b/cgsh18b.png"
+      "reference/original/images/cgsh18b/cgsh18b.png"
     ]
   },
   {
@@ -177,8 +177,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: comic furious shock, tiny pupils, glaring raised eyes and gritted teeth. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh23b/cgsh23b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1618321a-6656-442a-9dad-894ff47da1b4.png",
+    "reference": "reference/original/images/cgsh23b/cgsh23b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1618321a-6656-442a-9dad-894ff47da1b4.png",
     "opaque_bounds": [
       121,
       28,
@@ -187,7 +187,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh23b/cgsh23b.png"
+      "reference/original/images/cgsh23b/cgsh23b.png"
     ]
   },
   {
@@ -201,8 +201,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: eyes closed with awkward embarrassed smile and a single sweat drop. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh24b/cgsh24b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-ab811a67-2e72-40d1-bcd3-d3820208f563.png",
+    "reference": "reference/original/images/cgsh24b/cgsh24b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-ab811a67-2e72-40d1-bcd3-d3820208f563.png",
     "opaque_bounds": [
       122,
       32,
@@ -211,7 +211,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh24b/cgsh24b.png"
+      "reference/original/images/cgsh24b/cgsh24b.png"
     ]
   },
   {
@@ -225,8 +225,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: eyes closed with wavy unhappy pout and two comic streams of tears. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh26b/cgsh26b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-007e83b0-c2b2-4c5f-aa01-a170619a5b66.png",
+    "reference": "reference/original/images/cgsh26b/cgsh26b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-007e83b0-c2b2-4c5f-aa01-a170619a5b66.png",
     "opaque_bounds": [
       119,
       28,
@@ -235,7 +235,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh26b/cgsh26b.png"
+      "reference/original/images/cgsh26b/cgsh26b.png"
     ]
   },
   {
@@ -249,8 +249,8 @@
     "alpha": true,
     "generator": "built-in image_gen",
     "prompt": "Edit image 1, our modern Sunohara continuity master, into ONE expression variant. Preserve EXACTLY the same male identity, head size, hair silhouette, torso position, white pinstripe shirt, lighting, modern drawing style, full canvas and alpha transparency. Image 2 is the ORIGINAL expression reference only: match its facial acting: wide blue eyes, startled open mouth and raised eyebrows. Only alter the face and eyebrows as needed, no change of composition, crop, shoulders or clothing. Keep full head inside frame and torso cropped at bottom. No background, text, checkerboard or decorative shapes. Genuine transparent alpha PNG.",
-    "reference": "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh27b/cgsh27b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cc3b2aed-bbb8-4101-a90b-d7ff1fbf50bd.png",
+    "reference": "reference/original/images/cgsh27b/cgsh27b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cc3b2aed-bbb8-4101-a90b-d7ff1fbf50bd.png",
     "opaque_bounds": [
       119,
       25,
@@ -259,7 +259,7 @@
     ],
     "references": [
       "assets/art/chapter-one/CGSH10B.png",
-      "/home/lrxin/Downloads/CLANNAD/clannad-remake/reference/original/images/cgsh27b/cgsh27b.png"
+      "reference/original/images/cgsh27b/cgsh27b.png"
     ]
   },
   {
@@ -270,7 +270,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh10/cgsh10.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f2c05edb-f67e-4c70-a085-a1b5d32b6af7.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-f2c05edb-f67e-4c70-a085-a1b5d32b6af7.png",
     "output": "assets/art/chapter-two/CGSH10.png",
     "generator": "built-in image_gen",
     "size": [
@@ -294,7 +294,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh12/cgsh12.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a90d642a-07d4-4511-8113-2c01094c6adc.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a90d642a-07d4-4511-8113-2c01094c6adc.png",
     "output": "assets/art/chapter-two/CGSH12.png",
     "generator": "built-in image_gen",
     "size": [
@@ -318,7 +318,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh12b/cgsh12b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-21ba3b7a-633b-4ff8-9d4e-1c072a6df5f2.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-21ba3b7a-633b-4ff8-9d4e-1c072a6df5f2.png",
     "output": "assets/art/chapter-two/CGSH12B.png",
     "generator": "built-in image_gen",
     "size": [
@@ -342,7 +342,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh13/cgsh13.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a67f736b-f1f2-45da-b756-a2544d32d809.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-a67f736b-f1f2-45da-b756-a2544d32d809.png",
     "output": "assets/art/chapter-two/CGSH13.png",
     "generator": "built-in image_gen",
     "size": [
@@ -366,7 +366,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh14/cgsh14.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6c5cf029-0c3b-4b11-b53e-158965753dfc.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-6c5cf029-0c3b-4b11-b53e-158965753dfc.png",
     "output": "assets/art/chapter-two/CGSH14.png",
     "generator": "built-in image_gen",
     "size": [
@@ -390,7 +390,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh14b/cgsh14b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-616a5af0-a55d-4b38-8f7d-1ed70f14c912.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-616a5af0-a55d-4b38-8f7d-1ed70f14c912.png",
     "output": "assets/art/chapter-two/CGSH14B.png",
     "generator": "built-in image_gen",
     "size": [
@@ -414,7 +414,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh15/cgsh15.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ce95755-d78a-412e-a96b-04ff706b36ba.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ce95755-d78a-412e-a96b-04ff706b36ba.png",
     "output": "assets/art/chapter-two/CGSH15.png",
     "generator": "built-in image_gen",
     "size": [
@@ -438,7 +438,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh16/cgsh16.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e975db10-bbdb-4731-8529-8098f7ecfb37.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e975db10-bbdb-4731-8529-8098f7ecfb37.png",
     "output": "assets/art/chapter-two/CGSH16.png",
     "generator": "built-in image_gen",
     "size": [
@@ -462,7 +462,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh17/cgsh17.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ecf9c74-00f1-4e1e-bd19-69b9b330dda0.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9ecf9c74-00f1-4e1e-bd19-69b9b330dda0.png",
     "output": "assets/art/chapter-two/CGSH17.png",
     "generator": "built-in image_gen",
     "size": [
@@ -486,7 +486,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh18/cgsh18.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c8661953-e37a-4d1f-9577-779f3c0c28f4.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c8661953-e37a-4d1f-9577-779f3c0c28f4.png",
     "output": "assets/art/chapter-two/CGSH18.png",
     "generator": "built-in image_gen",
     "size": [
@@ -510,7 +510,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh19/cgsh19.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-679433dd-8dff-4050-9220-ce8affda6ce9.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-679433dd-8dff-4050-9220-ce8affda6ce9.png",
     "output": "assets/art/chapter-two/CGSH19.png",
     "generator": "built-in image_gen",
     "size": [
@@ -534,7 +534,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh20/cgsh20.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4cfcf7a4-3ffd-4bf0-821f-b952f4f9910a.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4cfcf7a4-3ffd-4bf0-821f-b952f4f9910a.png",
     "output": "assets/art/chapter-two/CGSH20.png",
     "generator": "built-in image_gen",
     "size": [
@@ -558,7 +558,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh20b/cgsh20b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0038eb55-9a41-4f4c-aef7-4f35c6c416d4.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-0038eb55-9a41-4f4c-aef7-4f35c6c416d4.png",
     "output": "assets/art/chapter-two/CGSH20B.png",
     "generator": "built-in image_gen",
     "size": [
@@ -582,7 +582,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh21b/cgsh21b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-26d140ed-da59-4a8a-89e1-6f3f5973117d.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-26d140ed-da59-4a8a-89e1-6f3f5973117d.png",
     "output": "assets/art/chapter-two/CGSH21B.png",
     "generator": "built-in image_gen",
     "size": [
@@ -606,7 +606,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh22/cgsh22.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1f864bcb-bf3c-4c6b-aa5f-b5dd8f344fae.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-1f864bcb-bf3c-4c6b-aa5f-b5dd8f344fae.png",
     "output": "assets/art/chapter-two/CGSH22.png",
     "generator": "built-in image_gen",
     "size": [
@@ -630,7 +630,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh23/cgsh23.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-128ef67c-06ab-44d2-b15a-4b2825c4fb55.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-128ef67c-06ab-44d2-b15a-4b2825c4fb55.png",
     "output": "assets/art/chapter-two/CGSH23.png",
     "generator": "built-in image_gen",
     "size": [
@@ -654,7 +654,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh24/cgsh24.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-14ebd417-9bef-411f-8212-85cea7fdd53b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-14ebd417-9bef-411f-8212-85cea7fdd53b.png",
     "output": "assets/art/chapter-two/CGSH24.png",
     "generator": "built-in image_gen",
     "size": [
@@ -678,7 +678,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh25/cgsh25.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-40d72f21-dbd4-4220-9732-5da964558de0.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-40d72f21-dbd4-4220-9732-5da964558de0.png",
     "output": "assets/art/chapter-two/CGSH25.png",
     "generator": "built-in image_gen",
     "size": [
@@ -702,7 +702,7 @@
       "assets/art/chapter-one/CGSH10B.png"
     ],
     "reference": "reference/original/images/cgsh25b/cgsh25b.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cd287d87-26f8-4788-aacb-ca8b655c15e3.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-cd287d87-26f8-4788-aacb-ca8b655c15e3.png",
     "output": "assets/art/chapter-two/CGSH25B.png",
     "generator": "built-in image_gen",
     "size": [
@@ -726,7 +726,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh26/cgsh26.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-57364497-e85d-4e51-b33f-b55286e1eaa5.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-57364497-e85d-4e51-b33f-b55286e1eaa5.png",
     "output": "assets/art/chapter-two/CGSH26.png",
     "generator": "built-in image_gen",
     "size": [
@@ -750,7 +750,7 @@
       "assets/art/chapter-two/CGSH10.png"
     ],
     "reference": "reference/original/images/cgsh27/cgsh27.png",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-20dbdc5a-f4cd-4d2c-bb93-978c21cde89d.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-20dbdc5a-f4cd-4d2c-bb93-978c21cde89d.png",
     "output": "assets/art/chapter-two/CGSH27.png",
     "generator": "built-in image_gen",
     "size": [
@@ -777,7 +777,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT10A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9c61af5e-d27a-454b-b79c-c7236c039966.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9c61af5e-d27a-454b-b79c-c7236c039966.png",
     "size": [
       1448,
       1086
@@ -807,7 +807,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGSH30.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-20c8a399-92b3-4f61-9246-a3597d75c052.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-20c8a399-92b3-4f61-9246-a3597d75c052.png",
     "size": [
       1448,
       1086
@@ -837,7 +837,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT10B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-df972f00-5790-45c1-ae97-e8a13c65038a.png",
+    "generated_source": "~/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-df972f00-5790-45c1-ae97-e8a13c65038a.png",
     "size": [
       1448,
       1086
@@ -876,7 +876,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT11A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-455ca44b-d27b-4df5-af68-e2e18a7ed695.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-455ca44b-d27b-4df5-af68-e2e18a7ed695.png",
     "size": [
       1448,
       1086
@@ -906,7 +906,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT11B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-38ca5134-b822-4fb1-ba8a-d486cedd5630.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-38ca5134-b822-4fb1-ba8a-d486cedd5630.png",
     "size": [
       1448,
       1086
@@ -936,7 +936,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT12A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-80a60252-5ed3-4b87-86b6-86ab3a80d8b8.png",
+    "generated_source": "~/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-80a60252-5ed3-4b87-86b6-86ab3a80d8b8.png",
     "size": [
       1448,
       1086
@@ -975,7 +975,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT12B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9872ccc8-b71a-4d53-9e8a-da9a49dadbef.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9872ccc8-b71a-4d53-9e8a-da9a49dadbef.png",
     "size": [
       1448,
       1086
@@ -1005,7 +1005,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT14A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9f7f1020-246b-483e-b3c8-ddc337ca96ae.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-9f7f1020-246b-483e-b3c8-ddc337ca96ae.png",
     "size": [
       1448,
       1086
@@ -1035,7 +1035,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT15A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-faa1b27d-4a65-4f3c-b221-caaa2cdbf201.png",
+    "generated_source": "~/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-faa1b27d-4a65-4f3c-b221-caaa2cdbf201.png",
     "size": [
       1448,
       1086
@@ -1074,7 +1074,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT15B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-255234c4-ac97-4ff1-92d9-40b1aa9f13f7.png",
+    "generated_source": "~/.codex/generated_images/01a1dcb9-3fcf-7990-aaa7-ddd625820ed2/exec-255234c4-ac97-4ff1-92d9-40b1aa9f13f7.png",
     "size": [
       1448,
       1086
@@ -1113,7 +1113,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT16B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-10720b8a-3ca8-4be8-b106-b81d85b58163.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-10720b8a-3ca8-4be8-b106-b81d85b58163.png",
     "size": [
       1448,
       1086
@@ -1143,7 +1143,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT18A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4018aa7a-a380-4f2d-b129-73e440023292.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-4018aa7a-a380-4f2d-b129-73e440023292.png",
     "size": [
       1448,
       1086
@@ -1173,7 +1173,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT19A.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2d1ed027-4d66-416a-954c-41ffc269114b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2d1ed027-4d66-416a-954c-41ffc269114b.png",
     "size": [
       1448,
       1086
@@ -1203,7 +1203,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT19B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e63545cd-be3c-4bc3-a524-bb8587d787b3.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-e63545cd-be3c-4bc3-a524-bb8587d787b3.png",
     "size": [
       1448,
       1086
@@ -1233,7 +1233,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGKT21B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-04574cb6-5177-4af7-81b7-e0e7f0448cf2.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-04574cb6-5177-4af7-81b7-e0e7f0448cf2.png",
     "size": [
       1448,
       1086
@@ -1263,7 +1263,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGSH11.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2629db24-3f19-468b-818c-2a9bf07ec18c.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2629db24-3f19-468b-818c-2a9bf07ec18c.png",
     "size": [
       1448,
       1086
@@ -1293,7 +1293,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGSH21.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c18109a2-1eca-41da-b920-df42bcae1c5b.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-c18109a2-1eca-41da-b920-df42bcae1c5b.png",
     "size": [
       1448,
       1086
@@ -1323,7 +1323,7 @@
     "alpha": true,
     "output": "assets/art/april16-18/CGSH22B.png",
     "generator": "built-in image_gen",
-    "generated_source": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-81a5f25e-7c3e-4bb6-b2ff-a5e0a43ea817.png",
+    "generated_source": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-81a5f25e-7c3e-4bb6-b2ff-a5e0a43ea817.png",
     "size": [
       1448,
       1086

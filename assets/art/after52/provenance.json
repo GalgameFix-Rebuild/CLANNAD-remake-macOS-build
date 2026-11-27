@@ -22,7 +22,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one opaque widescreen16:9 CLANNAD game background BG144A, same summer apartment room with TWO stacked dango.\nImage1 is the adopted exact camera/layout/rendering mother. Image2 is original BG144A and authoritative for the two plush arrangement and daytime props. Preserve Image1 framing, geometry, windows and right-tied lavender curtain, mint-green floor fan at lower-left, low wooden table and striped cushion, low shelf with telephone/toiletries/books, CRT and its cabinet, tall chest, pink rolled bedding and decorative lamp/wicker pieces. Keep summer daytime light and existing shadows. The required change is to add the original small warm orange/yellow dango plush sitting directly atop the existing pale-green dango on the TV. Both have the original two simple vertical dark eyes, coherent flattened contact and soft fabric, correct original proportions, total exactly two. Do not remove or relocate the existing green plush, fan or furniture. Match Image1 polished painted anime scenery. Empty room with no people, no text/UI/watermark, no camera zoom. Full opaque16:9 image.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a9c381b-3969-4ca9-a9b9-a4124b2654fe.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a9c381b-3969-4ca9-a9b9-a4124b2654fe.png",
       "reference_inputs": [
         {
           "path": "assets/art/after36/BG144.png",
@@ -64,7 +64,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit / lighting-weather. Asset type: one opaque widescreen16:9 CLANNAD background BG144AN2, summer apartment lights-OFF room, closed curtain, TWO dango and cleared floor.\nImage1 is the adopted exact camera/layout and cool dark rendering mother, already with two stacked dango and no table. Image2 is original BG144AN2 and controls summer fan placement, blue plaid bedding edge and lights-off ambience. Preserve Image1 fully closed lavender curtain, timber beams, phone/toiletries/books shelf, CRT and cabinet, two stacked orange-on-green dango, chest, pink rolled bedding, lamp and wicker ornaments. Keep every furniture position and framing. Add only the original small mint-green electric floor fan at the lower-left beside the curtain, with round grille, coherent blades/neck/base and original scale, shaded in the same cool dark blue ambience. The small visible bedding edge along the bottom uses original muted blue plaid, replacing the mother's peach geometric pattern without spreading over the floor. Floor remains fully cleared of low table and cushion as original night version; no table legs, ghost furniture or extra objects. All room lights, lamp and TV screen stay OFF. Deep cool blue darkness with gently readable shapes, not bright moonbeams or warm electric light. Match polished hand-painted anime scenery. No people, text, UI or watermark. Full opaque16:9 background, same camera and crop.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-91313d1d-6480-4296-b56f-03d84a55577d.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-91313d1d-6480-4296-b56f-03d84a55577d.png",
       "reference_inputs": [
         {
           "path": "assets/art/after47/BG044AN2.png",
@@ -106,13 +106,13 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset type: opaque16:9 CLANNAD game background BG144AY, same summer apartment with two dango and low table at sunset.\nImage1 is the newly prepared exact day room mother with two stacked dango, fan and all furniture. Image2 is original BG144AY, controlling original warm sunset direction and atmosphere. Change only daylight to soft strong warm late-afternoon golden light entering from the left frosted-glass window, with warmer wood, long coherent window light and readable wall shadows as Image2. Keep the exact camera, every furniture position, right-tied lavender curtain, low table and striped cushion, mint fan at lower-left, phone/toiletries shelf, CRT and cabinet, tall chest, pink rolled bedding, wicker ornaments and unlit lamp. Preserve both original dango (orange above pale green) and their proportions/positions. No closed curtain, no extra furniture or objects, no people. Polished detailed anime background matching Image1, opaque full16:9, no text, UI, logos or watermark. Do not change room geometry or canvas crop.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e7ed1acc-c0fe-455f-9e39-eff788f66181.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e7ed1acc-c0fe-455f-9e39-eff788f66181.png",
       "reference_inputs": [
         {
           "path": "assets/art/after52/BG144A.png",
           "role": "New same-camera day mother, preserving both dango and props",
           "sha256": "b4d0dc0dfe13c58c867ee9b5ecabe5da9cffbfe63709d6e9eedf28cf355a052f",
-          "generation_input_path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a9c381b-3969-4ca9-a9b9-a4124b2654fe.png"
+          "generation_input_path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7a9c381b-3969-4ca9-a9b9-a4124b2654fe.png"
         },
         {
           "path": "reference/original/images/BG144AY/BG144AY.png",
@@ -151,7 +151,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD sprite CGSN16A, adult Sanae Furukawa, same arms-down mint summer blouse pose with a worried tiny mouth.\nImage1 is the adopted exact same-pose mint sleeveless blouse mother: keep its head angle, proportions, body, long honey-brown layered hair with two looping ahoge and lavender back bow, collar, pale button placket, bare arms and crop. Image2 original16A controls the target expression only. Match original visibly lifted worried inner brows, open amber-brown eyes with slightly upward hesitant gaze, soft blush and a very tiny rounded nearly closed mouth, distinctly smaller than Image1's open round mouth. Preserve adult character identity, no new smile, no tears or sweat, and no new gesture or hands. Soft neutral diffuse light, clean variable-width outlines, refined soft cel shading and the mother's hair rendering; do not redesign the face or enlarge the eyes. Same4:3 upper-body canvas and exact placement/crop, full hair and bow with clear top margin, no added lower body. Exactly one character on genuine transparent alpha PNG; no background/checkerboard, colored matte fringe, floating specks, text, UI or watermark. New missing variant, leave the adopted source file unchanged.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5221697d-3d58-46d3-8fd7-e54969c1b092.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5221697d-3d58-46d3-8fd7-e54969c1b092.png",
       "reference_inputs": [
         {
           "path": "assets/art/after40/CGSN14A.png",
@@ -198,7 +198,7 @@
       ],
       "prompt": "Use case: identity-preserve. One genuine transparent alpha CLANNAD sprite, CGSN21A, adult Sanae Furukawa.\nImage1 is the exact adopted same-pose mother CGSN14A for body, head geometry, hair, mint sleeveless blouse, pale collar/button placket, bare arms and canvas placement. Image2 is original21A and controls exact eyelid openness, gaze, brows and tiny mouth. Keep the original21A eyes OPEN, almost as tall as the mother, with only subtly lowered upper lids and mildly subdued gaze. Most of each amber iris remains visible, including the characteristic broad vertical eye shape. Do NOT make the lids horizontal, strongly drooping, sleepy or half-closed; the source is gently concerned/pitying, not drowsy. Preserve original raised inner brows, soft blush and a VERY SMALL thin horizontal slightly parted mouth, not a round oval, pout or smile. Follow the source facial shape and eye size without extra beautification. Preserve the exact mother's head tilt, adult identity, long honey-brown hair, two ahoge loops, lavender bow, arms-down pose and mint outfit; change facial expression only. No apron, sleeves, sweat, tears, added hands or props. Clean anime contours, restrained coherent soft cel shading and mother's refined rendering. Broad neutral diffuse light, no baked sunset light. Same4:3 upper-body canvas, scale, crop and full intended hair/bow, no zoom-out or lower body. Exactly one isolated character on true alpha, no background/checkerboard, colored fringe, floating specks, text, UI, logos or watermark. Create new missing21A variant and leave the adopted mother unchanged.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7e59ee99-2917-4c34-8425-78a1bf5e38bf.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-7e59ee99-2917-4c34-8425-78a1bf5e38bf.png",
       "reference_inputs": [
         {
           "path": "assets/art/after40/CGSN14A.png",

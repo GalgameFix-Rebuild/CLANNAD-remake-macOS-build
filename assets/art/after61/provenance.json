@@ -33,7 +33,7 @@
       "people": [],
       "prompt": "Use case: style-transfer. Asset type: one opaque16:9 CLANNAD background BG239. Image1 is authoritative original scene composition, all architecture, props, and daylight; image2 is ONLY refined painted anime style reference, do NOT copy its forest, crane or dirt ground. Faithfully redraw image1 as the now-developed hospital construction site: foreground pale cream metal site gateway with triangular top brace and two open gate wings, left large pale frosted construction information board with faint Japanese text and green tree motifs, paved gray driveway curving around low curb and grass island on right; dense metal scaffolding and diagonal cross braces, dark steel beam deck, brown lower site fence with two small green Japanese direction signs, high central partly wrapped building, small distant treetops and pale blue winter daytime sky. Keep camera, gateway scale/overlaps, original material colors and details. Matte plain asphalt with very subtle random grain, no decorative repeated patterns. Original scaffold clamps/fasteners stay mechanical objects, not people. No people, extra buildings, machinery, snow accumulation, medical interiors or new props. Clean fine painted anime visual novel rendering matching image2 quality. Preserve original geometry and visible signs; widen to16:9 gracefully, one coherent opaque PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6b83dcc0-2811-41a3-a951-67d66fd4f9a0.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6b83dcc0-2811-41a3-a951-67d66fd4f9a0.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/BG239/BG239.png",
@@ -75,7 +75,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: single opaque16:9 CLANNAD room background BG244D. Image1 existing remake room is EDIT TARGET. Image2 original BG244D is authoritative target difference. Change ONLY this: remove the two stacked dango plush toys from above the TV, revealing unobstructed existing wall and TV top like image2. Preserve image1 exact16:9 camera, perspective, winter daylight and pale curtain/sliding glass window, working red-glow heater at far left, tatami, book cabinet/phone/basket/small items, TV and stand, tall chest with lamp/ornaments and flowers, pink patterned bolster cushion and red-white plaid blanket edge at bottom. Dango have been taken away during original Christmas dialogue; no replacement props. No people, dango, Christmas decorations, new lighting or scene redesign. Keep all non-dango pixels/objects as consistent as possible, refined clean painted anime background. Output one opaque16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f3830e59-912a-47dc-9043-24d0e363e002.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f3830e59-912a-47dc-9043-24d0e363e002.png",
       "reference_inputs": [
         {
           "path": "assets/art/after43/BG244A.png",
@@ -119,7 +119,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: single transparent4:3 CLANNAD visual-novel upper-body sprite CGAK13C, Akio Furukawa. Image1 existing remake Akio13 is identity, hair/face rendering, exact body pose/proportions and soft neutral lighting reference. Image2 original13C is AUTHORITATIVE winter outfit and expression. Keep same adult slim male, burgundy layered spiky hair and antenna strand, closed eyes, gently furrowed brows, small tense sideways slightly parted mouth, cigarette held at mouth's left with short soft smoke curl. Replace summer clothing with source dark olive charcoal winter jacket, thick ivory sheepskin collar/lapels, dark gray-brown high turtleneck, original jacket seams/flap chest pocket/buttons and diagonal zipper. Keep source chest/shoulders perspective, connected anatomy and adult proportions; no hands or new gestures. Refined clean painted anime style matching image1, soft neutral even light usable outdoors; no baked sunset/night tint. Preserve cigarettes/smoke exactly as original. Full hair silhouette within transparent canvas with slight margin, crop lower torso only at bottom. True transparent background, no checkerboard, halo, text or props. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
       "reference_inputs": [
         {
           "path": "assets/art/april16-18/CGAK13.png",
@@ -166,7 +166,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD upper-body Nagisa Furukawa sprite CGNG22E. Image1 existing remake10E is EDIT TARGET for exact character identity, hair outline, body/pose, clothing and rendering. Image2 original22E specifies ONLY expression: happy eyes closed into soft upward smiling arcs, rosy cheeks, small gently OPEN smiling mouth with a little white tooth/light interior, no exaggerated grin. Keep image1 exact chestnut bob and two long antenna strands, red hair clips, head/neck/shoulders/body proportions and pose, cream pajamas with pale mustard collar/sleeves and fine tiny floral patterns, buttons and seams. No new hand gestures or visible hands, no dango or extra props. Soft neutral even lighting, original warm skin, refined clean painted anime style consistent with image1, no baked room/night tint. Full hair/antennae in canvas, lower torso naturally crops at bottom. Genuine transparent background with clean preserved alpha, no checkerboard/halo/text. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b76e5f20-4ee5-4382-9043-6d09499b7581.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-b76e5f20-4ee5-4382-9043-6d09499b7581.png",
       "reference_inputs": [
         {
           "path": "assets/art/may10/CGNG10E.png",
@@ -213,10 +213,10 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD Akio Furukawa upper-body sprite CGAK14C. Image1 is the selected newly drawn winter13C EDIT TARGET; image2 original CGAK14C is expression reference. Change ONLY the face expression: open amber-brown eyes, serious narrow gaze and slightly furrowed brows, same small tense sideways mouth as original image2. Keep image1 exact identity, burgundy hair silhouette/antenna, head/neck/body pose and proportions, dark olive jacket with ivory shearling collar, high gray-brown turtleneck, every seam/pocket/zipper/button, cigarette at mouth left and short smoke curl, crop and all soft neutral lighting/rendering. Do not redesign body, add hands/gestures or change clothes. Mouth/cigarette connection anatomically plausible. Preserve canvas layout and alpha, lower torso crops at bottom. Genuine transparent background, no checkerboard/text/halo, no new props. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-eee616d6-7718-4539-8588-c5ddf83abd82.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-eee616d6-7718-4539-8588-c5ddf83abd82.png",
       "reference_inputs": [
         {
-          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
+          "path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
           "role": "Edit target and identity/style",
           "sha256": "66738e7d05887916ad2a1c5074862e807952551ddf095349d5ce3c22daccd6aa"
         },
@@ -260,10 +260,10 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent4:3 CLANNAD Akio Furukawa upper-body sprite CGAK26C. Image1 is the selected newly drawn winter13C EDIT TARGET; image2 original CGAK26C is expression reference. Change ONLY the face expression: open amber-brown eyes with thoughtful/serious narrow gaze, subtly raised inner brows and slightly open sideways speaking mouth as original image2. Keep image1 exact identity, burgundy hair silhouette/antenna, head/neck/body pose and proportions, dark olive jacket with ivory shearling collar, high gray-brown turtleneck, every seam/pocket/zipper/button, cigarette at mouth left and short smoke curl, crop and all soft neutral lighting/rendering. Do not redesign body, add hands/gestures or change clothes. Mouth/cigarette connection anatomically plausible. Preserve canvas layout and alpha, lower torso crops at bottom. Genuine transparent background, no checkerboard/text/halo, no new props. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f640766d-682d-4509-a885-8196e162cf43.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f640766d-682d-4509-a885-8196e162cf43.png",
       "reference_inputs": [
         {
-          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
+          "path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f0842aaa-8b60-4b25-b3ff-98fd00cdb224.png",
           "role": "Edit target and identity/style",
           "sha256": "66738e7d05887916ad2a1c5074862e807952551ddf095349d5ce3c22daccd6aa"
         },

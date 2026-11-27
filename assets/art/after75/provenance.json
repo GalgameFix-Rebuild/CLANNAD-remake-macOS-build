@@ -89,7 +89,7 @@
       ],
       "prompt": "Use case: compositing. Asset one complete opaque16:9 CLANNAD kindergarten crowded-background BG133B. Image1 CURRENT EMPTY BG133 is exact scene edit target, preserve its established wide camera/buildings/road/tree/railings/gate/poles/wires and sunny summer light. Image2 ORIGINAL BG133B is authority for ALL embedded anonymous parents, teacher and children, placement, costumes and interactions. Add the original group at kindergarten gate on RIGHT side, with original depth/occlusions and proportional adult/child scale. PEOPLE individually: left gate mother with short blue-purple bob,mauve long-sleeved dress/tote/brown heels among preschool children; back-center adult short dark hair,white shirt,blue jeans facing gate; center-right foreground back-view mother long straight purple hair,green cardigan,white knee skirt,gray-green socks,brown low shoes; beside her short brown shaggy bob mother,mustard hooded top,dark gray shorts,gray socks,pale blue low shoes; behind them bent dark-bob teacher with white sleeves,pale cream apron,black leggings/dark shoes attending children; back gate adult short purple bob and muted mauve outfit; nearer right tall back-view blue-black-haired adult,beige jacket,navy trousers,brown shoes,LEFT hand naturally resting on back of head and right arm down; far right original cropped adult white torso with blue sleeves/dark trousers. Preserve every original visible preschool child and occlusion in the three clusters,navy sailor uniforms/white collars,white hats with blue bands,short legs/white socks. Use original group as member/costume authority; do not add named Kyou/Ushio/Tomoya/Kotomi/Yoshino. CHARACTER DRAWING: refined natural anime anatomy,coherent heads/necks,each visible hand connected to correct arm,correct fingers and contact,normal child limbs/feet,matte cloth,layered natural hair locks without oily scratched stripes. Backviews remain backviews; no duplicated/fused children or floating legs/faces, respect original hidden bodies. SCENE: keep broad curved asphalt street left open,white lane/edgeline,summer foliage/shadows,school gate perspective exactly current. Match grounded shoes/shadows to existing pavement/light. One finished full opaque16:9 image,no portrait overlays/panels/text/UI/watermark.\nTargeted final correction: Use case: precise-object-edit. Correct ONLY one unwanted extra background adult in this exact BG133B candidate. Remove the tiny beige-coated adult standing immediately BEHIND/LEFT of the tall central utility pole (approximately x935–957,y506–604 in1672x941 image),to the left of the leftmost cluster of children. Fill that narrow region naturally with existing white schoolwall/green railing/pavement as appropriate. Preserve ALL other adults,teacher and children,including the dark-bob mother in mauve dress and the five children around her,with exact poses/costumes/overlaps. Preserve every other pixel's scene structure,road,tree,sky,foliage,buildings,other seven/eight original source adults and remaining children,lighting,color,wide16:9 camera. No new people or changes to other anatomy. One complete opaque16:9 background;no text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8b1ed219-0325-43b6-ad3c-23e63a3b63f6.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8b1ed219-0325-43b6-ad3c-23e63a3b63f6.png",
       "reference_inputs": [
         {
           "path": "assets/art/after38/BG133.png",
@@ -131,7 +131,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset: CLANNAD remake BG144B, a finished opaque 16:9 1671x941 visual-novel background. Image1 is the exact current apartment edit target; Image2 is original BG144B, authority ONLY for the newly added three dango plush toys. Edit image1 by placing the exact source stack of THREE large soft dango plushes on the top of the CRT television: pale green at bottom, warm pale yellow in middle and top, each with two simple vertical dark eyes. Stack grows upward from TV top to below horizontal wooden wall beam, as original. Keep all of image1's room perspective, furnishings, fan at left, frosted sliding door and lavender curtain, table, tatami, cabinets, telephone, lamp, bear and vases unchanged. The three plushes have rounded stuffed fabric forms with gentle seams, coherent scale/perspective and soft window daylight from left; no faces beyond original two lines. Keep daylight color and source spatial relationships. Clean refined anime background painting, precise natural lines, coherent materials. No people, new furnishings, text, UI or watermark. One full opaque image, retain image1 16:9 composition.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-22076110-7620-4d1e-a82b-f488cb03a75d.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-22076110-7620-4d1e-a82b-f488cb03a75d.png",
       "reference_inputs": [
         {
           "path": "assets/art/after69/BG144D.png",
@@ -173,7 +173,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset BG144BN1 opaque16:9 apartment at night with room lights ON. Image1 new BG144B is EXACT edit target; image2 originalBG144BN1 is exact curtain/lighting authority. Change ONLY nighttime state: pull lavender curtains fully closed over the entire LEFT sliding door,fully covering bright day glass with soft original folds; replace bright left sunlight with even mild warm-neutral ceiling/room illumination as source(no sunlight beam,no blue dark-night treatment). Preserve ALL image1 room/camera,table,tatami,mint fan,telephone/bookshelf,TV,dresser,lamp/bear/vases,and exact THREE stacked dango plushes atop TV(two yellow above one palegreen). Room readable,TV remains source dark blank reflection,lamp shade NOT glowing or newly lit. Remove direct sunlit wall rectangle/strong sunlight on table,keep soft indoor contact shadows. Clean refined anime backgroundpainting,one full opaque16:9 image,no people/newfood/props/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e6c813b6-ea2f-4e84-a449-6b4f7f0b4616.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e6c813b6-ea2f-4e84-a449-6b4f7f0b4616.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/BG144B.png",
@@ -215,7 +215,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset BG144BY opaque16:9 apartment sunset variant. Image1 new BG144B is EXACT edit target; image2 originalBG144BY is sunset light/color authority only. Change only time/light: warm golden late-afternoon/sunset illumination streaming through LEFT frosted sliding door, warm cream/apricot walls and amber wood,soft long coherent shadows,curtain softly pink from reflected light. Preserve ALL image1 geometry,object placement,three stacked dango plushes on TV(two yellow above one palegreen),mint fan,lavender tiedcurtain,door,table,tatami,bookshelf/telephone,dresser,lamp/bear/vases and their sizes. Lamp remains unlit,TV stays original dark blank reflection. Maintain refined anime painted detail,no new food/people/furnishings/text/UI/watermark. One whole opaque16:9 image.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ff26373f-f55a-4684-95d0-24246977f583.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ff26373f-f55a-4684-95d0-24246977f583.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/BG144B.png",
@@ -259,7 +259,7 @@
       ],
       "prompt": "Use case: illustration-story. Asset CGBT20 grown-up Botan boar, one isolated transparent animal sprite for CLANNAD remake. Original image is exact animal identity,shape,pose,eye/brow,leg visibility authority ONLY; exclude its rectangular white display board,orange border and flat cast shadow. Depict adult round dark taupe-brown boar about1m long,stout egg-shaped body,fuzzy large triangular bristled back tufts,small pink-inner pointed ear,small amber-brown OPEN oval eyes with tiny highlights,slightly lowered angular brows,large low-front brown oval snout facing viewer-left with two vertical nostrils,one visible short ivory curved tusk beside snout. Preserve source diagonal three-quarter left-facing pose,three visible short sturdy brown legs with simple cloven dark hooves at original placements and correct hidden fourth leg,small tail only if source visible. Recognizable comical adult Botan,not baby striped pig/pink pig/realistic monster; round heavy body and gentle but wary neutral expression,closed mouth. Refined anime drawing,clean varied contours,middle/large fur locks with selected tapered fine strands,soft broad brown highlights,believable fur volume,no oily scratch hatching/no excessive new spines. Soft neutral outdoor daylight,not baked sunset. Entire animal including back tufts,snout,tusk,all visible hoofs fits centered within portrait3:4 transparent RGBA canvas about1086x1448 with generous transparent top/bottom padding; do not stretch into tall shape. No white board,frame,ground/castshadow,background,checkerboard,specks,text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a11c451a-1d4a-4844-bd1e-f015dcbc35fd.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a11c451a-1d4a-4844-bd1e-f015dcbc35fd.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/cgbt20/cgbt20_cut000.png",
@@ -301,7 +301,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGBT21 grown-up Botan expression variant. Image1 selected CGBT20 is EXACT same-drawing edit target;image2 originalCGBT21 defines eye/brow expression ONLY,exclude original white board/border/castshadow. Change ONLY eyes and brows: Both eyes CLOSED into happy upward arcs,source slightly raised/friendly brows;neutral closed mouth. Keep exact selected rounded adult dark taupe-brown boar identity,body silhouette/volume,three-quarter left-facing pose,large snout/two nostrils/single visible ivory tusk,small ear,bristled back tufts,three visible legs/hooves and hidden fourth,fur detail/colors/neutral soft daylight,canvas position/scale/margins. No extra legs/arms,new props or baby stripes. Same transparentRGBA3:4 PNG about1086x1448,no board,frame,ground/castshadow,background/checkerboard/specks/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8fbbca2c-a3ae-43c1-97ed-07348c64b6c3.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8fbbca2c-a3ae-43c1-97ed-07348c64b6c3.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGBT20.png",
@@ -348,7 +348,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGBT23 grown-up Botan expression variant. Image1 selected CGBT20 is EXACT same-drawing edit target;image2 originalCGBT23 defines eye/brow expression ONLY,exclude original white board/border/castshadow. Change ONLY eyes and brows: Both eyes OPEN small amber ovals with original sad/worried inner-raised drooping brows,crestfallen/concerned expression;neutral closed mouth. Keep exact selected rounded adult dark taupe-brown boar identity,body silhouette/volume,three-quarter left-facing pose,large snout/two nostrils/single visible ivory tusk,small ear,bristled back tufts,three visible legs/hooves and hidden fourth,fur detail/colors/neutral soft daylight,canvas position/scale/margins. No extra legs/arms,new props or baby stripes. Same transparentRGBA3:4 PNG about1086x1448,no board,frame,ground/castshadow,background/checkerboard/specks/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-09b93547-b22e-4c3f-b695-c930725dbe13.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-09b93547-b22e-4c3f-b695-c930725dbe13.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGBT20.png",
@@ -395,7 +395,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGBT25 grown-up Botan expression. Image1 selectedCGBT20 is exact edit target;image2 original25 exact eye/brow authority,EXCLUDE white board/border/groundshadow. Change ONLY both eyes to CLOSED shallow downturned relaxed/sleepy curves and brows to horizontal/slightly raised relaxed source shape. Do not use happyupward closed-eye arcs of21. Preserve exact adult round brown boar identity,pose,snout/nostrils/tusk,fur/backtufts/ear,three visible hooves/legs,soft neutral light and framing. Same transparentRGBA3:4 full animal sprite about1086x1448,no board/background/floorshadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca4f4146-d22f-45a5-80b1-a43247c39876.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ca4f4146-d22f-45a5-80b1-a43247c39876.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGBT20.png",
@@ -442,7 +442,7 @@
       ],
       "prompt": "Use case: illustration-story. Asset: CGKY11I, adult Kyou Fujibayashi kindergarten teacher transparent portrait for CLANNAD remake. Reference image is original exact identity/costume/pose/expression authority. Recreate her refined modern anime drawing, faithfully long lavender-purple layered hair, purple eyes, side white lace bow with two scalloped eyelet tails on viewer right, recognizable mature young adult teacher face, natural head/skull/neck/shoulders. Original calm gentle CLOSED small smile, eyes OPEN looking toward viewer, light blush; no exaggerated grin. Clothes exactly: dark navy-blue collared long-sleeved shirt, pale blue short-sleeve knitted pullover with ribbed scoop collar and sleeve cuffs, pink-red apron with darker red top border/stripes, two pale straps and metal fastening clips. Arms relaxed down/outside bottom crop; no hand gesture. Preserve original three-quarter standing bust/waist crop, long hair flowing down both sides, margin above crown, no chopped bow/hair at side. Proportions adult, not chibi. Clean varied linework, layered large/medium hair locks and selected fine strands, soft broad controlled lavender highlights, no oily narrow stripes/dense parallel scratches or featureless flat masses. Matte fabric with coherent soft folds and realistic collar thickness. Soft broadly neutral daylight suitable reusable sprite; no sunset rim or colored glow. Output ONE isolated character on genuine transparent 3:4 RGBA canvas about1086x1448, lower torso cut at canvas bottom, no floor shadow/background/board/checkerboard/specks/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-251790c7-cc68-4ab0-aeb4-0cf8b5f41c5b.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-251790c7-cc68-4ab0-aeb4-0cf8b5f41c5b.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/cgky11i/cgky11i.png",
@@ -484,7 +484,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY12I expression variant. Image1 selected CGKY11I is exact edit target; image2 original12I defines expression. Change ONLY eyes,brows,mouth to BOTH eyes CLOSED into joyful arcs,OPEN warm laughing mouth,slightly lifted brows/source blush. Keep exact current Kyou adult teacher identity/headtilt/hair/white lace bow,costume,pinkred apron/pale straps/clips,pose with arms DOWN outside bottom crop,bodyshape,framing and neutral light. Do NOT import chin hand or crossed arms from K pose. Clean refined anime with moderate layered hairdetail/mattefabric. Same3:4 genuinely transparent RGBA portrait,no background/floor shadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0ba18a10-6010-4e47-9e23-dad79903e63b.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-0ba18a10-6010-4e47-9e23-dad79903e63b.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -531,7 +531,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset CGKY12K transparent adult Kyou teacher portrait. Image1 selected CGKY11I is identity/hair/costume/rendering/framing base; image2 original12K is exact NEW arm pose and expression authority. Preserve same adult face geometry/age,long lavender-purple hair,white lace sidebow/tails,pink-red apron and clips/pale straps over pale-blue rib-knit short-sleeve pullover and navy collared longsleeve shirt. CHANGE to original K pose: her right forearm rises from viewer-left with softly curled fingers resting near chin/lower lip,the OTHER left forearm crosses chest below and left hand supports right upper arm/elbow. Anatomically connected two arms/two hands,correct thumb/finger grip and original occlusions; no third hand,no artificial pointing. BOTH eyes CLOSED happy arcs,mouth OPEN warm laughing smile,blush,source light head tilt. Not original11I openeyes/closedmouth/relaxedarms. Keep selected drawing proportions,face/hair silhouette/crop,soft neutral daylight,matte cloth,layered large/medium hairlocks and restrained broad highlights without oily scratches. Entire original gesture visible within same3:4 RGBA transparent portrait about1086x1448;no background/floorshadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a5faaff2-cfa6-4382-8aba-c6700f0c30a6.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-a5faaff2-cfa6-4382-8aba-c6700f0c30a6.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -578,7 +578,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY16I adult Kyou teacher expression variant. Image1 selectedCGKY11I is EXACT same-drawing edit target;image2 originalCGKY16I is exact face expression authority. Change ONLY eyes/brows/mouth/cheekblush: Both purple eyes OPEN,inner eyebrows lifted and drawn together in embarrassed/flustered concern,small OPEN slightly wavy speaking mouth,stronger pink cheek blush exactlysource. Not angry or smiling. Keep all selected identity/adult face geometry/headtilt,long lavenderpurplehair,white lace bow/tails,pinkred apron/clips/palestraps,pale blue rib-knit short-sleeve pullover/navy collared longsleeve shirt,armsDOWN/outside bottomcrop,bodyproportions,framing and neutral softlight. Do not import crossedarms/chinhand or rebeautify face. Refined clean anime,layered hair with soft broad controlled highlights/matte cloth,no oily scratch lines. Same3:4 genuinely transparentRGBA portrait about1086x1448,no background/floor shadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f8cac109-3f53-4ca1-8186-7f04b9db3f20.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-f8cac109-3f53-4ca1-8186-7f04b9db3f20.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -625,7 +625,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY18K adult Kyou teacher K-pose expression. Image1 selected12K is EXACT same-drawing pose/costume/hair edit target;image2 originalCGKY18K is ONLY exact facial expression authority. Change ONLY eyes/brows/mouth: Both purple eyes OPEN noticeably wide/attentive,slightly raised brows,very small near-CLOSED neutral mouth as source;thinking/curious,not smile. Keep selected adult face geometry/age,long lavenderpurple hair/white lacebow,two hands and arms EXACTLY in chin-hand and other-arm-supporting pose,all correct fingers/cuffs/occlusions,navy collared longsleeve shirt/paleblue short-sleeve ribknit pullover/pinkred apron/clips,straps,headtilt,bodyproportions,framing,soft neutral daylight. Do not rebeautify,enlarge face or change hand anatomy. Refined clean anime,controlled broad hairhighlights/mattecloth. Same3:4 genuine transparentRGBA PNG about1086x1448,no background/floor shadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d33315a9-d4d1-44c6-bda7-ea171ffdedcc.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d33315a9-d4d1-44c6-bda7-ea171ffdedcc.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY12K.png",
@@ -672,7 +672,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY19K adult Kyou teacher K-pose expression. Image1 selected12K is EXACT same-drawing pose/costume/hair edit target;image2 originalCGKY19K is ONLY exact facial expression authority. Change ONLY eyes/brows/mouth: Both purple eyes OPEN relaxed usual size,source gently raised curious brows,small OPEN round o-shaped speaking mouth with blush;not laugh/closedeye. Keep selected adult face geometry/age,long lavenderpurple hair/white lacebow,two hands and arms EXACTLY in chin-hand and other-arm-supporting pose,all correct fingers/cuffs/occlusions,navy collared longsleeve shirt/paleblue short-sleeve ribknit pullover/pinkred apron/clips,straps,headtilt,bodyproportions,framing,soft neutral daylight. Do not rebeautify,enlarge face or change hand anatomy. Refined clean anime,controlled broad hairhighlights/mattecloth. Same3:4 genuine transparentRGBA PNG about1086x1448,no background/floor shadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-893fb170-3311-4329-bc58-4bf3442dc3d6.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-893fb170-3311-4329-bc58-4bf3442dc3d6.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY12K.png",
@@ -719,7 +719,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY20I adult Kyou teacher expression variant. Image1 selectedCGKY11I is EXACT same-drawing edit target;image2 originalCGKY20I is exact face expression authority. Change ONLY eyes/brows/mouth/cheekblush: Both purple eyes OPEN,firmer downward angled annoyed brows,puffed slightly sulky cheeks,small OPEN complaining mouth wider than16I,source blush. Preserve original adult mildly irritated/sulking expression,not scream or smile. Keep all selected identity/adult face geometry/headtilt,long lavenderpurplehair,white lace bow/tails,pinkred apron/clips/palestraps,pale blue rib-knit short-sleeve pullover/navy collared longsleeve shirt,armsDOWN/outside bottomcrop,bodyproportions,framing and neutral softlight. Do not import crossedarms/chinhand or rebeautify face. Refined clean anime,layered hair with soft broad controlled highlights/matte cloth,no oily scratch lines. Same3:4 genuinely transparentRGBA portrait about1086x1448,no background/floor shadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a29fe2f-83a5-4258-826e-b3f53d2ea269.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-6a29fe2f-83a5-4258-826e-b3f53d2ea269.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -766,7 +766,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY21I adult Kyou teacher expression variant. Image1 selected samepose parent is EXACT edit target;image2 originalCGKY21I ONLY facial expression authority. Change ONLY eyes,brows,mouth/blush: Both eyes CLOSED happy arcs,inner brows lifted more emphatically than12I,stronger cheek blush and broad shallow OPEN laughing mouth exactlysource21I(not deep oval12I mouth). Keep relaxed arms DOWN,outsidecrop,no handgesture. Preserve all selected adult identity/face geometry,headtilt,long lavender-purple hair/white lace sidebow/tails,navy collared longsleeve shirt/paleblue rib-knit shortsleeve pullover,pink-red apron/pale straps/metalclips,bodyproportions,framing and soft neutral illumination. No costume/pose changes or generic rebeautification. Refined clean anime,layered hair/controlled soft broad highlights/mattecloth. Same3:4 genuine transparentRGBA PNG about1086x1448,no background/floorshadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-04c60f34-6a58-41bc-8a23-0674cc35261f.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-04c60f34-6a58-41bc-8a23-0674cc35261f.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -813,7 +813,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset CGKY22J adult Kyou teacher transparent pose variant. Image1 selected11I is identity/hair/costume/rendering base;image2 original22J is exact NEW pose/expression authority. Keep adult Kyou face/long lavenderhair/white lace bow,pink-red apron/metal clips/straps over pale-blue short-sleeved rib-knit pullover and navy collared longsleeve shirt. Change ONLY to source J pose: one navy-covered forearm crosses front of lower chest,hand visible on viewer LEFT gently wrapping/supporting opposite upper arm,correct natural thumb and curled fingers. Other arm remains down with hand outside bottomcrop;NO hand at chin. BOTH eyes OPEN,source mildly concerned/downward brows,very small almost CLOSED neutral/speaking mouth,natural blush;not smile/laugh or angry scowl. Preserve selected framing/body proportions/head tilt/hairgeometry/neutral daylight. Exactly one3:4 genuine transparentRGBA portrait about1086x1448,no background/floorshadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e1e1c604-2964-4cf1-ba76-45ab2eacca4c.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e1e1c604-2964-4cf1-ba76-45ab2eacca4c.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY11I.png",
@@ -860,7 +860,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGKY24K adult Kyou teacher expression variant. Image1 selected samepose parent is EXACT edit target;image2 originalCGKY24K ONLY facial expression authority. Change ONLY eyes,brows,mouth/blush: Both purple eyes OPEN usual relaxed size,slightly arched brows,small OPEN sideways broad mischievous smiling mouth exactlysource24K,blush. Keep TWO hands and arms EXACTLY in selected chin-hand and other-arm-supporting pose,unchanged correct fingers/cuffs/occlusions. Preserve all selected adult identity/face geometry,headtilt,long lavender-purple hair/white lace sidebow/tails,navy collared longsleeve shirt/paleblue rib-knit shortsleeve pullover,pink-red apron/pale straps/metalclips,bodyproportions,framing and soft neutral illumination. No costume/pose changes or generic rebeautification. Refined clean anime,layered hair/controlled soft broad highlights/mattecloth. Same3:4 genuine transparentRGBA PNG about1086x1448,no background/floorshadow/checkerboard/specks/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8a2a8f07-9880-410b-a75a-ae70b03e2bf1.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8a2a8f07-9880-410b-a75a-ae70b03e2bf1.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGKY12K.png",
@@ -907,7 +907,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS10C, Ushio Okazaki yellow dango pajamas sprite. Image1 is current Ushio10 exact edit target; image2 original10C exact wardrobe authority. Change ONLY costume: replace navy sailor uniform/collar/necktie with original soft pale yellow long-sleeved button-front pajamas, pink round standing collar, pale buttons and small scattered round dango plush motifs with simple two-line eyes and tiny pink DANGO lettering matching source design. Keep current Ushio preschool child identity/age, brown bob/bangs, white side ribbons, brown OPEN eyes/gaze, tiny CLOSED neutral mouth, blush, head angle, shoulder width, arms at sides, exact pose/crop/proportions and hair silhouette. No hat. Refined clean anime contours, layered brown locks/soft controlled highlights, matte pajama fabric. Soft neutral morning indoor light without strong window rim. Exactly one transparent RGBA 3:4 portrait same1086x1448 layout as image1, no background/floorshadow/checkerboard/specks/text outside clothing/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8990e1e7-ad28-4b17-9532-b51336cfdfc0.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8990e1e7-ad28-4b17-9532-b51336cfdfc0.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -954,7 +954,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS10K, Ushio kindergarten-uniform-with-hat sprite. Image1 current Ushio10 is exact edit target; image2 original10K exact hat/costume authority. Add ONLY original white preschool sunhat with broad navy-blue band and double narrow white/navy brim stripes; brim arches naturally just above forehead/bangs, crown rises modestly over skull, keep both side ribbons as source visible. Keep all original source costume: navy short puff sleeves, white sailor collar with blue edge/double thin white border, white tie, gathered waist. Keep current little preschool girl's exact face, brown OPEN eyes, tiny CLOSED neutral mouth, brown bob/bangs, head angle, body proportions, down arms/crop and soft neutral daylight. Clean refined anime, natural soft matte fabric, coherent hat perspective, no extra straps not visible in original. One isolated transparent RGBA3:4 portrait about1086x1448, same current character size and bottomcrop with headmargin sufficient for hat; no adult proportions, background, floor shadow, checkerboard, specks, UI or watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c366aa06-8539-4fe2-b87c-25bee128bd78.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-c366aa06-8539-4fe2-b87c-25bee128bd78.png",
       "reference_inputs": [
         {
           "path": "assets/art/after70/CGUS10.png",
@@ -1001,7 +1001,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS11K transparent Ushio kindergarten uniform/hat expression variant. Image1 selectedCGUS10K is EXACT same-drawing edit target; image2 originalCGUS11K is facial expression authority. Change ONLY eyes/brows/mouth/blush: BOTH eyes CLOSED as happy arcs,eyebrows gently lifted,very small CLOSED warm smile,source blush. Keep selected little preschool girl identity/age,face geometry,brown bob/bangs,white ribbons,white-and-blue hat with exact bands/brim/crown,navy puff-sleeve sailor uniform/white-edged collar/white tie,arms down,crop/body proportions,framing,soft neutral daytime illumination. No hands/props or costume changes. Clean refined layered hair/matte fabric,unchanged face size and hair silhouette. Exactly one isolated transparent RGBA3:4 PNG about1086x1448,no background/floor shadow/checkerboard/specks/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-15460a80-111a-4745-a8dd-b55108272b8e.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-15460a80-111a-4745-a8dd-b55108272b8e.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGUS10K.png",
@@ -1048,7 +1048,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS19K Ushio expression variant. Image1 selected current same-costume parent is EXACT edit target;image2 originalCGUS19K exact facial expression authority. Change ONLY face eyes/brows/mouth: Both brown eyes OPEN,relaxed brows and tiny source gently smiling mouth,retain its very subtle shape/size exactly from image2;not broad laugh. Keep white/blue preschool sunhat,navy uniform/white sailor collar/tie,short puff sleeves unchanged. Keep selected preschool child identity/age,face geometry,brown bob/bangs,white side ribbons,head/shoulders,arms-downpose,crop/body proportions,framing and soft neutral daylight. Do not rebeautify face/enlargeeyes or transfer costumes. Clean refined anime,layered hair with moderate broad highlights,soft matte cloth. One isolated genuinely transparentRGBA3:4 PNG about1086x1448,no background/floor shadow/checkerboard/specks/text outside existing clothing pattern/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3f4eacbb-0283-47f6-ad4a-9296f8e09523.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-3f4eacbb-0283-47f6-ad4a-9296f8e09523.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGUS10K.png",
@@ -1095,7 +1095,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS21C Ushio expression variant. Image1 selected current same-costume parent is EXACT edit target;image2 originalCGUS21C exact facial expression authority. Change ONLY face eyes/brows/mouth: Both brown eyes OPEN with original slightly rounder uncertain/curious gaze,raised inner brows and tiny OPEN round o-shaped mouth,source blush. Keep pale yellow dango-print pajamas,pink stand collar,buttons/printed motifs unchanged;NO hat. Keep selected preschool child identity/age,face geometry,brown bob/bangs,white side ribbons,head/shoulders,arms-downpose,crop/body proportions,framing and soft neutral daylight. Do not rebeautify face/enlargeeyes or transfer costumes. Clean refined anime,layered hair with moderate broad highlights,soft matte cloth. One isolated genuinely transparentRGBA3:4 PNG about1086x1448,no background/floor shadow/checkerboard/specks/text outside existing clothing pattern/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4e626896-4293-4e72-942a-1cc6a950bde2.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-4e626896-4293-4e72-942a-1cc6a950bde2.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGUS10C.png",
@@ -1142,7 +1142,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset CGUS21K transparent Ushio kindergarten uniform/hat expression variant. Image1 selectedCGUS10K is EXACT same-drawing edit target; image2 originalCGUS21K is facial expression authority. Change ONLY eyes/brows/mouth/blush: Both brown eyes OPEN with original somewhat rounder surprised/uncertain gaze,raised inner eyebrows,and tiny OPEN round o-shaped mouth;do not turn into a smile. Keep selected little preschool girl identity/age,face geometry,brown bob/bangs,white ribbons,white-and-blue hat with exact bands/brim/crown,navy puff-sleeve sailor uniform/white-edged collar/white tie,arms down,crop/body proportions,framing,soft neutral daytime illumination. No hands/props or costume changes. Clean refined layered hair/matte fabric,unchanged face size and hair silhouette. Exactly one isolated transparent RGBA3:4 PNG about1086x1448,no background/floor shadow/checkerboard/specks/text/UI/watermark.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-12f950c5-4c3f-4ccf-b0f2-7a3e95b36584.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-12f950c5-4c3f-4ccf-b0f2-7a3e95b36584.png",
       "reference_inputs": [
         {
           "path": "assets/art/after75/CGUS10K.png",

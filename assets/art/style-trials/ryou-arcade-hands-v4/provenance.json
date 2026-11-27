@@ -17,7 +17,7 @@
         }
       ],
       "prompt": "Use case: precise-object-edit. Asset: CLANNAD remake CG FGKY02A. Correct only the GIRL'S RIGHT ARM LENGTH AND ELBOW HEIGHT.\nINPUT IMAGE is the edit target. Her contacting right arm is on SCREEN LEFT of her torso. The user says the visible right arm is unnaturally short because its elbow is bent too high. They explicitly want the elbow extended DOWNWARD, even if the elbow and part of the arm disappear below the frame. Do not try to fit the entire limb inside this composition.\nMAIN EDIT: redraw the white-sleeved anatomical right arm from shoulder through upper arm and forearm to the existing contacting hand. Keep the right shoulder in place. Let the upper arm descend naturally along her right side with adult-proportioned length. Place the elbow substantially lower than now, at or just BELOW the image's BOTTOM CROP; remove the small high sideways elbow bend currently visible beside her waist. The right upper arm should visibly continue down out of the frame. The forearm should return naturally diagonally UP AND SCREEN-LEFT from that low/out-of-frame elbow toward the existing sleeve cuff and hand resting on the boy's hand. Let the lower edge of the image crop part of her right arm. Give a convincing shoulder–elbow–wrist length ratio and natural foreshortening; no short compact U-shaped limb squeezed inside the frame. Avoid an exaggerated inflated sleeve to simulate length. Use long coherent sleeve seams and folds with a gradual elbow-to-forearm direction change. Adjust cuff angle and the small wrist transition enough to keep the hand connected naturally; no dislocation, no corkscrew and no reversed left hand. Her hand remains her RIGHT hand, gently touching the back of the boy's LEFT hand, and the two thumbs remain visibly separate. Preserve the contacting fingers' general pose and delicate proportions from the target as far as anatomically possible.\nThe male LEFT hand and wrist have already been accepted by the user. Preserve their present slender shape, visible thumb, skin contour, position and size; preserve his white shirt cuff and navy blazer. Keep the two-hand contact near its current location at bottom-left. It is the girl's elbow that moves downward, not the boy's hand that moves upward. Do not enlarge either hand.\nPreserve all unrelated contents: Ryou's exact purple bob and white lace ribbon, blue eyes, shy blush, small mouth, face tilt and torso placement, navy pinafore and gold-brown collar trim; her other arm and softly clenched hand on screen-right; arcade monitor, blue monitor lighting, star-pattern curtains and cream prize cabinet with orange hood. Same anime linework, cloth rendering and blue shading. Same opaque 1672x941 canvas, NO zooming out, no cropping the whole image, no canvas extension, no new objects, no annotations, no text, UI or watermark. The natural solution is a low elbow cropped by the bottom boundary.",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-5e32171e-347b-4c71-97c5-804a149aaca5.png",
+      "generated_source": "~/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-5e32171e-347b-4c71-97c5-804a149aaca5.png",
       "sha256": "90621e307eba09cddaa56d34886c09e8a246033187a24f816a368339bcfdbf28",
       "size": [
         1670,
@@ -50,7 +50,7 @@
       ],
       "prompt": "Use case: precise-object-edit / identity-preserve. Production visual-novel event CG, CLANNAD remake. IMAGE 1 is the USER-APPROVED FGKY02A MASTER and the edit target. IMAGE 2 is an ORIGINAL expression reference ONLY. Make a local FACE-EXPRESSION VARIANT of Image 1. Everything outside facial acting must follow Image 1 as closely as possible.\nCRITICAL APPROVED ANATOMY LOCK: preserve Image 1's girl's RIGHT shoulder and longer upper arm descending along screen-left side of her torso, elbow BELOW THE BOTTOM CROP and partial forearm entering back up to the contact. Do not raise her elbow to her waist and do not squeeze the entire arm into frame. Preserve the natural wrist transition and her slender RIGHT hand laid over the back of the boy's LEFT hand. Preserve his accepted slim hand, fine wrist, separate visible thumb and white cuff/navy blazer. Keep both thumbs visible and distinct. Keep precisely the master's placement/scale of the hand contact and same sleeve folds and silhouette. Do NOT copy the original's hands, arm pose or crop from Image 2. Image 2 is for the face only.\nIDENTITY/SCENE LOCK: same Ryou's purple bob, white lace ribbon, blue eyes, face structure and head tilt; white blouse, navy pinafore, ochre collar trim; her other softly clenched hand at lower-right; same tilted arcade monitor at far-left, artificial blue-white monitor light, blue star-print plastic curtains, cream prize cabinet and orange return-slot hood. Same clothing contours, hair strands and background geometry. No restyling, no body or anatomy changes. Keep the same opaque landscape framing as Image 1, approximately 1670x941, no crop/zoom or canvas expansion, no new objects or people, no text/UI/watermarks, no annotations.\nONLY FACE CHANGE FOR FGKY02B: match Image 2's exact shy uneasy expression. Slightly lowered gaze and somewhat lower upper lids than A; small CLOSED mouth drawn as a tiny subdued line, not speaking. Keep blushing cheeks and the distinct small anime SWEAT DROP on her screen-right cheek (as in Image 2). Read the eyebrow/eye/mouth acting from Image 2 while retaining the master remake's identity, anatomy and rendering. The sweat drop is an intentional expression feature only in B.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8a7c71af-a559-4ca1-ad2a-3b64b69c142e.png",
+      "generated_source": "~/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8a7c71af-a559-4ca1-ad2a-3b64b69c142e.png",
       "sha256": "aab888aa15d99e207c2a5adeae265b9b472f2049265ef44ecf99cd7b6251c187",
       "size": [
         1670,
@@ -81,7 +81,7 @@
       ],
       "prompt": "Use case: precise-object-edit / identity-preserve. Production visual-novel event CG, CLANNAD remake. IMAGE 1 is the USER-APPROVED FGKY02A MASTER and the edit target. IMAGE 2 is an ORIGINAL expression reference ONLY. Make a local FACE-EXPRESSION VARIANT of Image 1. Everything outside facial acting must follow Image 1 as closely as possible.\nCRITICAL APPROVED ANATOMY LOCK: preserve Image 1's girl's RIGHT shoulder and longer upper arm descending along screen-left side of her torso, elbow BELOW THE BOTTOM CROP and partial forearm entering back up to the contact. Do not raise her elbow to her waist and do not squeeze the entire arm into frame. Preserve the natural wrist transition and her slender RIGHT hand laid over the back of the boy's LEFT hand. Preserve his accepted slim hand, fine wrist, separate visible thumb and white cuff/navy blazer. Keep both thumbs visible and distinct. Keep precisely the master's placement/scale of the hand contact and same sleeve folds and silhouette. Do NOT copy the original's hands, arm pose or crop from Image 2. Image 2 is for the face only.\nIDENTITY/SCENE LOCK: same Ryou's purple bob, white lace ribbon, blue eyes, face structure and head tilt; white blouse, navy pinafore, ochre collar trim; her other softly clenched hand at lower-right; same tilted arcade monitor at far-left, artificial blue-white monitor light, blue star-print plastic curtains, cream prize cabinet and orange return-slot hood. Same clothing contours, hair strands and background geometry. No restyling, no body or anatomy changes. Keep the same opaque landscape framing as Image 1, approximately 1670x941, no crop/zoom or canvas expansion, no new objects or people, no text/UI/watermarks, no annotations.\nONLY FACE CHANGE FOR FGKY02C: match Image 2's exact speaking expression. Open blue eyes with the original lid/gaze and brow shape; a small clearly OPEN oval speaking mouth with a restrained pink interior, visibly different from A's tiny nearly closed mouth and from B's closed line. Preserve shy blush. NO sweat drop in C. Read the eyebrow/eye/mouth acting from Image 2 while retaining the master remake's identity, anatomy and rendering.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-989388b4-bce3-489e-a90d-611915f9515b.png",
+      "generated_source": "~/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-989388b4-bce3-489e-a90d-611915f9515b.png",
       "sha256": "2598499f22320f8a18e221d235a5f7fd713320df97067fcf07c93b956924e90a",
       "size": [
         1670,
@@ -140,7 +140,7 @@
         "mode": "RGB",
         "sha256": "f5132533aede4c9c9de0f26a2dc3dd8704ef90fefd37035a1fb7f9f6979e3b54",
         "generator": "built-in image_gen",
-        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8846f425-aa1f-4a74-8cc3-97f521fc7101.png",
+        "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8846f425-aa1f-4a74-8cc3-97f521fc7101.png",
         "storage": "One canonical project PNG; generator location is a symbolic link to it."
       }
     },
@@ -178,7 +178,7 @@
         "mode": "RGB",
         "sha256": "bc99a5d7f5056ad49ca7ff3280a40159cc359f82de2a5672d4d4f26aea867b9a",
         "generator": "built-in image_gen",
-        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d08a3091-13b5-44b4-beed-0cfcebfdf249.png",
+        "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-d08a3091-13b5-44b4-beed-0cfcebfdf249.png",
         "storage": "One canonical project PNG; generator location is a symbolic link to it."
       }
     },
@@ -216,7 +216,7 @@
         "mode": "RGB",
         "sha256": "115dd15a4a6f718797948366756a77cf88bfe0ad14cba01cf83fde824d42e48e",
         "generator": "built-in image_gen",
-        "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5e92b661-e91a-4713-a624-04c689db1064.png",
+        "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-5e92b661-e91a-4713-a624-04c689db1064.png",
         "storage": "One canonical project PNG; generator location is a symbolic link to it."
       }
     }

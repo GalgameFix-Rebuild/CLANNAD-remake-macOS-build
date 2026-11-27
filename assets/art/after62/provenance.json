@@ -52,7 +52,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 CLANNAD background BG244B. Image1 existing winter daytime room is EDIT TARGET; image2 original BG244B is authoritative plush change. Change ONLY the dango stack above TV from2 to3: at bottom pale green dango, middle warm yellow dango, top another warm yellow dango, each with two simple dark vertical eyes, soft rounded plush form and seams like original. Top dango must fit in frame naturally without touching ceiling; preserve source relative size. Preserve image1 exact16:9 camera, winter pale window daylight and open lilac curtain, heater with red glow, all tatami seams, TV/stand, phone/book cabinet/basket/small items, tall chest/lamp/ornaments and flowers, pink patterned bolster and plaid blanket edge. No people, holiday decorations, food, bottles, new baby props or lighting changes. Refined painted anime room, no redesign. One opaque16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1c78174b-7e2f-4bce-82a1-d5b13ef6deb3.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1c78174b-7e2f-4bce-82a1-d5b13ef6deb3.png",
       "reference_inputs": [
         {
           "path": "assets/art/after43/BG244A.png",
@@ -94,7 +94,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one opaque16:9 CLANNAD winter room BG244BN1. Image1 existing lights-ON night room with closed curtains is EDIT TARGET. Image2 original BG244BN1 specifies three-dango stack. Change ONLY stack above TV from2 to3: bottom pale green, middle warm yellow, top another warm yellow dango, two simple dark vertical eyes on each, rounded plush seams and correct scale/stack balance like original. Preserve image1 exact camera, closed lilac curtains and warm-neutral indoor lights ON, red-glowing heater, furniture/materials, tatami, TV/stand, low phone/book cabinet/basket/stationery, tall chest/lamp/ornaments, pink patterned bolster and plaid bedding edge. No blue lights-off night tint, daylight/window exposure, people, holiday decorations, food/bottle/baby props. Same refined painted anime room. One opaque16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ec15c798-9368-4c09-9483-a4ec34815de6.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-ec15c798-9368-4c09-9483-a4ec34815de6.png",
       "reference_inputs": [
         {
           "path": "assets/art/after43/BG244AN1.png",
@@ -138,7 +138,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 upper-body CLANNAD sprite CGSH10D, Youhei Sunohara as a young adult at New Year. The single image is ORIGINAL identity/pose/outfit/expression reference, not a rendering-style mandate. THIS VARIANT has naturally DARK blue-black short asymmetric side-parted hair, not blond: preserve that story change. Keep recognizable youthful male face and blue eyes, original head tilt, gently raised brows, open eyes looking toward viewer and small CLOSED friendly smile, faint blush. Preserve exact angled upper-body pose and shoulders, dark navy double-breasted winter peacoat with broad lapels and two round silver buttons, burgundy high-collared inner shirt with small white/black skull pattern and central seam/buttons. No hands visible, no new gesture or props. DRAWING: clean confident thick-to-thin contours, refined restrained interior detail; large/medium layered hair locks with natural root continuity, overlap shadows and selected tapered strands, soft broad low-contrast varied highlights. Avoid dense parallel scratches, thin oily white ribbons, metallic/plastic hair and featureless flat masses. Expressive blue eyes of moderate original-relative size, believable connected skull/neck/shoulders, no enlarged eyes or feminization. Soft cel-painted anime rendering with matte soft cloth, coherent folds, collar thickness/seams; neutral soft reusable indoor illumination, no directional sunset edge. Keep crop at lower torso only, full hair silhouette within canvas with margin. Exactly one isolated male on true transparent alpha; no checkerboard, background, text, colored fringe, external shadow or extra items. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/cgsh10d/cgsh10d.png",
@@ -180,10 +180,10 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH12D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH12D specifies exact expression. Change ONLY face expression to eyes closed into happy smiling arcs, raised brows, small CLOSED curved smile, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-10589892-6c39-4d49-a0c7-c271a6e32ae4.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-10589892-6c39-4d49-a0c7-c271a6e32ae4.png",
       "reference_inputs": [
         {
-          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
           "role": "Edit target and identity/style",
           "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
         },
@@ -227,10 +227,10 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH20D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH20D specifies exact expression. Change ONLY face expression to open blue eyes, slightly worried/uncertain brows and small OPEN sideways speaking mouth, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8c263d5a-bf17-4b93-8cc5-3eca58e7acf2.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-8c263d5a-bf17-4b93-8cc5-3eca58e7acf2.png",
       "reference_inputs": [
         {
-          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
           "role": "Edit target and identity/style",
           "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
         },
@@ -274,10 +274,10 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one genuine transparent4:3 CLANNAD Youhei Sunohara young-adult sprite CGSH25D. Image1 is newly selected10D edit target of THIS group; image2 original CGSH25D specifies exact expression. Change ONLY face expression to eyes closed into happy smiling arcs, brows raised and open cheerful laughing mouth showing tongue/interior, faint blush as original. Preserve image1 exact youthful MALE face/head proportions, tilted head, dark blue-black asymmetric side-parted hair and original root continuity, ear/neck/shoulder/angled body pose. Keep exact navy double-breasted peacoat/lapels/two silver buttons, burgundy skull-pattern high-collar shirt, seams/folds and hidden hands. Keep broad/medium layered hair locks, selected refined strands and soft varied low-contrast highlights; no dense scratches, oily narrow white ribbons, metallic hair or featureless flat masses. Matte soft cloth and neutral gentle indoor light, no baked sunset/night tint. Preserve original expression meaning, do not enlarge eyes or feminize, no new gesture/props. Same canvas/crop/true transparent alpha, full hair with margin, no checkerboard, floating specks, fringe, text/background. One4:3 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-169b576b-b32b-4266-8428-9230fa8f3da3.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-169b576b-b32b-4266-8428-9230fa8f3da3.png",
       "reference_inputs": [
         {
-          "path": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
+          "path": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-71c74615-d7f8-4c69-8217-f1ea7300b896.png",
           "role": "Edit target and identity/style",
           "sha256": "41cc90a2dcb47ae4d15bfb56da4c1eea936dc98d11786bb57757c823b723eaf1"
         },

@@ -154,7 +154,7 @@
     "source_isolation": {
       "reason": "Validate committed baseline plus this chapter only, preserving private UI/art/music changes.",
       "base_commit": "b8f481ec2e988b049c42d6363e78fd147cd9f152",
-      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after81/build-src",
+      "directory": "artifacts/after81/build-src",
       "assets": "Direct symlink to canonical source assets, no PNG copies",
       "overlaid_sources": [
         "build.rs",

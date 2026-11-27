@@ -24,7 +24,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one whole opaque16:9 anime bedroom background BG004C. Image1 selected BG004A is SAME-ROOM EDIT TARGET; image2 ORIGINAL BG004C is exact plush-stack/count/color authority. Change ONLY single green dango plush on wicker box into original three vertically stacked dango plush: green bottom stays seated on box, pale golden yellow middle and top, each has original two simple dark vertical oval eyes and rounded soft cloth shape, source natural stacked contact/weight/seams. Three separate plush, no mouth/limbs. Keep selected room camera/geometry/light/furniture untouched: left window white sheer/orange tied-backcurtain, desk/lamp/pencils/frame/drawers, officechair, wickerbox and bin, mirror dresser/cosmetics, right sliding doors with dark blue purple bamboo panels, tatamifloor/woodceiling. Original calm daylight, matte painted detail. No added people/objects/text/UI/collage, no crop/stretch, same opaque16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-855e96bd-e731-4222-96d3-dc5a55185ed9.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-855e96bd-e731-4222-96d3-dc5a55185ed9.png",
       "reference_inputs": [
         {
           "path": "assets/art/after06/BG004A.png",
@@ -66,7 +66,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset type: one whole opaque16:9 anime playground background BG138Y. Image1 selected BG138 is SAME-PARK EDIT TARGET; image2 ORIGINAL BG138Y is exact sunset direction/colors/shadows authority only. Change ONLY daytime to source late sunset: brilliant low yellow-white sunlight behind trees CENTER-LEFT by utility pole, warm orange ground and treeedges, dark green foliage/shaded structures, muted purple warm cloud sky, long original soft shadows. Keep exact selected park camera/object geometry and positions: blue-gray swingset left, two swings/chains, foreground horizontalbars and low yellowfence, center-left tall brownlamppost, utilitypoles/wires, trees/hedges/buildingglimpses and right woodenpergola withbench/waterfountain, empty sandyground. No people/ball/baseballbat/food/newgesture/extraobject, no changes to structure or furnishings. Refined matte painted anime scene, one opaque16:9 image, no text/UI/collage.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1bdd0de2-406e-4642-8e58-8da887bacb45.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-1bdd0de2-406e-4642-8e58-8da887bacb45.png",
       "reference_inputs": [
         {
           "path": "assets/art/after40/BG138.png",
@@ -110,7 +110,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent portrait3:4 CGUS11HR Ushio variant. Image1 selected CGUS25HR is EDIT TARGET; image2 ORIGINAL CGUS11HR is exact expression authority. Change ONLY OPEN smiling mouth to source tiny CLOSED happy smile line. Preserve BOTH closed happy eyelid arcs/brows and all other selected drawing unchanged: five-year-old child proportions/pose/crop/scale, chestnutbob/whiteribbons, white-bluehat, navy puff-sleeved sailordress white-bluecollar/lighttie, mutedsalmonpinkbackpackstraps(hiddenbagbody), neutraldiffuselighting/alpha. No teeth/tongue/openmouth/pupils/tears/newhands/gesture/props. Genuinely transparent RGBA, no background/UI/text/collage; no baked sunset/nightlight.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2d8c7336-26c0-4daf-ba30-2bc260e3b63f.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-2d8c7336-26c0-4daf-ba30-2bc260e3b63f.png",
       "reference_inputs": [
         {
           "path": "assets/art/after72/CGUS25HR.png",

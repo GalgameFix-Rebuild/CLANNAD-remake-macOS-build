@@ -20,7 +20,7 @@
       "people": [],
       "prompt": "Use case: lighting-weather. Asset type: one16:9 CLANNAD early-morning forest clearing background BG039A. Image1 is existing remake EDIT TARGET; image2 is exact original dawn variant for illumination and atmosphere only. Preserve image1 exact camera and composition, grass clearing, every tree silhouette and position, conifer grove and rounded foliage, low stone boundary, empty open foreground and distant wooded slope. Change ONLY light/weather to original image2 cool luminous blue dawn: pale near-white morning sky, cool cyan-blue shaded trees and grass, soft diffuse morning haze with gentle shafts from the upper left and long soft tree shadows. Keep vegetation visibly green beneath cool atmosphere, crisp refined anime painted detail and depth, readable ground, no thick fog. No people, animals, snow, glowing particles, magic effects, buildings, fences or new props. Original narrative is morning light returning in the grove; do not add characters or melodramatic fantasy imagery. Output one opaque16:9 PNG, same framing as image1.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fe414f88-4d71-4f4f-8c77-b27c3e91506b.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-fe414f88-4d71-4f4f-8c77-b27c3e91506b.png",
       "reference_inputs": [
         {
           "path": "assets/art/may03/BG039.png",
@@ -62,7 +62,7 @@
       "people": [],
       "prompt": "Use case: style-transfer. Asset type: one16:9 CLANNAD forest redevelopment construction site BG139. Image1 is the EXACT ORIGINAL composition/objects reference and is authoritative. Image2 is only existing remake painted forest rendering/foliage style; do NOT import its grass clearing or stone wall. Repaint image1 faithfully as a refined hand-painted anime visual-novel background in a wider16:9 view: large close orange diamond-mesh temporary safety gate occupying lower-left, black/yellow diagonal striped solid lower panels and horizontal locking bar, red/white barrel partly occluded behind mesh; a red mobile crane center-back with boom rising out of top frame, rear cab and wheels; dense silver-gray foundation reinforcement grid and horizontal rails across middle, stacked gray concrete blocks and rust-orange forms/planks, dirt/gravel ground and steel ground plate, sparse green weeds lower-right. Preserve the two partially occluded utility vehicles at far-left/back as in original, forest trees/conifers surrounding rear perimeter and clear pale blue daytime sky. Exact relative scale/depth/perspective and source prop locations. Soft daylight from upper left, natural green trees, crisp coherent construction geometry, clean painterly anime detail; remove dated low-poly3D texture quality. No workers or other people, no completed hospital/building, extra vehicles, excavator, warning text, signs, logos or watermark. Output a single opaque16:9 PNG, don't crop away gate base or foreground.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9e9e7a1d-d83f-459f-9a69-09fb4da829a7.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-9e9e7a1d-d83f-459f-9a69-09fb4da829a7.png",
       "reference_inputs": [
         {
           "path": "reference/original/images/BG139/BG139.png",

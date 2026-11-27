@@ -934,7 +934,7 @@
     "source_isolation": {
       "reason": "HEAD plus this chapter source only;private UI/audio/font/history/art changes preserved. All17 newly reused art bytes match HEAD;directassetlinks,noPNGcopies.",
       "base_commit": "cdd06538fefad29b86072dba1a39689c89ff0b8d",
-      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after90/build-src",
+      "directory": "artifacts/after90/build-src",
       "overlaid_sources": [
         "build.rs",
         "src/direction.rs",

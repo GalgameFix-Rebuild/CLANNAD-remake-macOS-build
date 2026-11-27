@@ -197,7 +197,7 @@
     "source_isolation": {
       "reason": "HEAD source and specific HEAD reused photos plus this chapter only;private UI/art optimizations preserved;noPNGcopies.",
       "base_commit": "d3c4c223d1c1155eaf881c01e976e4a755aaf3ee",
-      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after89/build-src",
+      "directory": "artifacts/after89/build-src",
       "overlaid_sources": [
         "build.rs",
         "src/lib.rs",
@@ -215,10 +215,10 @@
         "src/ui/diagnostics.rs"
       ],
       "asset_overrides": {
-        "assets/art/april16-18/FGKY01A.png": "/home/lrxin/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2b161c95-52b3-4d0a-98d6-501c979749ed.png",
-        "assets/art/may04-06/FGKY02B.png": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02B.png",
-        "assets/art/april29/FGSB09.png": "/home/lrxin/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c6b1dfe-ab63-43e2-a3d4-9520733d212d.png",
-        "assets/art/school-routes/FGSB13B.png": "/home/lrxin/Downloads/CLANNAD/clannad-remake/assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13B.png"
+        "assets/art/april16-18/FGKY01A.png": "~/.codex/generated_images/01a1d434-e8c6-7192-9c8b-59ae271f54fe/exec-2b161c95-52b3-4d0a-98d6-501c979749ed.png",
+        "assets/art/may04-06/FGKY02B.png": "assets/art/style-trials/ryou-arcade-hands-v4/before/FGKY02B.png",
+        "assets/art/april29/FGSB09.png": "~/.codex/generated_images/01a1f274-645e-7e03-9b28-88ecfeb6f951/exec-8c6b1dfe-ab63-43e2-a3d4-9520733d212d.png",
+        "assets/art/school-routes/FGSB13B.png": "assets/art/style-trials/kappei-hospital-handshake-v2/before/FGSB13B.png"
       }
     }
   },

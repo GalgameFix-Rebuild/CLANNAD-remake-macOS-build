@@ -28,7 +28,7 @@
       "people": [],
       "prompt": "Use case: precise-object-edit. Asset type: one 16:9 CLANNAD visual novel room background BG144AN1. Image1 is the existing remake room EDIT TARGET; image2 is the exact original summer-night target for prop placement only. Preserve image1's exact camera, architecture, furniture positions, warm neutral general indoor LIGHTS-ON illumination, fully closed lavender curtains, low wood table and peach striped cushion, pink rolled bedding, TV and cabinet, chest, phone/books, tiny wicker chair/flowers and unlit decorative lamp. Add ONLY the original mint/aqua floor fan at far left in front of the closed curtains, positioned as image2. Keep the two stacked dango orange above green on TV, clean tatami room. No people, no blue night tint, no open window or tied curtain, no extra bedding/objects, no text. Crisp refined painted anime background matching the edit target, preserve exact existing layout and table/cushion. Output a single opaque 16:9 PNG.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-72b66768-7714-49b0-b4cb-fc49f37fbfc4.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-72b66768-7714-49b0-b4cb-fc49f37fbfc4.png",
       "reference_inputs": [
         {
           "path": "assets/art/after44/BG044AN1.png",
@@ -72,7 +72,7 @@
       ],
       "prompt": "Use case: precise-object-edit. Asset type: one genuinely transparent CLANNAD Akio Furukawa sprite CGAK17AT. Image1 is the existing remake EDIT TARGET and must remain the same adult man, exact burgundy hair silhouette/two cowlicks, closed smiling eyes, broad open laughing mouth with upper teeth and red tongue, head tilt, neck, shoulders, arms-down pose, plain white rolled-short-sleeve T-shirt, folds, framing and 4:3 canvas1448x1086. Image2 is the exact original target variant: this variant has NO cigarette. Remove ONLY the cigarette from image1 mouth and ALL smoke and associated tiny debris; restore the small mouth-corner/cheek region cleanly. Keep everything else unchanged, no extra hands, no new props, no expression change, no age/face redesign. Clean varied contours, coherent cel shading, soft neutral diffuse portrait lighting suitable for day indoor room. Preserve entire head/cowlick and original bottom crop, unchanged scale/placement. Return single PNG on real transparent alpha; no opaque matte, red edge, smoke, cigarette, drop shadow or background.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-27b0ae99-6bf6-443b-8be7-afe0c418fb9e.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-27b0ae99-6bf6-443b-8be7-afe0c418fb9e.png",
       "reference_inputs": [
         {
           "path": "assets/art/april29/CGAK17A.png",
@@ -119,7 +119,7 @@
       ],
       "prompt": "Use case: identity-preserve. Asset type: one transparent CLANNAD Sanae Furukawa sprite CGSN10AH, 4:3 canvas1448x1086. Image1 is the existing remake Sanae identity/costume/canvas reference, image2 is the exact original target POSE reference. Preserve image1 adult Sanae face, amber brown OPEN eyes, gentle small closed smile, original mild head tilt and eyebrows, long chestnut hair, two cowlicks and lavender blue bow, mint sleeveless blouse with white collar and white central button placket. Change arms/hands to image2's hands lightly clasped together in front of upper chest, with exact wrist/palm contact and correct visible fingers, modest relaxed shoulders, hair layered behind/in front as original. Keep full head/hair, torso and bottom crop, same portrait scale as image1; hands clearly visible above lower crop. Refined clean anime contours and soft cel shading, broad/medium hair locks with restrained tapered accents and soft broad highlights, low-gloss fabric, neutral diffuse light. No new props, no dramatic light, no expression change, no closed eyes, no redesign, no extra fingers. Output one PNG with real transparent alpha, no matte or colored fringe.",
       "generator": "built-in image_gen",
-      "generated_source": "/home/lrxin/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e63fa551-ef32-40c8-8df1-8d4d96851356.png",
+      "generated_source": "~/.codex/generated_images/01a1ebf6-3d97-7a70-8159-c65d788baa5d/exec-e63fa551-ef32-40c8-8df1-8d4d96851356.png",
       "reference_inputs": [
         {
           "path": "assets/art/after37/CGSN10A.png",

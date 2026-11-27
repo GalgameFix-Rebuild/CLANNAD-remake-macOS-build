@@ -297,7 +297,7 @@
     "release_rebuilt": false,
     "source_isolation": {
       "reason": "Unrelated private UI work currently fails compilation; test committed baseline plus only this chapter source changes without modifying private work.",
-      "directory": "/home/lrxin/Downloads/CLANNAD/clannad-remake/artifacts/after34/build-src",
+      "directory": "artifacts/after34/build-src",
       "assets": "Direct symlink to existing canonical assets, no PNG copies.",
       "base_commit": "af8b078c6d5d9195061e541be63ff7409ea427d9",
       "overlaid_sources": [
