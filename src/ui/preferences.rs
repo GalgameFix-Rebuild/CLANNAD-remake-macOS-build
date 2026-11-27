@@ -34,7 +34,7 @@ impl Ui {
             ReduceCpu => self.settings.reduce_cpu = !self.settings.reduce_cpu,
             HdArt => {
                 if !crate::render::hd_art::available() {
-                    self.notify("请下载高清素材包，解压到 assets 后重启游戏");
+                    self.notify("请到游戏发布页下载高清素材包，解压到 assets 后重启游戏");
                     return Signal::None;
                 }
                 self.settings.hd_art = !self.settings.hd_art;
