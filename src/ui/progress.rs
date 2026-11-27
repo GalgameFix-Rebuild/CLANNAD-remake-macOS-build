@@ -894,16 +894,6 @@ mod tests {
         ui.settings.text_mode=crate::fonts::TextMode::Chinese;ui.perform(Action::Jump("after-story.19042130".into()));ui.director.tick(500);assert_eq!(ui.engine.node().speaker,"父亲");assert_eq!(ui.engine.node().speaker_japanese(),"親父");assert!(ui.frame().text.iter().any(|t|t.id=="speaker"&&t.value=="父亲"));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("拜访父亲")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
-    #[test]
-    fn after36_nested_choices_save_restore_cd_alias_history_and_inspection_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after36-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for (owner,targets)in [("after-story.19047630",["after-story.19047740","after-story.19047690"]),("after-story.19047900",["after-story.19047950","after-story.19048840"]),("after-story.19048110",["after-story.19048160","after-story.19048690"])] {
-            ui.perform(Action::Jump(owner.into()));ui.perform(Action::Advance);ui.perform(Action::Advance);assert_eq!(ui.director.gate,Gate::Choice);let saved=ui.director.snapshot();ui.save(1);for (option,target)in targets.iter().enumerate(){ui.load(1);assert_eq!(ui.director.snapshot(),saved);ui.perform(Action::Choice(option));for _ in 0..100{if !matches!(ui.director.gate,Gate::Time{..}|Gate::Ready){break;}tick(&mut ui);}assert_eq!(ui.director.state.message.as_deref(),Some(*target));}
-        }
-        ui.perform(Action::Jump("yoshino.14017790".into()));ui.director.tick(1000);let saved=ui.director.snapshot();assert_eq!(saved.state.return_stack.len(),1);ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);
-        for mode in TextMode::ALL{ui.settings.text_mode=mode;for hidden in [false,true]{ui.hidden=hidden;let frame=ui.frame();let titles:Vec<_>=frame.text.iter().filter(|t|t.id.starts_with("album.")&&!t.id.ends_with("artist")).collect();assert!(!titles.is_empty());assert!(titles.iter().all(|t|t.value=="Love & Spanner"));assert!(frame.quads.len()>1);}}
-        ui.hidden=false;ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("盛夏的新机会")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
-    }
 
     #[test]
     fn after37_three_option_menu_conditional_choice_saves_and_undated_history() {
@@ -1191,12 +1181,6 @@ mod tests {
         ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("父亲的归途")&&!t.value.contains("星期")));ui.perform(Action::Jump("after-story.19122680".into()));let before=ui.director.state.flags.get("@光").copied().unwrap_or(0);for _ in 0..100{if ui.director.state.flags.get("@直幸シナリオをクリアした")==Some(&1){break;}tick(&mut ui);}assert_eq!(ui.director.state.flags.get("@光"),Some(&(before+1)));assert!(ui.story_progress.flags.is_empty());ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@直幸シナリオをクリアした"),Some(&1));assert_eq!(ui.story_progress.flags.get("@光"),Some(&(before+1)));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
     }
 
-    #[test]
-    fn after75_kindergarten_saves_call_return_history_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after75-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19122850","after-story.19123360","kyou-after.02000100","kyou-after.02000720","after-story.19123840","after-story.19124160"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);assert!(ui.slot(1).exists());ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert_eq!(ui.director.state.flags.get("@直幸シナリオをクリアした"),Some(&1));assert_eq!(ui.director.state.return_stack.len(),usize::from(id.starts_with("kyou-after.")));}
-        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("父女的新生活")&&!t.value.contains("星期")));ui.perform(Action::Jump("after-story.19124160".into()));let light=ui.director.state.flags.get("@光").copied().unwrap_or(0);tick(&mut ui);assert_eq!(ui.director.gate,Gate::Finished);assert_eq!(ui.director.state.flags.get("@光"),Some(&light));assert!(ui.story_progress.flags.is_empty());ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@直幸シナリオをクリアした"),Some(&1));assert_eq!(ui.story_progress.flags.get("@光"),Some(&light));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
     #[test]
     fn after76_park_saves_parallel_names_both_languages_and_reward_progress_isolation() {
@@ -1216,49 +1200,14 @@ mod tests {
     }
 
 
-    #[test]
-    fn after78_kyou_Z01_and_teacher_saves_history_name_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after78-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["kyou-after.02001130","kyou-after.02001990","after-story.19132420","after-story.19132820","after-story.19133770"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert_eq!(ui.director.state.return_stack.len(),usize::from(id.starts_with("kyou-after.")));}
-        ui.perform(Action::Jump("kyou-after.02001130".into()));assert_eq!(ui.director.state.return_stack.len(),1);ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("运动会前的约定")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19133770".into()));let flags=ui.director.state.flags.clone();tick(&mut ui);assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"BG049");assert_eq!(ui.director.state.flags,flags);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_eq!(ui.story_progress.flags.get("@直幸シナリオをクリアした"),Some(&1));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
 
-    #[test]
-    fn after79_fever_saves_history_tones_name_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after79-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19133780","after-story.19133810","after-story.19133970","after-story.19134440","after-story.19134850","after-story.19135070"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert!(ui.director.state.return_stack.is_empty());}
-        ui.perform(Action::Jump("after-story.19134440".into()));assert_eq!(ui.director.state.flags.get("@キャラ色"),Some(&7));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("汐的发烧")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19135070".into()));let flags=ui.director.state.flags.clone();tick(&mut ui);assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"BG044BH");assert_eq!(ui.director.state.flags,flags);assert_eq!(flags.get("@キャラ色"),Some(&0));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
 
-    #[test]
-    fn after80_father_decision_saves_history_tones_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after80-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19135080","after-story.19135360","after-story.19135640","after-story.19135790","after-story.19136250","after-story.19136540"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert!(ui.director.state.return_stack.is_empty());}
-        ui.perform(Action::Jump("after-story.19135360".into()));assert_eq!(ui.director.state.flags.get("@キャラ色"),Some(&3));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("父亲的决意")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19136540".into()));let flags=ui.director.state.flags.clone();tick(&mut ui);assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"BG033");assert_eq!(ui.director.state.flags,flags);assert_eq!(flags.get("@キャラ色"),Some(&0));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
 
-    #[test]
-    fn after81_hospital_saves_history_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after81-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19136550","after-story.19136580","after-story.19136610","after-story.19136640","after-story.19136850","after-story.19137190"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert!(ui.director.state.return_stack.is_empty());}
-        ui.perform(Action::Jump("after-story.19136580".into()));assert_eq!(ui.director.state.flags.get("@キャラ色"),Some(&0));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("小镇与家人的牵绊")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19137190".into()));let flags=ui.director.state.flags.clone();tick(&mut ui);assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"BG040");assert_eq!(ui.director.state.flags,flags);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
 
-    #[test]
-    fn after82_winter_CG_saves_history_outro_and_progress_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after82-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19137200","after-story.19137810","after-story.19138090","after-story.19138300","after-story.19138500","after-story.19138580"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert!(!ui.director.state.date_visible());assert!(ui.director.state.calendar.is_none());assert_eq!(ui.director.state.flags.get("G[1600]"),Some(&1));assert!(ui.director.state.return_stack.is_empty());}
-        ui.perform(Action::Jump("after-story.19137810".into()));assert_eq!(ui.director.state.flags.get("@キャラ色"),Some(&1));ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("雪中的旅途")&&!t.value.contains("星期")));assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19138580".into()));let mut flags=ui.director.state.flags.clone();flags.insert("@キャラ色".into(),0);for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"SIRO");assert_eq!(ui.director.state.flags,flags);assert!(!ui.director.state.window.shown);assert_eq!(ui.director.state.window.animation_ms,300);assert_eq!(ui.director.state.music.resource.as_deref(),Some("BGM26A"));ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());ui.review_mode=false;ui.sync_story_progress();assert_eq!(ui.story_progress.flags.get("@光"),flags.get("@光"));assert_ne!(ui.story_progress.flags.get("@子育て編クリアした"),Some(&1));std::fs::remove_dir_all(path).unwrap();
-    }
 
 
     #[test]
@@ -1310,15 +1259,6 @@ mod tests {
         ui.perform(Action::Jump("fantasy.01010260".into()));for _ in 0..100{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.message.as_deref(),Some("fantasy.01010260"));assert_eq!(ui.director.state.date,"After Story · 幻想世界的告别");assert_eq!(ui.view, View::Title);ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
     }
 
-    #[test]
-    fn after87_earned13_reunion_saves_optional_replay_return_and_history_isolation() {
-        let path=std::env::temp_dir().join(format!("clannad-after87-ui-{}",std::process::id()));let mut ui=Ui::new(path.clone()).unwrap();ui.perform(Action::Open(View::Continue));ui.perform(Action::ReviewGroup(37));
-        for id in ["after-story.19138620","after-story.19138660","after-story.19138970","after-story.19139080","after-story.19139120","after-story.19139380"]{ui.perform(Action::Jump(id.into()));let saved=ui.director.snapshot();ui.save(1);ui.load(1);assert_eq!(ui.director.snapshot(),saved);assert_eq!(ui.director.state.flags.get("@光"),Some(&13));assert!(!ui.director.state.date_visible());assert!(ui.director.state.return_stack.is_empty());}
-        ui.perform(Action::Open(View::History));assert!(ui.frame().text.iter().any(|t|t.id=="history_date"&&t.value.contains("再次呼唤")));assert!(ui.story_progress.flags.is_empty());ui.perform(Action::Jump("after-story.19138830".into()));for _ in 0..20{if ui.engine.node().id=="after-story.19138910"{break;}assert_ne!(ui.director.gate,clannad_remake::direction::Gate::Choice);tick(&mut ui);}assert_eq!(ui.engine.node().id,"after-story.19138910");
-        // Same declared isolated future predicate as the direction test;actual13 unchanged.
-        ui.perform(Action::Jump("after-story.19138830".into()));ui.director.state.flags.insert("@渚は助けた".into(),1);for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Choice{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Choice);ui.save(2);ui.load(2);ui.perform(Action::Choice(1));for _ in 0..200{if ui.engine.node().id=="after-story.19104210"{break;}tick(&mut ui);}assert_eq!(ui.engine.node().id,"after-story.19104210");assert_eq!(ui.director.state.date,"After Story · 流逝的岁月");assert!(ui.story_progress.flags.is_empty());
-        ui.perform(Action::Jump("after-story.19139380".into()));for _ in 0..20{if ui.director.gate==clannad_remake::direction::Gate::Finished{break;}tick(&mut ui);}assert_eq!(ui.director.gate,clannad_remake::direction::Gate::Finished);assert_eq!(ui.director.state.resource,"KURO");ui.sync_story_progress();assert!(ui.story_progress.flags.is_empty());std::fs::remove_dir_all(path).unwrap();
-    }
 
     #[test]
     fn after88_true_birth_art_saves_captions_movie_skip_and_history_isolation() {

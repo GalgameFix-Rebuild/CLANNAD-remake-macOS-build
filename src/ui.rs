@@ -384,6 +384,7 @@ impl Ui {
                 self.director
                     .now_ms
                     .saturating_sub(self.director.state.music.started_ms),
+                self.director.state.music.looping,
             );
             if self.audio.available() {
                 self.heard_music(theme);
@@ -450,7 +451,7 @@ impl Ui {
                         self.audio.play_voice(None);
                         self.audio.stop_effects();
                     }
-                    self.audio.restore_music(theme, 0);
+                    self.audio.restore_music(theme, 0, self.director.state.music.looping);
                     if self.audio.available() {
                         self.heard_music(theme);
                     }

@@ -304,10 +304,10 @@ impl Audio {
     }
     pub fn set_theme(&mut self, theme: &'static str) {
         if self.theme != theme {
-            self.restore_music(theme, 0);
+            self.restore_music(theme, 0, true);
         }
     }
-    pub fn restore_music(&mut self, theme: &'static str, elapsed_ms: u64) {
+    pub fn restore_music(&mut self, theme: &'static str, elapsed_ms: u64, looping: bool) {
         self.theme = theme;
         if let Some(nature) = &self.nature {
             if !self.nature_enabled || matches!(theme, "fantasy" | "title") {
@@ -355,7 +355,7 @@ impl Audio {
         };
         match loaded {
             Ok(mut source) => {
-                source.set_looping(!["BGM33", "OP00"].contains(&theme));
+                source.set_looping(looping);
                 self.decoded_music = Some((theme, source.clone()));
                 if let Err(error) = source.try_seek(std::time::Duration::from_millis(elapsed_ms)) {
                     eprintln!("Music restore seek failed: {error}");
@@ -705,7 +705,12 @@ impl Audio {
         }
     }
     pub fn pause_scene_audio(&mut self) {
-        if self.theme == TV_ENDING && let Some(player) = &self.music { player.pause(); }
+        // Movie audio follows the frozen picture; ordinary BGM keeps playing in menus.
+        if matches!(self.theme, "OP00" | TV_ENDING)
+            && let Some(player) = &self.music
+        {
+            player.pause();
+        }
         for track in &self.ambient {
             if let Some(player) = &track.player {
                 player.pause();
@@ -729,7 +734,11 @@ impl Audio {
         }
     }
     pub fn resume_scene_audio(&mut self) {
-        if self.theme == TV_ENDING && let Some(player) = &self.music { player.play(); }
+        if matches!(self.theme, "OP00" | TV_ENDING)
+            && let Some(player) = &self.music
+        {
+            player.play();
+        }
         for track in &self.ambient {
             if let Some(player) = &track.player {
                 player.play();
@@ -986,6 +995,34 @@ mod tests {
     }
 
     #[test]
+    fn scene_pause_freezes_movies_and_keeps_other_music_audible() {
+        for theme in music::specifications()
+            .iter()
+            .map(|track| track.theme.as_str())
+            .chain(std::iter::once(TV_ENDING))
+        {
+            let mut audio = Audio::inactive();
+            audio.restore_music(theme, 0, !matches!(theme, "OP00" | TV_ENDING));
+            let (player, _output) = Player::new();
+            player.append(
+                rodio::source::SineWave::new(440.)
+                    .take_duration(std::time::Duration::from_secs(1)),
+            );
+            audio.music = Some(player);
+
+            audio.pause_scene_audio();
+            audio.update_mix(250, MusicContext::Pause);
+            let player = audio.music.as_ref().unwrap();
+            assert!(!player.empty(), "{theme}");
+            assert_eq!(player.is_paused(), matches!(theme, "OP00" | TV_ENDING), "{theme}");
+            assert!(player.volume() > 0., "{theme}");
+
+            audio.resume_scene_audio();
+            assert!(!audio.music.as_ref().unwrap().is_paused(), "{theme}");
+        }
+    }
+
+    #[test]
     fn opening_movie_and_story_music_follow_independent_volume_controls() {
         let mut audio = Audio::inactive();
         let mut settings = AudioSettings::default();
@@ -993,7 +1030,7 @@ mod tests {
         settings.volumes[AudioBus::Music.index()] = 0.;
         settings.volumes[AudioBus::Movie.index()] = 0.75;
         settings.mute_unfocused = true;
-        audio.restore_music("OP00", 8000);
+        audio.restore_music("OP00", 8000, false);
         let (player, _output) = Player::new();
         audio.music = Some(player);
         audio.apply_settings(&settings);

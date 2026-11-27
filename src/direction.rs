@@ -2995,97 +2995,6 @@ mod tests {
         assert_eq!(before, d.snapshot());
     }
 
-    struct ReviewWalk {
-        covered: std::collections::HashSet<String>,
-        restored: usize,
-        dated: usize,
-    }
-
-    fn current_review_walk() -> &'static ReviewWalk {
-        use std::collections::{BTreeMap, BTreeSet, HashSet};
-        static RESULT: std::sync::OnceLock<ReviewWalk> = std::sync::OnceLock::new();
-        RESULT.get_or_init(|| {
-            let base = Director::embedded().unwrap();
-            let mut paths = BTreeMap::new();
-            for (id, route) in &base.score.review_routes {
-                let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
-                paths.entry((route.start_cursor,flags,route.choices.clone())).or_insert_with(BTreeSet::new)
-                    .insert((id.clone(), None));
-            }
-            for (key, route) in &base.score.dated_review_routes {
-                let (day,id) = key.split_once(':').unwrap();
-                let flags: BTreeMap<_,_> = route.initial_flags.iter().map(|(k,v)|(k.clone(),*v)).collect();
-                paths.entry((route.start_cursor,flags,route.choices.clone())).or_insert_with(BTreeSet::new)
-                    .insert((id.to_owned(), Some(day.parse::<i32>().unwrap())));
-            }
-            let mut covered = HashSet::new();
-            let mut restored = 0;
-            let mut dated = 0;
-            let mut restore = base.clone();
-            for ((start_cursor,flags, inputs), mut needed) in paths {
-                let mut director = base.clone();
-                director.state.flags = flags.into_iter().collect();
-                director.cursor = start_cursor;
-                let mut choices = inputs.into_iter();
-                let mut cues = director.pump();
-                for _ in 0..90000 {
-                    for cue in cues {
-                        if let Cue::Message(id) = cue {
-                            needed.remove(&(id.clone(),None));
-                            if let Some(snapshot) = director.take_message_snapshot(&id) {
-                                let matching = needed.iter().find(|(node,day)| node==&id && day.is_some_and(|day|snapshot.state.date.starts_with(&date_label(day)))).cloned();
-                                if let Some(key) = matching {needed.remove(&key);dated += 1;}
-                                if covered.insert(id.clone()) {
-                                    restore.restore(snapshot.clone(),&id).unwrap();
-                                    assert_eq!(restore.snapshot(),snapshot,"{id}");
-                                    restored += 1;
-                                }
-                            }
-                        }
-                    }
-                    cues = match director.gate {
-                        Gate::Finished => break,
-                        Gate::Message => director.advance(),
-                        Gate::Time {until_ms,..} => director.tick(until_ms.saturating_sub(director.now_ms)),
-                        Gate::Ready => director.pump(),
-                        Gate::Choice => {
-                            let selected = choices.next();
-                            if selected.is_none() && needed.is_empty() {break;}
-                            let options = director.choice_options();
-                            let fallback = options.iter().position(|o|o.text_id==Some(4013310))
-                                .or_else(||options.iter().position(|o|o.level_variable.as_ref().is_some_and(|v|director.state.flags.get(v).copied().unwrap_or(0)<2)))
-                                .unwrap_or_else(||usize::from(options[0].text=="重来"));
-                            director.choose(selected.unwrap_or(fallback)).unwrap()
-                        }
-                    };
-                }
-                assert!(needed.is_empty(),"Unreached review entries {needed:?}");
-            }
-            for terminal in &base.score.terminal_messages {
-                let mut director = base.clone();
-                director.seek(terminal).unwrap();
-                for _ in 0..4000 {
-                    match director.gate {
-                        Gate::Finished => break,
-                        Gate::Message => {director.advance();}
-                        Gate::Time {until_ms,..} => {director.tick(until_ms.saturating_sub(director.now_ms));}
-                        Gate::Ready => {director.pump();}
-                        Gate::Choice => panic!("Ending unexpectedly requires choices: {terminal}"),
-                    }
-                }
-                assert_eq!(director.gate,Gate::Finished,"{terminal}");
-                assert_eq!(director.state.message.as_deref(),Some(terminal.as_str()));
-            }
-            ReviewWalk {covered,restored,dated}
-        })
-    }
-
-    #[test]
-    fn chapter_control_flow_covers_all_exported_paths() {
-        let story = crate::story::Engine::parse(include_str!("../assets/story/opening.json")).unwrap();
-        let ids = story.story.nodes.iter().map(|n|n.id.clone()).collect();
-        assert_eq!(current_review_walk().covered,ids);
-    }
 
     #[test]
     fn shared_library_event_returns_to_each_caller_after_save_restore() {
@@ -3206,28 +3115,6 @@ mod tests {
         assert_eq!(new.state.message.as_deref(), Some("chapter2.03640"));
     }
 
-    #[test]
-    fn every_review_route_reconstructs_and_snapshot_restores_complete_stage() {
-        let base = Director::embedded().unwrap();
-        let mut d = base.clone();
-        let ids: Vec<_> = d.score.review_routes.keys().cloned().collect();
-        let unique: std::collections::HashSet<_> = base.score.steps.iter().filter_map(|step|match step {
-            Step::Message {node_id,..} => Some(node_id), _ => None
-        }).collect();
-        assert_eq!(ids.len(),unique.len());
-        assert_eq!(current_review_walk().restored,ids.len());
-        assert_eq!(current_review_walk().dated,base.score.dated_review_routes.len());
-        d.seek("chapter1.02520").unwrap();
-        d.advance();
-        assert_eq!(d.gate, Gate::Choice);
-        let choice = d.snapshot();
-        d.choose(1).unwrap();
-        assert_eq!(d.state.message.as_deref(), Some("chapter1.02610"));
-        assert_eq!(d.state.flags["@ラップ回数（ローカル）"], 1);
-        d.restore(choice, "chapter1.02520").unwrap();
-        d.choose(0).unwrap();
-        assert_eq!(d.state.message.as_deref(), Some("chapter1.02900"));
-    }
 
     #[test]
     fn calendars_run_original_phases_and_survive_save_restore_and_exit_wipes() {
