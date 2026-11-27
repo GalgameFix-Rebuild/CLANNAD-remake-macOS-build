@@ -1432,8 +1432,11 @@ impl Ui {
                 if let Some(credit) = &definition.credit {
                     let heading = resource.starts_with("SPSCJOB");
                     let text = match (heading, credit.heading.as_str()) {
+                        (true, "program") => "code & UI",
+                        (true, "graphics") => "art remake",
+                        (true, "effect") => "staging",
+                        (false, "program" | "graphics" | "effect") => "Murongxin",
                         (true, heading) => heading,
-                        (false, "program") => "Murongxin",
                         (false, _) => credit.names.as_str(),
                     };
                     if !light_background {
