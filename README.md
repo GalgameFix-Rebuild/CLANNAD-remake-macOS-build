@@ -4,7 +4,7 @@
 
 <h1 align="center"><img src="assets/branding/clannad-wordmark.png" width="188" alt="CLANNAD" align="middle"> 重制版</h1>
 
-<p align="center"><strong>学园篇 · After Story</strong><br>从雪原的序章，到樱花坡道上朋也与渚的相遇。</p>
+<p align="center"><strong>学园篇 · After Story</strong><br>从樱花坡道上朋也与渚的相遇 到 </p>
 
 <p align="center">
   <a href="#开始游玩">开始游玩</a>　·　<a href="#阅读与鉴赏">阅读与鉴赏</a>　·　<a href="#高清素材">4× 高清素材</a>　·　<a href="#从源码构建">从源码构建</a>
@@ -33,7 +33,7 @@ Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，�
 | --- | --- |
 | **Config → 文本与字体** | 在简体中文、日文和中日双语之间切换，分别调整两种语言的字号。[文字与声音设置](docs/settings.md) |
 | **阅读工具条 → 历史** | 找回刚刚读过的台词，重听那句配音，或从该句继续阅读。 |
-| **Extras → 剧情时间线** | 在一张图上查看两篇的 6,700 个场景和 310 处选择。单击看详情，双击从节点游玩。[时间线操作](docs/timeline.md) |
+| **Extras → 剧情时间线** | 在一张图上查看两篇的 6,700 个场景和 310 处选择。单击看详情，双击从节点游玩。 |
 | **Extras → 音乐鉴赏 / CG 鉴赏** | 重听配乐，查看同一场景的不同 CG。Extras 也收录制作人员与本地成就。 |
 
 <details>
@@ -154,9 +154,8 @@ python3 tools/package.py --profile release
 
 | 想了解的内容 | 文档 |
 | --- | --- |
-| 剧情分支、演出时钟与存档恢复 | [引擎设计](docs/design/README.md) · [章节制作与验收](docs/chapters-v5.md) |
-| 重绘背景、立绘与事件 CG | [章节美术清单](assets/art/chapter-provenance.json) · [角色绘制指导](docs/character-sprite-guide.md) |
-| 原作文本、音效与配乐 | [原素材参考](docs/original-reference.md) · [音频来源](assets/audio/provenance.json) |
+| 重绘背景、立绘与事件 CG | [章节美术清单](assets/art/chapter-provenance.json) |
+| 原作音效与配乐 | [音频来源](assets/audio/provenance.json) |
 | 字体与署名 | [思源黑体来源](assets/fonts/sans-provenance.json) · [字体许可](assets/fonts/OFL.txt) |
 | 当前分支的构建与验收 | [构建工作流](.github/workflows/desktop.yml) · [功能待办](TODO.md) |
 

@@ -6,6 +6,12 @@
 /reference/
 /AGENTS.md
 
+# Local development records, with exceptions for user and release guides
+/docs/**
+!/docs/settings.md
+!/docs/windows.md
+!/docs/windows-signing.md
+
 # Local artwork review and interface prototypes
 /art-review/
 /ui-preview/
