@@ -1377,6 +1377,10 @@ impl Ui {
         let mut layers = Vec::new();
         for active in &state.psc {
             if let Some(definition) = self.director.psc_definition(active.index) {
+                // The remake's art and staging share one credit card.
+                if definition.credit.as_ref().is_some_and(|credit| credit.heading == "effect") {
+                    continue;
+                }
                 for layer in &definition.layers {
                     if layer.visible {
                         layers.push((active, definition, layer));
@@ -1442,9 +1446,8 @@ impl Ui {
                     let heading = resource.starts_with("SPSCJOB");
                     let text = match (heading, credit.heading.as_str()) {
                         (true, "program") => "code & UI",
-                        (true, "graphics") => "art remake",
-                        (true, "effect") => "staging",
-                        (false, "program" | "graphics" | "effect") => "Murongxin",
+                        (true, "graphics") => "art remake & staging",
+                        (false, "program" | "graphics") => "Murongxin",
                         (true, heading) => heading,
                         (false, _) => credit.names.as_str(),
                     };
