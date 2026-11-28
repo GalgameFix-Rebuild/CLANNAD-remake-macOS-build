@@ -120,7 +120,7 @@ impl Timeline {
         }
         was_open
     }
-    fn rebuild(&mut self, engine: &Engine, archive: &archive::Archive) {
+    fn rebuild(&mut self, engine: &Engine, archive: &archive::Archive, mut cursor: Option<u64>) {
         self.width = MAP.width;
         self.height = MAP.height;
         let locate = |v: &visits::Visit| {
@@ -145,7 +145,6 @@ impl Timeline {
         self.current = MAP.start;
         self.active_edges.clear();
         self.current_choice = None;
-        let mut cursor = self.journal.resume;
         let mut next = None;
         while let Some(&j) = cursor.and_then(|id| self.journal.by_id.get(&id)) {
             let v = &self.journal.visits[j];
@@ -544,6 +543,7 @@ impl Ui {
                 .any(|b| matches!(b.action, Action::Timeline(_)) && contains(b.rect, point))
     }
     pub(super) fn open_timeline(&mut self) {
+        let from_story = matches!(self.previous, View::Play | View::End);
         let s = &mut self.timeline;
         if !s.journal.imported {
             let cursor = s.journal.cursor;
@@ -584,7 +584,24 @@ impl Ui {
         s.details = false;
         s.last_click = None;
         s.folded.clear();
-        s.rebuild(&self.engine, &self.archive);
+        let cursor = if from_story {
+            s.journal.cursor.filter(|_| !self.review_mode).map(|c| c.0)
+        } else {
+            s.journal.resume
+        };
+        s.rebuild(&self.engine, &self.archive, cursor);
+        if from_story && (self.review_mode || s.journal.current().is_none()) {
+            let node = self.engine.node();
+            let options = self.director.choice_options();
+            s.current = MAP
+                .menus
+                .get(&node.id)
+                .and_then(|menus| menus.iter().find(|&&i| MAP.nodes[i].matches_options(options)))
+                .or_else(|| MAP.scenes.get(&node.id))
+                .or_else(|| self.archive.scene_entry(node).and_then(|id| MAP.scenes.get(id)))
+                .copied()
+                .unwrap_or(s.current);
+        }
         s.browsing = None;
         s.directory_offset = 0.;
         s.zoom = 0.90;
@@ -593,6 +610,7 @@ impl Ui {
         let anchor = (s.x + p.x * s.zoom, s.y + p.y * s.zoom);
         s.scale_to(0.54, anchor);
         s.y = anchor.1 - s.world_y(s.current, s.zoom) * s.zoom;
+        s.trace.set(Some(Origin::Node(s.current)));
         self.toast = None;
     }
     fn play_from_timeline(&mut self, i: usize) {
@@ -880,6 +898,113 @@ mod tests {
             ui.apply_cues(cues);
         }
         panic!("timeline anchor was not reached");
+    }
+
+    #[test]
+    fn opening_from_review_locates_live_scenes_and_choices_without_changing_continue() {
+        let (mut ui, dir) = super::super::tests::temporary_ui("timeline-live-position");
+        ui.perform(Action::Jump("after-story.19000030".into()));
+        ui.perform(Action::Open(View::Timeline));
+        assert_eq!(ui.timeline.current, MAP.scenes["after-story.19000030"]);
+        let current = ui.timeline.current;
+        assert_eq!(ui.timeline.trace.origin, Some(Origin::Node(current)));
+        assert!(
+            ui.frame()
+                .text
+                .iter()
+                .any(|text| text.id == "tl-current" && text.value == "当前位置")
+        );
+        ui.frame();
+        assert_eq!(ui.timeline.trace.origin, Some(Origin::Node(current)));
+        let (other, rect) = *ui
+            .timeline
+            .cards
+            .iter()
+            .find(|(i, r)| *i != current && r[2] > 14. && r[0] >= ui.timeline.left())
+            .unwrap();
+        ui.pointer_moved((rect[0] + rect[2] / 2., rect[1] + rect[3] / 2.));
+        ui.frame();
+        assert_eq!(ui.timeline.trace.origin, Some(Origin::Node(other)));
+        ui.pointer_moved((570., 704.));
+        ui.frame();
+        assert_eq!(ui.timeline.trace.origin, Some(Origin::Node(current)));
+        ui.timeline_control(Control::Fit);
+        ui.frame();
+        assert_eq!(ui.timeline.trace.origin, None);
+        ui.timeline_control(Control::Exit);
+        ui.play_from_timeline(MAP.start);
+        let resume = ui.timeline.journal.resume;
+        let visits = ui.timeline.journal.visits.len();
+        let saved = std::fs::read(ui.slot(0)).unwrap();
+        for entry in ["chapter2.ryou.02002020", "after-story.19000030"] {
+            let message = ui
+                .engine
+                .story
+                .nodes
+                .iter()
+                .find(|node| node.id != entry && ui.archive.scene_entry(node) == Some(entry))
+                .unwrap()
+                .id
+                .clone();
+            ui.perform(Action::Jump(message.clone()));
+            let stage = ui.director.snapshot();
+            ui.perform(Action::Open(View::Timeline));
+            let current = MAP.scenes[entry];
+            assert_eq!(ui.timeline.current, current);
+            assert_eq!(ui.timeline.selected, Some(current));
+            assert_eq!(ui.timeline.after, MAP.routes[MAP.route_ids[current]].after);
+            let frame = ui.frame();
+            assert!(ui.timeline.cards.iter().any(|&(i, r)| {
+                i == current
+                    && r[0] >= ui.timeline.left()
+                    && r[1] >= 104.
+                    && r[0] + r[2] <= 1280.
+                    && r[1] + r[3] <= ui.timeline.bottom()
+            }));
+            assert!(
+                frame
+                    .text
+                    .iter()
+                    .any(|text| text.id == "tl-current" && text.value == "当前位置")
+            );
+            ui.timeline_control(Control::Exit);
+            assert_eq!(ui.view, View::Play);
+            assert_eq!(ui.engine.node().id, message);
+            assert_eq!(ui.director.snapshot(), stage);
+        }
+        let menu = MAP.menus["chapter1.02390"][0];
+        ui.perform(Action::Jump(MAP.nodes[menu].entry_message.clone()));
+        advance_until(&mut ui, |u| u.director.gate == Gate::Choice);
+        assert!(MAP.nodes[menu].matches_options(ui.director.choice_options()));
+        ui.perform(Action::Open(View::Timeline));
+        assert_eq!(ui.timeline.current, menu);
+        assert_eq!(ui.timeline.selected, Some(menu));
+        assert_eq!(ui.timeline.journal.resume, resume);
+        assert_eq!(ui.timeline.journal.visits.len(), visits);
+        assert_eq!(std::fs::read(ui.slot(0)).unwrap(), saved);
+        ui.perform(Action::Open(View::Title));
+        ui.perform(Action::Open(View::Timeline));
+        assert_eq!(ui.timeline.current, MAP.start);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn opening_from_play_after_rollback_follows_the_current_visit() {
+        let (mut ui, dir) = super::super::tests::temporary_ui("timeline-rollback-position");
+        ui.perform(Action::Start(false));
+        advance_until(&mut ui, |u| u.timeline.journal.cursor.is_some());
+        let start = ui.timeline.journal.cursor.unwrap().0;
+        advance_until(&mut ui, |u| u.timeline.journal.cursor.unwrap().0 != start);
+        let resume = ui.timeline.journal.resume;
+        ui.perform(Action::Rollback);
+        assert_ne!(ui.timeline.journal.cursor.map(|c| c.0), resume);
+        let current = MAP.scenes[ui.archive.scene_entry(ui.engine.node()).unwrap()];
+        ui.perform(Action::Open(View::Timeline));
+        assert_eq!(ui.timeline.current, current);
+        assert_eq!(ui.timeline.selected, Some(current));
+        let frame = ui.frame();
+        assert!(frame.text.iter().any(|text| text.id == "tl-current"));
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

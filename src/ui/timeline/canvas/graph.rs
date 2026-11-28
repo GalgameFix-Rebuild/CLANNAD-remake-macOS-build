@@ -568,7 +568,7 @@ pub(super) fn draw(
             label(
                 f,
                 "tl-current",
-                if s.journal.resume.is_some() {
+                if s.journal.resume.is_some() || s.current != MAP.start {
                     "当前位置"
                 } else {
                     "故事起点"

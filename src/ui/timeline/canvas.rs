@@ -577,7 +577,16 @@ impl Ui {
             .pinned
             .filter(|_| s.details && !s.library && z >= 0.085)
             .map(|(n, r)| Origin::Answer(n, r));
-        s.trace.set(hovering.or(pinned));
+        let origin = hovering.or(pinned).or_else(|| {
+            (!s.dragged
+                && !s.library
+                && z >= 0.085
+                && s.browsing.is_none()
+                && s.selected == Some(s.current)
+                && s.cards.iter().any(|(i, _)| *i == s.current))
+            .then_some(Origin::Node(s.current))
+        });
+        s.trace.set(origin);
         if matches!(s.trace.origin, Some(Origin::Node(_))) {
             if s.trace.edges.is_empty() {
                 label(
