@@ -21,6 +21,7 @@
 # Local Python tools, with exceptions for build, CI and release workflows
 /tools/**/*.py
 !/tools/prepare_linux.py
+!/tools/install_linux_desktop.py
 !/tools/import_tv_ending.py
 !/tools/export_timeline.py
 !/tools/chapter_dates.py

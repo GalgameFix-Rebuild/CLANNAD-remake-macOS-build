@@ -71,6 +71,8 @@ Linux 可通过 `--wayland` 或 `--x11` 显式选择窗口后端，例如 `./lau
 
 Linux 的日常开发构建用 `bash tools/build.sh build --locked`。x86_64下仅本项目通过工作区编译包装器使用medium代码模型，避免内嵌音画超过2GB时的相对寻址溢出；第三方依赖复用既有缓存。配音使用有序编号表，避免编译两万余条字符串匹配分支。通常需要 ALSA 开发包；本机已有 ALSA 运行库时，脚本也可建立私有链接支持，不修改系统目录。
 
+Linux 发行包附带程序图标、使用说明和可选的桌面入口安装工具。在解压目录运行 `python3 tools/install_linux_desktop.py` 可注册应用菜单和任务栏图标，兼容 Wayland 与 X11；移动目录后重新运行此命令。源码目录也可使用此工具。
+
 Windows 和 macOS 的手动 CI 使用 `cargo build --release --locked` 构建发行配置。Windows 移植需先验证包含完整标准资源的发行版可执行文件，再用便携 ZIP 在 Windows 10/11 上检查首次启动、音画和存读档。[平台计划](TODO.md)
 
 日常章节采用增量复查，复用旧章节的记录和编译缓存。装有本地复查工具时，可用 `python3 -m unittest discover -s tools -p 'test_april30_chapters.py'` 检查4月30日的续接和时间线，用 `python3 tools/verify_chapters.py --groups 18 --skip-smoke` 在独立Xvfb窗口和临时存档中检查游戏。Rust 定向测试可用 `bash tools/build.sh test --locked april30` 运行。

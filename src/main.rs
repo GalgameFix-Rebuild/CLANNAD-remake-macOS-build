@@ -237,6 +237,28 @@ impl ApplicationHandler for App {
             .with_min_inner_size(window_size::MIN_SIZE)
             .with_visible(false);
         let result = (|| -> Result<render::Renderer> {
+            #[cfg(target_os = "linux")]
+            let attributes = {
+                // X11 reads the window icon; Wayland shells resolve the matching
+                // desktop entry by app ID instead.
+                const APP_ID: &str = "org.springhill.clannad-remake";
+                let image = image::load_from_memory(include_bytes!("../assets/branding/app-icon.png"))
+                    .context("decode Linux application icon")?
+                    .thumbnail(256, 256)
+                    .into_rgba8();
+                let (width, height) = image.dimensions();
+                let icon = winit::window::Icon::from_rgba(image.into_raw(), width, height)?;
+                let attributes = attributes.with_window_icon(Some(icon));
+                if winit::platform::x11::ActiveEventLoopExtX11::is_x11(events) {
+                    winit::platform::x11::WindowAttributesExtX11::with_name(
+                        attributes, APP_ID, "clannad-remake",
+                    )
+                } else {
+                    winit::platform::wayland::WindowAttributesExtWayland::with_name(
+                        attributes, APP_ID, "clannad-remake",
+                    )
+                }
+            };
             let window = Arc::new(events.create_window(attributes)?);
             #[cfg(target_os = "linux")]
             if winit::platform::x11::ActiveEventLoopExtX11::is_x11(events) {

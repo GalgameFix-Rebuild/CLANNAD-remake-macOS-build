@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CLANNAD
+Name[zh_CN]=CLANNAD 重制
+Comment=CLANNAD visual novel remake
+Exec=@EXEC@
+Path=@WORKDIR@
+Icon=@ICON@
+Terminal=false
+Categories=Game;AdventureGame;
+StartupNotify=true
+StartupWMClass=org.springhill.clannad-remake

@@ -22,6 +22,14 @@ if system=='darwin':
 else:binary=output/source.name
 shutil.copy2(source,binary)
 if system!='windows':binary.chmod(0o755)
+if system=='linux':
+    for relative in ['tools/install_linux_desktop.py',
+                     'packaging/linux/org.springhill.clannad-remake.desktop.in',
+                     'assets/branding/app-icon.png']:
+        destination=output/relative
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(base/relative,destination)
+    shutil.copy2(base/'packaging/linux/README.txt',output/'README-Linux.txt')
 if args.profile=='debug' and system=='linux' and shutil.which('strip'):
     subprocess.run(['strip',str(binary)],check=True)
 for file,name_ in [(base/'README.md','README.md'),(base/'assets/fonts/OFL.txt','FONT-LICENSE.txt'),(base/'assets/audio/provenance.json','AUDIO-PROVENANCE.json'),(base/'assets/branding/provenance.json','BRAND-PROVENANCE.json'),(base/'assets/art/title-v1/provenance.json','TITLE-ART-PROVENANCE.json')]:
