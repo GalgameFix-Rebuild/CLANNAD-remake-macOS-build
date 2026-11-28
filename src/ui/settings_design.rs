@@ -1047,7 +1047,7 @@ impl Ui {
         }
         let label = match target {
             SliderTarget::TextSpeed => format!("{}字/秒", displayed.round() as u32),
-            SliderTarget::FontColor(..) => (displayed.round() as u32).to_string(),
+            SliderTarget::FontColor(..) | SliderTarget::FontSize(_) => (displayed.round() as u32).to_string(),
             _ => format!("{}%", (displayed * 100.).round() as u32),
         };
         f.styled_text(

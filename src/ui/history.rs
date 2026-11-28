@@ -38,6 +38,7 @@ pub(super) struct History {
     cover: Vec<Quad>,
     date: String,
     mode: TextMode,
+    fonts: FontPreferences,
     languages_open: bool,
     nav_hover: [f32; 2],
     scroll_y: f32,
@@ -89,12 +90,13 @@ impl History {
         let primary = primary_index(self.mode);
         let mut y = 0.;
         for row in &mut self.rows {
-            let mut height = line_height(&row.lines[primary], BODY_WIDTH, 21.);
+            let mut height = line_height(&row.lines[primary], BODY_WIDTH, 21. * self.fonts.size_scale(self.mode.primary()));
             if self.mode.bilingual() {
-                height += 4. + line_height(&row.lines[1 - primary], BODY_WIDTH, 16.);
+                let secondary = if primary == 0 { FontTarget::Japanese } else { FontTarget::Game };
+                height += 4. + line_height(&row.lines[1 - primary], BODY_WIDTH, 16. * self.fonts.size_scale(secondary));
             }
             row.start = y;
-            row.height = height.max(line_height(&row.names[primary], 64., 15.)) + 32.;
+            row.height = height.max(line_height(&row.names[primary], 64., 15. * self.fonts.size_scale(self.mode.primary()))) + 32.;
             y += row.height;
         }
         self.height = y;
@@ -234,6 +236,7 @@ impl Ui {
             date: date_caption(&self.director.state.date),
             cover,
             mode: self.settings.text_mode,
+            fonts: self.font_preferences.clone(),
             ..Default::default()
         };
         self.history.layout();
@@ -278,6 +281,12 @@ impl Ui {
     }
 
     pub(super) fn draw_history(&mut self, f: &mut Frame) {
+        if self.history.fonts != self.font_preferences {
+            let at_bottom = self.history.scroll_y >= self.history.max_scroll();
+            self.history.fonts = self.font_preferences.clone();
+            self.history.layout();
+            self.history.scroll_y = if at_bottom { self.history.max_scroll() } else { self.history.scroll_y.min(self.history.max_scroll()) };
+        }
         let h = &self.history;
         let pointer = self.menu.local_point(false, self.cursor);
         let hover = [0.83, 0.90, 0.84, 1.];
@@ -403,7 +412,7 @@ impl Ui {
                 name_color,
             );
             f.text.last_mut().unwrap().font = h.mode.primary();
-            let main_height = line_height(&row.lines[primary], BODY_WIDTH, 21.);
+            let main_height = line_height(&row.lines[primary], BODY_WIDTH, 21. * h.fonts.size_scale(h.mode.primary()));
             f.text(
                 format!("history_text{index}"),
                 &row.lines[primary],
@@ -421,7 +430,7 @@ impl Ui {
                         BODY_X,
                         line_y + main_height + 4.,
                         BODY_WIDTH,
-                        line_height(secondary, BODY_WIDTH, 16.),
+                        line_height(secondary, BODY_WIDTH, 16. * h.fonts.size_scale(if primary == 0 { FontTarget::Japanese } else { FontTarget::Game })),
                     ],
                     16.,
                     QUIET,

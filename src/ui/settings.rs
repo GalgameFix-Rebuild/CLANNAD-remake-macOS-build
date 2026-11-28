@@ -5,6 +5,7 @@ use crate::{audio::AudioBus, render::Rect};
 
 #[derive(Clone, Debug)]
 pub enum SettingChange {
+    FontSize(crate::fonts::FontTarget, f32),
     FontColor(
         crate::fonts::FontTarget,
         crate::fonts::FontColor,
@@ -441,7 +442,7 @@ impl Ui {
             self.settings.text_mode,
             [x + 16., y + 46., w - 32., h - 56.],
             22.,
-            1,
+            1, &self.font_preferences,
         );
         // Anchor the speaker badge to the actual text, including bilingual
         // layouts, instead of leaving it at a fixed height over a short line.

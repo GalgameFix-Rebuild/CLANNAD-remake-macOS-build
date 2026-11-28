@@ -82,6 +82,8 @@ pub struct Text {
     pub color: [u8; 4],
     pub style: TextStyle,
     pub font: FontTarget,
+    /// Flow layout has already applied the player's size to this text and its bounds.
+    pub font_size_is_final: bool,
     /// Whole-surface animation scale, applied after shaping around the text origin.
     pub presentation_scale: f32,
     /// Logical viewport, transformed together with the containing menu.
@@ -96,6 +98,23 @@ enum FontOverride {
     Fixed(&'static str),
 }
 impl Text {
+    pub(crate) fn effective_size(&self, fonts: &FontPreferences) -> f32 {
+        if self.font_size_is_final || matches!(self.family_override, Some(FontOverride::Fixed(_))) {
+            return self.size;
+        }
+        let preferred = self.size * fonts.size_scale(self.font);
+        if self.font != FontTarget::Ui || preferred <= self.size {
+            return preferred;
+        }
+        // Keep menu labels inside their authored cells. The window transform still
+        // applies afterwards, so resizing and pointer coordinates share one scale.
+        let width = self.rect[2].max(1.);
+        let lines: f32 = self.value.split('\n').map(|line| {
+            let units: f32 = line.chars().map(|c| if c.is_ascii() { 0.6 } else { 1. }).sum();
+            (units * preferred / width).ceil().max(1.)
+        }).sum();
+        preferred.min((self.rect[3] / (lines * 1.5)).max(self.size))
+    }
     fn effective_color(&self, fonts: &FontPreferences) -> [u8; 4] {
         if matches!(self.family_override, Some(FontOverride::Fixed(_))) {
             return self.color;
@@ -330,6 +349,7 @@ impl Frame {
             color,
             style,
             font: FontTarget::Ui,
+            font_size_is_final: false,
             presentation_scale: 1.,
             clip: None,
             family_override: None,
@@ -707,7 +727,7 @@ impl Renderer {
             });
             let single_line = text.family_override.is_some() || caption.is_some();
             let style = text.effective_style(&frame.fonts);
-            let size = text.size * scale;
+            let size = text.effective_size(&frame.fonts) * scale;
             let width = text.rect[2] * scale;
             let height = text.rect[3] * scale;
             let cached = self
@@ -774,8 +794,8 @@ impl Renderer {
                     let span_attrs = attrs
                         .clone()
                         .metrics(Metrics::new(
-                            caption_size * scale,
-                            caption_size * scale * 1.5,
+                            caption_size * size / text.size,
+                            caption_size * size / text.size * 1.5,
                         ))
                         .weight(
                             self.family_weights
@@ -845,7 +865,7 @@ impl Renderer {
                     .0
                     .saturating_sub(cached.resolved_weight.0)
                     .min(300);
-                text.size * f32::from(deficit) / 9000. * scale * text_scale
+                text.effective_size(&frame.fonts) * f32::from(deficit) / 9000. * scale * text_scale
             } else {
                 0.
             };

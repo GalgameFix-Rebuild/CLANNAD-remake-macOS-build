@@ -356,10 +356,11 @@ impl Ui {
     }
 
     pub fn text_search_active(&self) -> bool {
-        self.review_search_active() || self.font_search_active()
+        self.review_search_active() || self.font_search_active() || self.font_size_edit_active()
     }
 
     pub fn text_search_rect(&self) -> Option<Rect> {
+        if self.font_size_edit_active() { return self.font_size_edit_rect(); }
         if self.review_search_active() {
             self.buttons
                 .iter()
@@ -376,6 +377,7 @@ impl Ui {
     }
 
     pub fn blur_text_search(&mut self) {
+        self.finish_font_size_edit();
         self.blur_review_search();
         self.blur_font_search();
     }
@@ -389,6 +391,7 @@ impl Ui {
     }
 
     pub fn type_search_query(&mut self, text: &str) {
+        if self.font_size_edit_active() { self.type_font_size(text); return; }
         if self.review_search_active() {
             self.review_browser
                 .query

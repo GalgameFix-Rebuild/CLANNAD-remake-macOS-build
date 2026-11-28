@@ -6,10 +6,15 @@ use std::time::Instant;
 impl Ui {
     pub(super) fn change_setting(&mut self, change: SettingChange) -> Signal {
         use SettingChange::*;
-        let font_color = matches!(change, FontColor(..));
+        let font_color = matches!(change, FontColor(..) | FontSize(..));
         let keep_revealed = matches!(change, TextSpeed(_) | InstantText) && self.complete();
         let mut window_changed = false;
         match change {
+            FontSize(target, delta) => {
+                let value = self.font_preferences.size(target) + delta;
+                self.font_preferences.set_size(target, value);
+                self.font_preview_target = Some(target);
+            }
             FontColor(target, kind, channel, delta) => {
                 let mut color = self.font_preferences.color(target, kind);
                 if let Some(value) = color.get_mut(channel) {

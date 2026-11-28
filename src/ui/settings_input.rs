@@ -8,6 +8,7 @@ pub(super) const SLIDER_END_INSET: f32 = 8.;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum SliderTarget {
+    FontSize(crate::fonts::FontTarget),
     FontColor(crate::fonts::FontTarget, crate::fonts::FontColor, usize),
     TextSpeed,
     Opacity,
@@ -45,6 +46,7 @@ impl Ui {
     }
     pub(super) fn slider_value(&self, target: SliderTarget) -> f32 {
         match target {
+            SliderTarget::FontSize(target) => self.font_preferences.size(target),
             SliderTarget::FontColor(target, kind, channel) => {
                 self.font_preferences.color(target, kind)[channel] as f32
             }
@@ -57,6 +59,7 @@ impl Ui {
     }
     pub(super) fn slider_change(target: SliderTarget, delta: f32) -> SettingChange {
         match target {
+            SliderTarget::FontSize(target) => SettingChange::FontSize(target, delta),
             SliderTarget::FontColor(target, kind, channel) => {
                 SettingChange::FontColor(target, kind, channel, delta)
             }
@@ -68,7 +71,9 @@ impl Ui {
         }
     }
     pub(super) fn slider_range(target: SliderTarget) -> (f32, f32, f32) {
-        if matches!(target, SliderTarget::FontColor(..)) {
+        if matches!(target, SliderTarget::FontSize(_)) {
+            (crate::fonts::MIN_FONT_SIZE as f32, crate::fonts::MAX_FONT_SIZE as f32, 1.)
+        } else if matches!(target, SliderTarget::FontColor(..)) {
             (0., 255., 1.)
         } else if matches!(target, SliderTarget::Character(_)) {
             (0., 2., 0.01)
@@ -82,7 +87,6 @@ impl Ui {
         if !matches!(self.view, View::Settings | View::Fonts)
             || !self.menu.pointer_ready()
             || self.panel.reset.is_some()
-            || self.font_dropdown.is_some()
         {
             return;
         }
@@ -90,8 +94,13 @@ impl Ui {
             .panel
             .sliders
             .iter()
-            .find(|s| contains(s.rect, self.cursor))
+            .find(|s| contains(s.rect, self.cursor)
+                && (self.font_dropdown.is_none() || matches!(s.target, SliderTarget::FontSize(_)))
+                && (self.font_color_picker.is_none() || matches!(s.target, SliderTarget::FontColor(..))))
             .copied();
+        if let Some(slider) = self.panel.dragging.filter(|s| matches!(s.target, SliderTarget::FontSize(_))) {
+            self.panel.focus = Some(slider.rect);
+        }
         self.drag_slider();
     }
     pub(super) fn drag_slider(&mut self) {
@@ -113,7 +122,7 @@ impl Ui {
         let Some(dragging) = self.panel.dragging.take() else {
             return false;
         };
-        if matches!(dragging.target, SliderTarget::FontColor(..)) {
+        if matches!(dragging.target, SliderTarget::FontColor(..) | SliderTarget::FontSize(_)) {
             self.save_font_preferences();
         } else {
             self.save_settings();
@@ -121,6 +130,7 @@ impl Ui {
         true
     }
     pub(super) fn settings_key(&mut self, key: &Key) -> Option<Signal> {
+        if let Some(signal) = self.font_size_key(key) { return Some(signal); }
         if self.capture_key(key) {
             return Some(Signal::None);
         }

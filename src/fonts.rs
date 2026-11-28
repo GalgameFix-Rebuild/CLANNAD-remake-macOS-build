@@ -14,6 +14,10 @@ use std::{
 
 pub const DEFAULT_FAMILY: &str = "Noto Sans CJK SC";
 pub const TITLE_MENU_FACE: &str = "EB Garamond SC 12";
+pub const MIN_FONT_SIZE: u8 = 18;
+pub const MAX_FONT_SIZE: u8 = 42;
+fn default_game_size() -> u8 { 27 }
+fn default_ui_size() -> u8 { 20 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FontTarget {
@@ -23,6 +27,9 @@ pub enum FontTarget {
     Ui,
 }
 impl FontTarget {
+    pub fn default_size(self) -> f32 {
+        match self { Self::Ui => 20., _ => 27. }
+    }
     pub fn index(self) -> usize {
         match self {
             Self::Game => 0,
@@ -95,6 +102,12 @@ impl FontColor {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
 pub struct FontPreferences {
+    #[serde(default = "default_game_size")]
+    pub game_size: u8,
+    #[serde(default = "default_game_size")]
+    pub japanese_size: u8,
+    #[serde(default = "default_ui_size")]
+    pub ui_size: u8,
     pub game: String,
     pub ui: String,
     pub game_bold: bool,
@@ -120,6 +133,9 @@ pub struct FontPreferences {
 impl Default for FontPreferences {
     fn default() -> Self {
         Self {
+            game_size: default_game_size(),
+            japanese_size: default_game_size(),
+            ui_size: default_ui_size(),
             game: DEFAULT_FAMILY.into(),
             ui: DEFAULT_FAMILY.into(),
             game_bold: false,
@@ -145,6 +161,25 @@ impl Default for FontPreferences {
     }
 }
 impl FontPreferences {
+    pub fn size(&self, target: FontTarget) -> f32 {
+        f32::from(match target {
+            FontTarget::Game => self.game_size,
+            FontTarget::Japanese => self.japanese_size,
+            FontTarget::Ui => self.ui_size,
+        }.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE))
+    }
+    pub fn size_scale(&self, target: FontTarget) -> f32 {
+        self.size(target) / target.default_size()
+    }
+    pub fn set_size(&mut self, target: FontTarget, value: f32) {
+        let value = if value.is_finite() { value } else { target.default_size() };
+        let value = value.round().clamp(f32::from(MIN_FONT_SIZE), f32::from(MAX_FONT_SIZE)) as u8;
+        match target {
+            FontTarget::Game => self.game_size = value,
+            FontTarget::Japanese => self.japanese_size = value,
+            FontTarget::Ui => self.ui_size = value,
+        }
+    }
     pub fn family(&self, target: FontTarget) -> &str {
         match target {
             FontTarget::Game => &self.game,
@@ -469,6 +504,20 @@ pub fn available_families(fonts: &FontSystem) -> Vec<FontFamily> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn font_sizes_keep_old_preferences_defaults_and_clamp_each_role() {
+        let mut prefs: FontPreferences = serde_json::from_str(r#"{"game":"Example","ui_bold":true}"#).unwrap();
+        assert_eq!((prefs.game_size, prefs.japanese_size, prefs.ui_size), (27, 27, 20));
+        prefs.set_size(FontTarget::Game, 41.6);
+        prefs.set_size(FontTarget::Japanese, 10.);
+        prefs.set_size(FontTarget::Ui, f32::NAN);
+        assert_eq!((prefs.game_size, prefs.japanese_size, prefs.ui_size), (42, 18, 20));
+        let restored: FontPreferences = serde_json::from_str(&serde_json::to_string(&prefs).unwrap()).unwrap();
+        assert_eq!(prefs, restored);
+        assert_eq!(restored.game, "Example");
+        assert!(restored.ui_bold);
+    }
 
     #[test]
     fn shaping_keeps_the_selected_family_when_a_weight_is_missing() {

@@ -5,6 +5,8 @@ use crate::fonts::{FontColor, FontFamily, PICKER_SAMPLES, TextMode, search_key};
 use crate::render::Rect;
 use std::time::Instant;
 use winit::keyboard::{Key, NamedKey};
+mod size;
+pub(super) use size::SizeEditor;
 
 const VISIBLE_FONTS: usize = 5;
 const OPTION_HEIGHT: f32 = 31.;
@@ -441,79 +443,35 @@ impl Ui {
         } else {
             self.draw_closed_preview(frame, slide);
         }
+        self.draw_font_size_control(frame);
         if let Some(kind) = self.font_color_picker {
             self.draw_font_color_picker(frame, kind);
         }
     }
 
-    fn draw_closed_preview(&self, frame: &mut Frame, slide: f32) {
+    fn draw_closed_preview(&self, frame: &mut Frame, _slide: f32) {
         let (label, dialogue_mode) = match self.font_preview_target {
             Some(FontTarget::Game) => ("中文字体", Some(TextMode::Chinese)),
             Some(FontTarget::Japanese) => ("日文字体", Some(TextMode::Japanese)),
             Some(FontTarget::Ui) => ("UI 字体", None),
-            None => (
-                self.settings.text_mode.label(),
-                Some(self.settings.text_mode),
-            ),
+            None => (self.settings.text_mode.label(), Some(self.settings.text_mode)),
         };
-        frame.text(
-            "font_preview_label",
-            format!("文本效果预览 · {label}"),
-            [116., 469. - 43. * slide, 1048., 27.],
-            18.,
-            MUTED,
-        );
+        frame.text("font_preview_label", format!("文本效果预览 · {label}"), [116., 457., 1048., 25.], 18., MUTED);
+        let rect = [116., 484., 1048., 89.];
+        rounded_all_corners(frame, rect, color(if dialogue_mode.is_some() { [62, 98, 82] } else { [229, 242, 232] }, self.settings.window_opacity), 8., 0.);
         if let Some(mode) = dialogue_mode {
-            rounded_all_corners(
-                frame,
-                [116., 501. - 43. * slide, 1048., 110.],
-                color([62, 98, 82], self.settings.window_opacity),
-                8.,
-                0.,
+            frame.text("font_preview_speaker", if mode.primary() == FontTarget::Japanese { "女の子" } else { "女孩" }, [136., 486., 1008., 22.], 14., [223, 235, 255, 255]);
+            let speaker = frame.text.last_mut().unwrap();
+            speaker.font = mode.primary();
+            speaker.font_size_is_final = true;
+            let blocks = super::text::language_blocks(
+                "「你喜欢这所学校吗？」", "「この学校は、好きですか」", mode,
+                [136., 509., 1008., 63.], 27., 1, &self.font_preferences,
             );
-            let mut blocks = super::text::language_blocks(
-                "「你喜欢这所学校吗？」",
-                "「この学校は、好きですか」",
-                mode,
-                [136., 0., 1008., 62.],
-                27.,
-                1,
-            );
-            let first_y = blocks[0].rect[1];
-            let last = blocks.last().unwrap();
-            let text_height = last.rect[1] + last.rect[3] - first_y;
-            let speaker_y = 501. - 43. * slide + (110. - 31. - text_height) * 0.5;
-            for block in &mut blocks {
-                block.rect[1] += speaker_y + 31. - first_y;
-            }
-            frame.text(
-                "font_preview_speaker",
-                if mode.primary() == FontTarget::Japanese {
-                    "女の子"
-                } else {
-                    "女孩"
-                },
-                [136., speaker_y, 1008., 27.],
-                18.,
-                [223, 235, 255, 255],
-            );
-            frame.text.last_mut().unwrap().font = mode.primary();
             super::text::draw_blocks(frame, "font_preview0", &blocks, None, [242, 246, 254, 255]);
         } else {
-            rounded_all_corners(
-                frame,
-                [116., 501. - 43. * slide, 1048., 110.],
-                color([229, 242, 232], 0.94),
-                8.,
-                0.,
-            );
-            frame.text(
-                "font_preview1",
-                "开始游戏　继续游戏　环境设置\n保存故事　返回　CLANNAD 123",
-                [136., 518. - 43. * slide, 1008., 78.],
-                26.,
-                INK,
-            );
+            frame.text("font_preview1", "存档　读档　返回", [136., 496., 1008., 74.], self.font_preferences.size(FontTarget::Ui), INK);
+            frame.text.last_mut().unwrap().font_size_is_final = true;
         }
     }
 
@@ -844,8 +802,10 @@ impl Ui {
         let scene = [684., y + 26., 480., 544. - y - 26.];
         self.settings_scene_image(f, scene);
         let ui_sample = target == FontTarget::Ui;
+        let sample_height = 21. * self.font_preferences.size_scale(target) * 1.5;
+        let band_height = sample_height + 24.;
         f.rect(
-            [684., 496., 480., 48.],
+            [684., 544. - band_height, 480., band_height],
             if ui_sample {
                 color([231, 243, 231], 0.94)
             } else {
@@ -858,7 +818,7 @@ impl Ui {
         f.text(
             "font_picker_speaker",
             ["女孩", "少女", "菜单"][target.index()],
-            [698., 498., 440., 16.],
+            [698., 546. - band_height, 440., 18.],
             12.,
             if ui_sample {
                 MUTED
@@ -868,11 +828,12 @@ impl Ui {
         );
         let speaker = f.text.last_mut().unwrap();
         speaker.font = target;
+        speaker.font_size_is_final = true;
         speaker.set_family_override(name, target);
         f.text(
             "font_picker_sample",
             PICKER_SAMPLES[target.index()],
-            [698., 514., 453., 28.],
+            [698., 542. - sample_height, 453., sample_height + 1.],
             21.,
             if ui_sample { INK } else { [242, 246, 254, 255] },
         );
@@ -890,17 +851,17 @@ impl Ui {
             f.text(
                 "font_candidate_name",
                 label,
-                [684., 551., 296., 25.],
+                [684., 550., 220., 23.],
                 15.,
                 INK,
             );
-            f.text.last_mut().unwrap().clip = Some([684., 549., 295., 26.]);
+            f.text.last_mut().unwrap().clip = Some([684., 549., 220., 26.]);
             if !missing.is_empty() {
                 f.text(
                     "font_fallback",
                     format!("使用备用字体的字：{missing}"),
-                    [684., 578., 480., 26.],
-                    13.,
+                    [912., 551., 252., 23.],
+                    11.,
                     MUTED,
                 );
             }
@@ -911,47 +872,13 @@ impl Ui {
         {
             f.text(
                 "font_picker_keys",
-                "↑ ↓ 预览　Enter 选用　Esc 取消",
-                [684., 578., 480., 26.],
-                13.,
+                if cfg!(target_os = "android") { "轻点字体即可使用" } else { "↑ ↓ 预览　Enter 选用　Esc 取消" },
+                [912., 551., 252., 23.],
+                11.,
                 MUTED,
             );
         }
-        for (apply, x, width, label) in
-            [(false, 984., 69., "取消"), (true, 1061., 103., "选用字体")]
-        {
-            let rect = [x, 550., width, 31.];
-            rounded_all_corners(
-                f,
-                rect,
-                if apply {
-                    color([49, 108, 83], if choice.is_some() { 0.96 } else { 0.42 })
-                } else {
-                    color([240, 247, 237], 0.85)
-                },
-                7.,
-                0.,
-            );
-            f.text(
-                format!("font_picker_action{apply}"),
-                label,
-                [x, 555., width, 25.],
-                15.,
-                if apply { [245, 252, 244, 255] } else { INK },
-            );
-            f.text.last_mut().unwrap().style.centered = true;
-            if !apply {
-                self.buttons.push(Button {
-                    rect,
-                    action: Action::CloseFontDropdown,
-                });
-            } else if let Some((name, _, _)) = &choice {
-                self.buttons.push(Button {
-                    rect,
-                    action: Action::SelectFont(target, name.clone()),
-                });
-            }
-        }
+
     }
 }
 

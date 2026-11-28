@@ -20,12 +20,12 @@ pub(super) struct Rewind {
 }
 
 impl Rewind {
-    fn new(rows: &[Row], to: usize, mode: TextMode) -> Self {
+    fn new(rows: &[Row], to: usize, mode: TextMode, fonts: &crate::fonts::FontPreferences) -> Self {
         let from = rows.len() - 1;
         let body_height = rows[to..]
             .iter()
             .map(|row| {
-                text::text_height(&row.lines[0], &row.lines[1], mode, LINE_WIDTH, LINE_SIZE, 1)
+                text::text_height(&row.lines[0], &row.lines[1], mode, LINE_WIDTH, LINE_SIZE, 1, fonts)
             })
             .fold(0., f32::max)
             .min(350.);
@@ -111,7 +111,7 @@ impl Ui {
         }
         self.audio.stop_preview();
         self.buttons.clear();
-        self.history.rewind = Some(Rewind::new(&self.history.rows, index, self.history.mode));
+        self.history.rewind = Some(Rewind::new(&self.history.rows, index, self.history.mode, &self.font_preferences));
         if self.settings.no_window_animation || index + 1 == self.history.rows.len() {
             self.finish_history_jump();
         }
@@ -221,7 +221,7 @@ impl Ui {
             &row.lines[0],
             &row.lines[1],
             self.settings.text_mode,
-            row.size,
+            row.size, &f.fonts,
         );
         let band = story[0].rect[1] - 16.;
         let band_alpha = landing * self.settings.window_opacity;
@@ -270,7 +270,7 @@ impl Ui {
         f.text.last_mut().unwrap().font = mode.primary();
         let body_y = y + 63.;
         let height =
-            text::text_height(&row.lines[0], &row.lines[1], mode, LINE_WIDTH, LINE_SIZE, 1)
+            text::text_height(&row.lines[0], &row.lines[1], mode, LINE_WIDTH, LINE_SIZE, 1, &f.fonts)
                 .min(reel.body_height);
         let mut lines = text::language_blocks(
             &row.lines[0],
@@ -278,7 +278,7 @@ impl Ui {
             mode,
             [x, body_y, LINE_WIDTH, height],
             LINE_SIZE,
-            1,
+            1, &f.fonts,
         );
         lines.sort_by_key(|line| line.target != mode.primary());
         let mut line_y = body_y;
@@ -302,6 +302,7 @@ impl Ui {
             };
             f.text(format!("reel.line{i}"), &line.text, rect, size, color);
             f.text.last_mut().unwrap().font = line.target;
+            f.text.last_mut().unwrap().font_size_is_final = true;
         }
         if landing > 0. {
             for line in &story {
@@ -314,6 +315,7 @@ impl Ui {
                         fade([242, 246, 254, 255], landing),
                     );
                     f.text.last_mut().unwrap().font = line.target;
+                    f.text.last_mut().unwrap().font_size_is_final = true;
                 }
             }
         }

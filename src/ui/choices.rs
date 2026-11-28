@@ -20,6 +20,7 @@ pub(super) struct ChoiceState {
     last_focus: Option<usize>,
     bilingual: bool,
     bottom: f32,
+    row_height: f32,
 }
 impl ChoiceState {
     fn sync(&mut self, event: usize, count: usize) {
@@ -39,7 +40,7 @@ impl ChoiceState {
         } else {
             (0..self.emphasis.len()).find(|&i| {
                 contains(
-                    choice_rect_mode(i, self.emphasis.len(), self.bilingual, self.bottom),
+                    choice_rect_mode(i, self.emphasis.len(), self.bilingual, self.bottom, self.row_height),
                     pointer,
                 )
             })
@@ -55,12 +56,12 @@ impl ChoiceState {
 
 #[cfg(test)]
 fn choice_rect(index: usize, count: usize) -> Rect {
-    choice_rect_mode(index, count, false, BOTTOM)
+    choice_rect_mode(index, count, false, BOTTOM, 0.)
 }
 
-fn choice_rect_mode(index: usize, count: usize, bilingual: bool, bottom: f32) -> Rect {
+fn choice_rect_mode(index: usize, count: usize, bilingual: bool, bottom: f32, row_height: f32) -> Rect {
     let bottom = if bottom > 0. { bottom } else { BOTTOM };
-    let height = if bilingual {
+    let height = if row_height > 0. { row_height } else if bilingual {
         if count >= 5 { 64. } else { 72. }
     } else {
         HEIGHT
@@ -76,15 +77,22 @@ fn choice_rect_mode(index: usize, count: usize, bilingual: bool, bottom: f32) ->
 }
 
 impl Ui {
+    fn update_choice_layout(&mut self) {
+        let count = self.director.choice_options().len();
+        self.choices.bilingual = self.settings.text_mode.bilingual();
+        let scale = self.settings.text_mode.languages().iter()
+            .map(|&target| self.font_preferences.size_scale(target)).fold(0., f32::max);
+        self.choices.bottom = if self.choices.bilingual || (scale - 1.).abs() > 0.001 {
+            (self.dialogue_blocks()[0].rect[1] - (25. * self.font_preferences.size_scale(self.settings.text_mode.primary()) * 1.5 + 28.).max(70.)).min(BOTTOM)
+        } else { BOTTOM };
+        let base = if self.choices.bilingual { if count >= 5 { 64. } else { 72. } } else { HEIGHT };
+        let available = (self.choices.bottom - 20. - count.saturating_sub(1) as f32 * GAP) / count.max(1) as f32;
+        self.choices.row_height = (base * scale).min(available).max(20.);
+    }
     pub(super) fn choice_pointer_moved(&mut self, pointer: (f32, f32)) {
         self.choices
             .sync(self.director.cursor(), self.director.choice_options().len());
-        self.choices.bilingual = self.settings.text_mode.bilingual();
-        self.choices.bottom = if self.choices.bilingual {
-            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
-        } else {
-            BOTTOM
-        };
+        self.update_choice_layout();
         self.choices.keyboard_focus = false;
         if self.view != View::Play {
             self.choices.last_focus = None;
@@ -102,12 +110,7 @@ impl Ui {
     pub(super) fn tick_choices(&mut self, delta: u64) {
         let count = self.director.choice_options().len();
         self.choices.sync(self.director.cursor(), count);
-        self.choices.bilingual = self.settings.text_mode.bilingual();
-        self.choices.bottom = if self.choices.bilingual {
-            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
-        } else {
-            BOTTOM
-        };
+        self.update_choice_layout();
         if self.view != View::Play || count == 0 {
             return;
         }
@@ -129,12 +132,7 @@ impl Ui {
             return None;
         }
         self.choices.sync(self.director.cursor(), count);
-        self.choices.bilingual = self.settings.text_mode.bilingual();
-        self.choices.bottom = if self.choices.bilingual {
-            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
-        } else {
-            BOTTOM
-        };
+        self.update_choice_layout();
         match key {
             Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) => {
                 let down = matches!(key, Key::Named(NamedKey::ArrowDown));
@@ -164,26 +162,20 @@ impl Ui {
         if self.view != View::Play {
             return;
         }
-        let options = self.director.choice_options();
-        let count = options.len();
+        let count = self.director.choice_options().len();
         if count == 0 {
             return;
         }
         self.choices.sync(self.director.cursor(), count);
-        self.choices.bilingual = self.settings.text_mode.bilingual();
-        self.choices.bottom = if self.choices.bilingual {
-            (self.dialogue_blocks()[0].rect[1] - 70.).min(BOTTOM)
-        } else {
-            BOTTOM
-        };
+        self.update_choice_layout();
         let progress = if self.settings.no_window_animation {
             1.
         } else {
             (self.choices.elapsed_ms as f32 / 220.).min(1.)
         };
         let alpha = 1. - (1. - progress).powi(3);
-        for (index, option) in options.iter().enumerate() {
-            let rect = choice_rect_mode(index, count, self.choices.bilingual, self.choices.bottom);
+        for (index, option) in self.director.choice_options().iter().enumerate() {
+            let rect = choice_rect_mode(index, count, self.choices.bilingual, self.choices.bottom, self.choices.row_height);
             let [x, top, w, h] = rect;
             let y = top + (1. - alpha) * 6.;
             let active = self.choices.emphasis[index];
@@ -241,7 +233,7 @@ impl Ui {
                 self.settings.text_mode,
                 [x + TEXT_INSET, y + 1., w - TEXT_INSET * 2., h],
                 FONT_SIZE,
-                1,
+                1, &self.font_preferences,
             );
             let text_start = frame.text.len();
             super::text::draw_blocks(

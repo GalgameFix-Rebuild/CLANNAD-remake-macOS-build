@@ -1,5 +1,5 @@
 use super::{Frame, Rect, Ui};
-use crate::fonts::{FontTarget, TextMode};
+use crate::fonts::{FontPreferences, FontTarget, TextMode};
 use clannad_remake::story::Node;
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -41,12 +41,13 @@ pub(super) fn text_height(
     width: f32,
     size: f32,
     min_primary_lines: usize,
+    fonts: &FontPreferences,
 ) -> f32 {
     mode.languages()
         .iter()
         .map(|&target| {
             let primary = target == mode.primary();
-            let font_size = size * if primary { 1. } else { 0.67 };
+            let font_size = size * fonts.size_scale(target) * if primary { 1. } else { 0.67 };
             let text = if target == FontTarget::Japanese {
                 ja
             } else {
@@ -67,17 +68,18 @@ pub(super) fn language_blocks(
     rect: Rect,
     mut size: f32,
     min_primary_lines: usize,
+    fonts: &FontPreferences,
 ) -> Vec<LanguageBlock> {
-    while text_height(zh, ja, mode, rect[2], size, min_primary_lines) > rect[3] && size > 10. {
+    while text_height(zh, ja, mode, rect[2], size, min_primary_lines, fonts) > rect[3] && size > 10. {
         size *= 0.94;
     }
     let mut y =
-        rect[1] + (rect[3] - text_height(zh, ja, mode, rect[2], size, min_primary_lines)).max(0.);
+        rect[1] + (rect[3] - text_height(zh, ja, mode, rect[2], size, min_primary_lines, fonts)).max(0.);
     mode.languages()
         .iter()
         .map(|&target| {
             let primary = target == mode.primary();
-            let font_size = size * if primary { 1. } else { 0.67 };
+            let font_size = size * fonts.size_scale(target) * if primary { 1. } else { 0.67 };
             let text = if target == FontTarget::Japanese {
                 ja
             } else {
@@ -100,9 +102,9 @@ pub(super) fn language_blocks(
         .collect()
 }
 
-pub(super) fn story_dialogue_blocks(zh: &str, ja: &str, mode: TextMode, size: f32) -> Vec<LanguageBlock> {
-    let height = text_height(zh, ja, mode, 1080., size, 2).min(360.);
-    language_blocks(zh, ja, mode, [100., 669. - height, 1080., height], size, 2)
+pub(super) fn story_dialogue_blocks(zh: &str, ja: &str, mode: TextMode, size: f32, fonts: &FontPreferences) -> Vec<LanguageBlock> {
+    let height = text_height(zh, ja, mode, 1080., size, 2, fonts).min(360.);
+    language_blocks(zh, ja, mode, [100., 669. - height, 1080., height], size, 2, fonts)
 }
 
 pub(super) fn draw_blocks(
@@ -129,6 +131,7 @@ pub(super) fn draw_blocks(
             color,
         );
         frame.text.last_mut().unwrap().font = block.target;
+        frame.text.last_mut().unwrap().font_size_is_final = true;
     }
 }
 
@@ -224,7 +227,7 @@ impl Ui {
         let node = self.engine.node();
         let zh = self.resolve_node_names(node, &node.text, false);
         let ja = self.resolve_node_names(node, node.japanese(), true);
-        story_dialogue_blocks(&zh, &ja, self.settings.text_mode, node.text_size)
+        story_dialogue_blocks(&zh, &ja, self.settings.text_mode, node.text_size, &self.font_preferences)
     }
     pub(super) fn dialogue_speaker(&self, node: &Node) -> String {
         let zh = self.resolve_node_names(node, &node.speaker, false);

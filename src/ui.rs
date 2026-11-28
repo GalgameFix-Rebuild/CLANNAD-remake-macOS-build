@@ -88,11 +88,12 @@ pub enum Action {
     FontDropdownScroll(i32),
     FontScope(bool),
     FontSearch,
-    CloseFontDropdown,
     ResetFonts,
     FontStyle(FontTarget, bool),
     TextMode(TextMode),
     FontEditTarget(FontTarget),
+    FontSizeInput,
+    FontSizeReset(FontTarget),
     FontShadow(FontTarget),
     OpenFontColor(FontColor),
     CloseFontColor,
@@ -193,6 +194,7 @@ pub struct Ui {
     font_preferences_path: PathBuf,
     available_fonts: Vec<crate::fonts::FontFamily>,
     font_browser: fonts::Browser,
+    font_size_editor: Option<fonts::SizeEditor>,
     font_dropdown: Option<FontTarget>,
     font_dropdown_offset: usize,
     font_dropdown_focus: usize,
@@ -314,6 +316,7 @@ impl Ui {
             font_preferences_path,
             available_fonts: vec![DEFAULT_FAMILY.into()],
             font_browser: Default::default(),
+            font_size_editor: None,
             font_dropdown: None,
             font_dropdown_offset: 0,
             font_dropdown_focus: 0,
@@ -635,6 +638,7 @@ impl Ui {
         }
     }
     pub fn perform(&mut self, action: Action) -> Signal {
+        if !matches!(action, Action::FontSizeInput) { self.finish_font_size_edit(); }
         if self.menu.closing()
             && matches!(
                 action,
@@ -937,7 +941,11 @@ impl Ui {
             Action::FontDropdownScroll(delta) => self.scroll_font_dropdown(delta),
             Action::FontScope(all) => self.set_font_scope(all),
             Action::FontSearch => self.focus_font_search(),
-            Action::CloseFontDropdown => self.font_dropdown = None,
+            Action::FontSizeInput => self.begin_font_size_edit(),
+            Action::FontSizeReset(target) => {
+                let delta = target.default_size() - self.font_preferences.size(target);
+                self.change_setting(settings::SettingChange::FontSize(target, delta));
+            }
             Action::ResetFonts => {
                 self.font_preview_target = None;
                 self.reveal_all |= self.complete();
@@ -1584,7 +1592,7 @@ impl Ui {
                 self.settings.text_mode,
                 [260., y + 12., 760., 72.],
                 28.,
-                2,
+                2, &f.fonts,
             );
             let start = f.text.len();
             text::draw_blocks(
@@ -1685,7 +1693,9 @@ impl Ui {
                 let node = self.engine.node();
                 let speaker = self.dialogue_speaker(node);
                 if !speaker.is_empty() {
-                    let name_size = 25.;
+                    let name_size = 25. * self.font_preferences.size_scale(self.settings.text_mode.primary());
+                    let name_height = (name_size * 1.5).max(38.);
+                    let name_top = band_top - name_height - 4.;
                     let name_width: f32 = if self.settings.text_mode.bilingual() {
                         330.
                     } else {
@@ -1697,18 +1707,19 @@ impl Ui {
                         .sum();
                     let name_width = name_width.max(name_units * name_size / 0.92 + 23.);
                     f.rect(
-                        [80., band_top - 42., name_width, 38.],
+                        [80., name_top, name_width, name_height],
                         [0.04, 0.10, 0.21, self.settings.window_opacity],
                     );
-                    f.rect([80., band_top - 42., 3., 38.], [0.70, 0.82, 0.97, 0.9]);
+                    f.rect([80., name_top, 3., name_height], [0.70, 0.82, 0.97, 0.9]);
                     f.text(
                         "speaker",
                         speaker,
-                        [92., band_top - 42., name_width - 23., 38.],
+                        [92., name_top, name_width - 23., name_height],
                         name_size,
                         [223, 235, 255, 255],
                     );
                     f.text.last_mut().unwrap().font = self.settings.text_mode.primary();
+                    f.text.last_mut().unwrap().font_size_is_final = true;
                 }
                 let visible = if self.director.state.effects.message_clear {
                     Some(0)
@@ -2003,7 +2014,7 @@ fn draw_stage(f: &mut Frame, resource: &str, portraits: &[String], alpha: f32) {
                     f.text_mode,
                     [x, 301., 650., 92.],
                     32.,
-                    1,
+                    1, &f.fonts,
                 );
                 text::draw_blocks(
                     f,
