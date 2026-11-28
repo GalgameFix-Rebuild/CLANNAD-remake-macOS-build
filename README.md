@@ -10,12 +10,6 @@
   <a href="#开始游玩">开始游玩</a>　·　<a href="#阅读与鉴赏">阅读与鉴赏</a>　·　<a href="#高清素材">4× 高清素材</a>　·　<a href="#从源码构建">从源码构建</a>
 </p>
 
-<p align="center">
-  <img src="assets/art/opening-v3/snow.png" width="32%" alt="序章的雪原">
-  <img src="assets/art/opening-v4/uphill.png" width="32%" alt="春日阳光下的樱花坡道">
-  <img src="assets/art/opening-v3/nagisa-a.png" width="32%" alt="坡道上回过头来的古河渚">
-</p>
-
 《CLANNAD》是一部从校园延伸到家庭的视觉小说。本项目用 Rust 重写剧情引擎和游戏界面，以重绘的背景、立绘和事件 CG 呈现原作的故事、选择与配音。学园篇可走到各角色结局，After Story 的 90 节已接至尾声。
 
 ## 开始游玩
