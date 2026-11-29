@@ -25,6 +25,8 @@
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
 
+**Windows 11 启动时提示「智能应用控制已阻止」**：这是智能应用控制（Smart App Control，SAC）的拦截。SAC 不支持为单个应用放行，以管理员身份运行也不能解除拦截。请向发布者获取带有效数字签名的版本。[微软 SAC 常见问题](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+
 ## 阅读与鉴赏
 
 **第一次游玩，选 New Game。** 学园篇从雪原序章开始，你在对话中做出的选择会改变之后遇见的人和经历的故事。想直接进入后日谈，可以在标题页选择 **After Story**。下次启动时，从 **Load** 恢复手动或快速存档。
