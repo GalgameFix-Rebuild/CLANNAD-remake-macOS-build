@@ -33,7 +33,12 @@ pub const TITLE_LIGHTS_TEXTURE: usize = TITLE_LETTERS_TEXTURE + 1;
 pub const CG_THUMBNAILS_TEXTURE: usize = TITLE_LIGHTS_TEXTURE + 1;
 pub const ACHIEVEMENT_ICONS_TEXTURE: usize = CG_THUMBNAILS_TEXTURE + 1;
 pub const TIMELINE_NAV_TEXTURE: usize = ACHIEVEMENT_ICONS_TEXTURE + 1;
-pub const TV_ENDING_TEXTURE: usize = TIMELINE_NAV_TEXTURE + 3;
+pub const UI_ICONS_TEXTURE: usize = TIMELINE_NAV_TEXTURE + 3;
+pub const TV_ENDING_TEXTURE: usize = UI_ICONS_TEXTURE + 1;
+#[derive(Clone, Copy)]
+pub enum UiIcon {
+    ChevronDown = 2,
+}
 pub type Rect = [f32; 4];
 
 pub fn scene_texture(scene: Scene) -> usize {
@@ -264,6 +269,14 @@ impl Frame {
             uv: [0., 0., 1., 1.],
             rounding: [0., 0.],
         });
+    }
+    pub fn icon(&mut self, rect: Rect, icon: UiIcon, tint: [f32; 4]) {
+        self.image(rect, UI_ICONS_TEXTURE, tint[3]);
+        let quad = self.quads.last_mut().unwrap();
+        let cell = 1. / 5.;
+        quad.uv = [icon as u8 as f32 * cell, 0., cell, 1.];
+        quad.tint = tint;
+        quad.bottom_tint = tint;
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
         self.quads.push(Quad {
@@ -588,6 +601,7 @@ impl Renderer {
             Some(include_bytes!("../assets/cg-gallery/thumbnails.jpg").as_slice()),
             Some(include_bytes!("../assets/ui/achievements/icons.png").as_slice()),
             None, None, None, // Three navigation maps, rasterized from the story layout on demand.
+            Some(include_bytes!("../assets/ui/icons/controls.png").as_slice()),
         ]);
         debug_assert_eq!(texture_bytes.len(), TV_ENDING_TEXTURE);
         texture_bytes.extend(clannad_remake::movies::TV_FILM.pictures.iter().copied().map(Some));

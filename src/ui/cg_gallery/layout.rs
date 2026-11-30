@@ -63,9 +63,17 @@ fn thumb(f: &mut Frame, id: &str, r: Rect, alpha: f32) {
 }
 fn arrow(f: &mut Frame, x: f32, y: f32, dir: f32, ink: [u8; 3]) {
     let c = color(ink, 1.);
-    line(f, [x - 8. * dir, y], [x + 8. * dir, y], c);
-    line(f, [x + 8. * dir, y], [x + 3. * dir, y - 4.], c);
-    line(f, [x + 8. * dir, y], [x + 3. * dir, y + 4.], c);
+    f.rect([x - 8., y - 0.7, 16., 1.4], c);
+    // Use the antialiased icon for the arrowhead so its two strokes join cleanly.
+    let cx = x + 5.5 * dir;
+    f.icon(
+        [cx - 10., y - 10., 20., 20.],
+        crate::render::UiIcon::ChevronDown,
+        c,
+    );
+    let quad = f.quads.last_mut().unwrap();
+    quad.rotation = -dir * std::f32::consts::FRAC_PI_2;
+    quad.pivot = [cx, y];
 }
 fn back_button(f: &mut Frame, buttons: &mut Vec<Button>, p: &Palette, full: bool) {
     arrow(f, 1125., 28., -1., p.ink);

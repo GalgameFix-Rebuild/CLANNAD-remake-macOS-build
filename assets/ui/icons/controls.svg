@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="192" viewBox="0 0 120 24">
+  <!-- Reset, selected, dropdown, folder and spinner. Export to controls.png at 960 x 192. -->
+  <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g id="reset">
+      <path d="M4 10a8 8 0 1 1 2.6 8"/>
+      <path d="M4 4v6h6"/>
+    </g>
+    <g id="selected" transform="translate(24)">
+      <path d="m5 12 4 4L19 6"/>
+    </g>
+    <g id="chevron-down" transform="translate(48)">
+      <path d="m6 9 6 6 6-6"/>
+    </g>
+    <g id="folder" transform="translate(72)" stroke-width="1.45">
+      <path d="M3.5 8V5.5A1.5 1.5 0 0 1 5 4h4l2 2h7.5A1.5 1.5 0 0 1 20 7.5V9"/>
+      <path d="M3 9h17.5a1 1 0 0 1 1 1.2l-1.9 8.1a1.5 1.5 0 0 1-1.5 1.2H4.8a1.5 1.5 0 0 1-1.5-1.3L2 10.2A1 1 0 0 1 3 9Z"/>
+    </g>
+    <g id="spinner" transform="translate(96)" stroke-width="1.45">
+      <circle cx="12" cy="12" r="8.2" stroke-dasharray="35 17"/>
+    </g>
+  </g>
+</svg>
