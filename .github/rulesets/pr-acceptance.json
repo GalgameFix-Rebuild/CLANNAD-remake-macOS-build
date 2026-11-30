@@ -1,0 +1,27 @@
+{
+  "name": "PR acceptance",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/heads/main",
+        "refs/heads/windows_platform",
+        "refs/heads/android_platform",
+        "refs/heads/macos_platform"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "required_status_checks": [
+          { "context": "PR acceptance", "integration_id": 15368 }
+        ],
+        "strict_required_status_checks_policy": false
+      }
+    }
+  ]
+}

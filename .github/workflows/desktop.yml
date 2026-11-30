@@ -13,7 +13,9 @@ on:
         type: boolean
         default: false
   push:
-  pull_request:
+    paths-ignore:
+      - '**.[mM][dD]'
+  workflow_call:
 permissions:
   contents: read
 concurrency:

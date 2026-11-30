@@ -1,0 +1,134 @@
+name: Pull request checks
+on:
+  pull_request:
+    # Changing the base branch must reselect the native platform checks.
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  scope:
+    name: Changed files and documentation
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: proposed
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/ci/
+            *.[mM][dD]
+      - id: files
+        working-directory: proposed
+        run: python3 .github/ci/pr_checks.py scope
+      # Fetch the old Markdown blobs explicitly; private forks need no token after checkout.
+      - uses: actions/checkout@v7
+        if: steps.files.outputs.docs == 'true'
+        with:
+          path: base-docs
+          ref: ${{ steps.files.outputs.base }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '*.[mM][dD]'
+      - name: Check Markdown and local link targets
+        if: steps.files.outputs.docs == 'true'
+        working-directory: proposed
+        env:
+          GIT_ALTERNATE_OBJECT_DIRECTORIES: ${{ github.workspace }}/base-docs/.git/objects
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs-venv"
+          "$RUNNER_TEMP/docs-venv/bin/pip" -q install markdown-it-py==4.0.0
+          "$RUNNER_TEMP/docs-venv/bin/python" .github/ci/pr_checks.py docs
+
+  linux:
+    name: Linux
+    needs: scope
+    if: needs.scope.outputs.code == 'true'
+    uses: ./.github/workflows/desktop.yml
+
+  platform:
+    name: Platform (${{ github.base_ref }})
+    needs: scope
+    if: >-
+      needs.scope.outputs.code == 'true' &&
+      contains(fromJSON('["windows_platform","android_platform","macos_platform"]'), github.base_ref)
+    runs-on: ${{ github.base_ref == 'windows_platform' && 'windows-latest' || github.base_ref == 'macos_platform' && 'macos-latest' || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.base_ref == 'android_platform'
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cargo.lock
+            /packaging/android/
+            /src/render/hd_art.rs
+            /src/render/hd_art/
+      - uses: actions/checkout@v7
+        if: github.base_ref != 'android_platform'
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/assets/direction/opening-*-v5.json
+            !/assets/story/opening-*-v5.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Android HD import and ZIP reader
+        if: github.base_ref == 'android_platform'
+        env:
+          CARGO_NET_OFFLINE: 'false'
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
+          fi
+          python3 packaging/android/tests/check.py
+      - name: Check Windows signing and ZIP handling with test fixtures
+        if: runner.os == 'Windows'
+        working-directory: tools
+        run: python -m unittest -v test_sign_windows_release
+      - if: runner.os == 'Windows'
+        run: if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+      - if: runner.os == 'macOS'
+        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+      - name: Check the native desktop target
+        if: runner.os != 'Linux'
+        env:
+          CARGO_BUILD_JOBS: '1'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: cargo check --locked --bin clannad-remake
+
+  acceptance:
+    name: PR acceptance
+    if: always()
+    needs: [scope, linux, platform]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every applicable job to pass
+        env:
+          SCOPE: ${{ needs.scope.result }}
+          CODE: ${{ needs.scope.outputs.code }}
+          LINUX: ${{ needs.linux.result }}
+          PLATFORM: ${{ needs.platform.result }}
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: |
+          set -eu
+          echo "scope=$SCOPE code=$CODE linux=$LINUX platform=$PLATFORM"
+          test "$SCOPE" = success
+          case "$CODE" in
+            false) test "$LINUX" = skipped && test "$PLATFORM" = skipped || exit 1 ;;
+            true)
+              test "$LINUX" = success
+              case "$BASE_BRANCH" in
+                windows_platform|macos_platform|android_platform) test "$PLATFORM" = success ;;
+                *) test "$PLATFORM" = skipped ;;
+              esac ;;
+            *) exit 1 ;;
+          esac
