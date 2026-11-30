@@ -21,7 +21,7 @@
 | **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` |
 | **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` |
 | **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 |
-| **[macOS][macos]** | 在 Mac 上按下方步骤构建，打包后打开 `CLANNAD.app` |
+| **[macOS][macos]** | 暂未适配 |
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
 
