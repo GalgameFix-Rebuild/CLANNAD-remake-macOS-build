@@ -21,15 +21,19 @@
 | **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` |
 | **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` |
 | **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 |
-| **[macOS][macos]** | 暂未适配 |
+| **[macOS][macos]** | 「暂未适配」 |
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
 
-**Windows 11 提示「智能应用控制已阻止」**
+**Windows 11 会阻止游戏运行，提示「智能应用控制已阻止」**
 
-Windows 11 的智能应用控制（Smart App Control，简称 SAC）可能会阻止游戏启动。使用自签名证书的版本可能无法获得 SAC 信任；仅凭这条提示无法判断文件是否含有恶意软件。
+Windows 11 的智能应用控制（Smart App Control，简称 SAC）默认不信任任何第三方开发者，被阻止启动是正常的。
 
-如果你已确认安装包来源可信，并决定对整台电脑关闭 SAC，请打开「Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置」，选择「关闭」，然后重新启动游戏。Microsoft Defender 防病毒可以保持开启。[微软 SAC 说明](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+可以关闭 SAC，就能正常启动游戏，如果不信任我的打包，可以自己编译一份；
+
+打开「Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置」，选择「关闭」，然后应该就能启动游戏。
+
+如果你确定自己不需要 Windows Defender 的安全防护，你还可以把 windows Defender 关闭； 
 
 ## 阅读与鉴赏
 
