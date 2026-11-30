@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import tempfile
 import tomllib
@@ -62,6 +63,26 @@ def certificate(identity):
     if subject != "subject=CN=" + metadata().publisher:
         raise ValueError("Signing certificate does not match the release publisher")
     return data
+
+
+def sign_windows_executable(source, destination, identity):
+    tool = os.environ.get("OSSLSIGNCODE") or shutil.which("osslsigncode")
+    if not tool:
+        raise ValueError("Windows self-signing requires osslsigncode or OSSLSIGNCODE")
+    with tempfile.TemporaryDirectory(prefix="clannad-pe-signing-") as temp:
+        cert = Path(temp) / "publisher.pem"
+        cert.write_bytes(certificate(identity))
+        command = [tool, "sign", "-h", "sha256", "-pkcs12", str(identity.keystore),
+                   "-readpass", str(identity.password_file), "-n",
+                   f"CLANNAD {metadata().version} - {metadata().publisher}"]
+        if timestamp := os.environ.get("CLANNAD_TIMESTAMP_URL"):
+            command.extend(["-ts", timestamp])
+        subprocess.run([*command, "-in", str(source), "-out", str(destination)], check=True)
+        try:
+            subprocess.run([tool, "verify", "-CAfile", str(cert), "-in", str(destination)], check=True)
+        except BaseException:
+            Path(destination).unlink(missing_ok=True)
+            raise
 
 
 @contextmanager
