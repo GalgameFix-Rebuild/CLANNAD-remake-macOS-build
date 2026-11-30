@@ -16,19 +16,42 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     env:
       CARGO_BUILD_JOBS: '1'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
     strategy:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(inputs.enable_future_platforms && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Free Linux runner disk space
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get clean
+          df -h /
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Historical full-story snapshots are needed only by selected regression tests.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/assets/direction/opening-*-v5.json
+            !/assets/story/opening-*-v5.json
+            /assets/direction/opening-school-ending-complete-v5.json
+            /assets/direction/opening-after90-complete-v5.json
+            /assets/direction/opening-after89-complete-v5.json
+            /assets/story/opening-school-ending-complete-v5.json
       - uses: dtolnay/rust-toolchain@stable
       - run: python tools/export_timeline.py --check
       - if: runner.os == 'Linux'
