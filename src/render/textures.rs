@@ -8,6 +8,7 @@ use std::{
     sync::mpsc,
 };
 use wgpu::util::DeviceExt;
+mod thumbnails;
 
 const HD_CACHE_BYTES: u64 = 256 * 1024 * 1024;
 const HD_PENDING_LIMIT: usize = 2;
@@ -74,7 +75,7 @@ impl HdCache {
     }
 
     fn key(&self, quad: &Quad) -> Option<HdKey> {
-        if self.edge == 0 || quad.standard_art {
+        if self.edge == 0 || quad.standard_art || quad.thumbnail {
             return None;
         }
         Some(HdKey {
@@ -112,6 +113,7 @@ pub(super) struct TextureCache {
     last_used: Vec<u64>,
     frame: u64,
     hd: Option<HdCache>,
+    thumbnails: thumbnails::Cache,
 }
 
 impl TextureCache {
@@ -120,9 +122,9 @@ impl TextureCache {
         sampler: wgpu::Sampler,
         bytes: Vec<Option<&'static [u8]>>,
         sources: Vec<Option<&'static str>>,
-    ) -> Self {
+    ) -> Result<Self> {
         let count = bytes.len();
-        Self {
+        Ok(Self {
             layout,
             sampler,
             bytes,
@@ -131,7 +133,8 @@ impl TextureCache {
             groups: (0..count).map(|_| None).collect(),
             last_used: vec![0; count],
             frame: 0,
-        }
+            thumbnails: thumbnails::Cache::new()?,
+        })
     }
     pub fn prepare(
         &mut self,
@@ -142,6 +145,7 @@ impl TextureCache {
         scale: f32,
     ) -> Result<()> {
         self.frame += 1;
+        self.thumbnails.prepare(device, queue, &self.layout, &self.sampler, quads, &self.bytes, self.frame);
         if let Some(hd) = &mut self.hd {
             // Choose a sampling size for the current viewport. Decode one source
             // at a time off the render thread while the bundled art remains visible.
@@ -213,7 +217,7 @@ impl TextureCache {
         }
         let used: HashSet<_> = quads
             .iter()
-            .filter(|quad| self.hd_texture(quad).is_none())
+            .filter(|quad| !quad.thumbnail && self.hd_texture(quad).is_none())
             .map(|quad| quad.texture)
             .collect();
         for &index in &used {
@@ -275,6 +279,7 @@ impl TextureCache {
     pub fn get(&self, quad: &Quad, presented: &mut Vec<PresentedArtwork>) -> &wgpu::BindGroup {
         let hd = self.hd_texture(quad);
         if (quad.tint[3] > 0. || quad.bottom_tint[3] > 0.)
+            && (!quad.thumbnail || self.thumbnails.ready(quad.texture))
             && let Some(&Some(path)) = self.artwork_paths.get(quad.texture)
         {
             let variant = match hd {
@@ -286,6 +291,9 @@ impl TextureCache {
             if !presented.contains(&artwork) {
                 presented.push(artwork);
             }
+        }
+        if quad.thumbnail {
+            return self.thumbnails.get(quad.texture);
         }
         hd.map(|texture| &texture.group).unwrap_or_else(|| {
             self.groups[quad.texture]

@@ -133,14 +133,13 @@ fn hit(buttons: &mut Vec<Button>, r: Rect, viewport: Rect, c: Control) {
     }
 }
 fn still(f: &mut Frame, engine: &Engine, s: &Timeline, i: usize, r: Rect) {
+    let start = f.quads.len();
     let definition = &MAP.nodes[i];
     if let Some(v) = s.bookmarks.get(&i).map(|&j| &s.journal.visits[j])
         && let Some(node) = engine.node_by_id(&v.message)
     {
         f.quads.extend(picture(node, v, r));
-        return;
-    }
-    if let Some(node) = engine.node_by_id(&definition.entry_message) {
+    } else if let Some(node) = engine.node_by_id(&definition.entry_message) {
         let mut art = Frame::default();
         if node.id == "hill.00020" {
             draw_scene(&mut art, Scene::Road, 1.)
@@ -156,6 +155,11 @@ fn still(f: &mut Frame, engine: &Engine, s: &Timeline, i: usize, r: Rect) {
                 .into_iter()
                 .filter_map(|q| archive::thumbnail_quad(q, r, 0.5)),
         );
+    }
+    if s.zoom < 0.64 && !s.library {
+        for quad in &mut f.quads[start..] {
+            quad.thumbnail = quad.texture != 0;
+        }
     }
 }
 

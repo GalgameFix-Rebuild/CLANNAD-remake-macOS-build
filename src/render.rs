@@ -63,6 +63,8 @@ pub struct Quad {
     pub texture: usize,
     /// Save and chapter previews use the bundled artwork.
     pub standard_art: bool,
+    /// Compact timeline previews decode asynchronously into a small texture cache.
+    pub thumbnail: bool,
     /// Keep logical viewport coordinates during menu transitions while fading with the layer.
     pub fixed_in_menu: bool,
     pub tint: [f32; 4],
@@ -235,6 +237,7 @@ impl Frame {
     pub fn rect(&mut self, rect: Rect, tint: [f32; 4]) {
         self.quads.push(Quad {
             standard_art: false,
+            thumbnail: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -254,6 +257,7 @@ impl Frame {
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
         self.quads.push(Quad {
             standard_art: false,
+            thumbnail: false,
             fixed_in_menu: false,
             rect,
             texture,
@@ -281,6 +285,7 @@ impl Frame {
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
         self.quads.push(Quad {
             standard_art: false,
+            thumbnail: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -300,6 +305,7 @@ impl Frame {
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
         self.quads.push(Quad {
             standard_art: false,
+            thumbnail: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -319,6 +325,7 @@ impl Frame {
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
         self.quads.push(Quad {
             standard_art: false,
+            thumbnail: false,
             fixed_in_menu: false,
             rect,
             texture: 0,
@@ -605,7 +612,7 @@ impl Renderer {
         ]);
         debug_assert_eq!(texture_bytes.len(), TV_ENDING_TEXTURE);
         texture_bytes.extend(clannad_remake::movies::TV_FILM.pictures.iter().copied().map(Some));
-        let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources);
+        let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources)?;
         let fonts = fonts::font_system();
         let cache = Cache::new(&device);
         let viewport = Viewport::new(&device, &cache);

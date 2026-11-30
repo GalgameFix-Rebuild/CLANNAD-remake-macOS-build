@@ -486,28 +486,13 @@ pub(super) fn draw(
             }
         }
     } else {
-        let mut candidates = Vec::new();
-        for stop in &MAP.stops {
+        s.prepare_compact();
+        for sample in &s.compact.stops {
+            let stop = &MAP.stops[sample.index];
             let [x, y] = at(s, stop.x, stop.y);
             if x < v[0] - 72. || x > 1352. || y < v[1] - 40. || y > v[1] + v[3] + 40. {
                 continue;
             }
-            let Some(first) = stop.nodes.iter().copied().find(|&i| s.visible[i]) else {
-                continue;
-            };
-            let held = s
-                .anchor
-                .filter(|(n, _)| stop.nodes.contains(n) && s.visible[*n]);
-            let base = held
-                .map(|a| a.0)
-                .or(s
-                    .selected
-                    .filter(|n| stop.nodes.contains(n) && s.visible[*n]))
-                .unwrap_or(if stop.nodes.contains(&s.current) && s.visible[s.current] {
-                    s.current
-                } else {
-                    first
-                });
             let origin = s.trace.origin.map(Origin::node);
             let i = origin
                 .filter(|n| stop.nodes.contains(n) && s.visible[*n])
@@ -517,46 +502,8 @@ pub(super) fn draw(
                         .copied()
                         .find(|i| s.visible[*i] && s.trace.nodes.contains_key(i))
                 })
-                .unwrap_or(base);
-            let p = &MAP.points[base];
-            let weight = if held.is_some() {
-                14
-            } else if Some(base) == s.selected {
-                12
-            } else if base == s.current {
-                10
-            } else if !p.returns.is_empty() {
-                8
-            } else if !p.enters.is_empty() {
-                7
-            } else if !p.rows.is_empty() {
-                5
-            } else {
-                1
-            };
-            candidates.push((weight, x, y, i, held));
-        }
-        candidates.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.total_cmp(&b.1)));
-        let mut samples = Vec::<(f32, f32, usize)>::new();
-        for (weight, x, y, i, held) in candidates {
-            let (w, h) = dimensions(i, z, false);
-            let route = MAP.route_ids[i];
-            let free = x - w / 2. >= v[0]
-                && x + w / 2. <= 1280.
-                && y - h / 2. >= v[1]
-                && y + h / 2. <= v[1] + v[3]
-                && samples.iter().all(|&(sx, sy, sr)| {
-                    (sy - y).abs() > h + 8.
-                        || (sx - x).abs()
-                            > w * (if sr == route && weight <= 5 { 1.9 } else { 1. }) + 8.
-                });
-            let sample = held.map_or(free, |(_, dot)| !dot);
-            let (w, h) = if sample {
-                samples.push((x, y, route));
-                (w, h)
-            } else {
-                (14., 14.)
-            };
+                .unwrap_or(sample.node);
+            let (w, h) = dimensions(i, z, !sample.picture);
             cards.push((i, [x - w / 2., y - h / 2., w, h]));
         }
     }
