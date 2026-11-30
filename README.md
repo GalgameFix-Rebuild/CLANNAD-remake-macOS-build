@@ -25,7 +25,11 @@
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
 
-**Windows 11 启动时提示「智能应用控制已阻止」**：这是智能应用控制（Smart App Control，SAC）的拦截。SAC 不支持为单个应用放行，以管理员身份运行也不能解除拦截。请向发布者获取带有效数字签名的版本。[微软 SAC 常见问题](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+**Windows 11 提示「智能应用控制已阻止」**
+
+Windows 11 的智能应用控制（Smart App Control，简称 SAC）可能会阻止游戏启动。使用自签名证书的版本可能无法获得 SAC 信任；仅凭这条提示无法判断文件是否含有恶意软件。
+
+如果你已确认安装包来源可信，并决定对整台电脑关闭 SAC，请打开「Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置」，选择「关闭」，然后重新启动游戏。Microsoft Defender 防病毒可以保持开启。[微软 SAC 说明](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ## 阅读与鉴赏
 
