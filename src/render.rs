@@ -992,12 +992,13 @@ impl Renderer {
                 &mut self.swash,
             )?;
         }
-        let output = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(frame) => frame,
+        let (output, reconfigure) = match self.surface.get_current_texture() {
+            wgpu::CurrentSurfaceTexture::Success(frame) => (frame, false),
+            wgpu::CurrentSurfaceTexture::Suboptimal(frame) => (frame, true),
             wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
                 return Ok(());
             }
-            wgpu::CurrentSurfaceTexture::Outdated | wgpu::CurrentSurfaceTexture::Suboptimal(_) => {
+            wgpu::CurrentSurfaceTexture::Outdated => {
                 self.surface.configure(&self.device, &self.config);
                 return Ok(());
             }
@@ -1131,6 +1132,10 @@ impl Renderer {
         }
         self.queue.submit(Some(encoder.finish()));
         self.queue.present(output);
+        if reconfigure {
+            // Present consumes the acquired frame before replacing its swapchain.
+            self.surface.configure(&self.device, &self.config);
+        }
         self.atlas.trim();
         Ok(())
     }
