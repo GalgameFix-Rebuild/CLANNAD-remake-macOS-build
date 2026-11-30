@@ -486,6 +486,10 @@ impl App {
     }
 }
 fn main() -> Result<()> {
+    if std::env::args().any(|arg| arg == "--version" || arg == "-V") {
+        println!("CLANNAD {} — {}", env!("CARGO_PKG_VERSION"), env!("CARGO_PKG_AUTHORS"));
+        return Ok(());
+    }
     let smoke = std::env::args().any(|a| a == "--smoke-test");
     anyhow::ensure!(
         !(std::env::args().any(|a| a == "--x11") && std::env::args().any(|a| a == "--wayland")),

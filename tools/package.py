@@ -1,6 +1,7 @@
 """Bundle a native binary and its notices on the platform that built it."""
 from pathlib import Path
 import argparse,os,platform,shutil,subprocess,plistlib,tarfile,zipfile
+from release_metadata import metadata, signing_identity, sign_archive
 
 base=Path(__file__).resolve().parents[1]
 FONT_NOTICES = [
@@ -10,10 +11,13 @@ FONT_NOTICES = [
 ]
 parser=argparse.ArgumentParser()
 parser.add_argument('--profile',choices=['release','debug'],default='release')
+parser.add_argument('--signing-config', type=Path, help='local publisher signing.json (never packaged)')
 args=parser.parse_args()
+release=metadata()
+identity=signing_identity(args.signing_config) if args.profile=='release' else None
 system=platform.system().lower()
 arch=platform.machine().lower()
-name=f'clannad-remake-{system}-{arch}'
+name=f'clannad-remake-v{release.version}-{system}-{arch}'
 output=base/'dist'/name
 output.mkdir(parents=True,exist_ok=True)
 package_files=[]
@@ -24,7 +28,7 @@ if system=='darwin':
     (app/'MacOS').mkdir(parents=True,exist_ok=True)
     binary=app/'MacOS/clannad-remake'
     with (app/'Info.plist').open('wb') as f:
-        plistlib.dump(dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString='0.2.0',NSHighResolutionCapable=True),f)
+        plistlib.dump(dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString=release.version,CFBundleVersion=str(release.build),NSHumanReadableCopyright=release.publisher,NSHighResolutionCapable=True),f)
     package_files.append(app/'Info.plist')
 else:binary=output/source.name
 shutil.copy2(source,binary)
@@ -49,15 +53,17 @@ for relative, name_ in FONT_NOTICES:
     shutil.copy2(base/relative,destination)
     package_files.append(destination)
 if system=='linux':
-    archive=output.with_suffix('.tar.gz')
+    archive=output.with_name(output.name+'.tar.gz')
     # Most of the embedded PNG/OGG data is already compressed.
     with tarfile.open(archive,'w:gz',compresslevel=1) as f:
         for p in package_files:
             f.add(p,arcname=p.relative_to(output.parent),recursive=False)
 else:
-    archive=output.with_suffix('.zip')
+    archive=output.with_name(output.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
         for p in package_files:
             f.write(p,p.relative_to(output.parent))
 print('Native package:',output)
 print('Archive:',archive)
+if identity is not None:
+    sign_archive(archive, identity)
