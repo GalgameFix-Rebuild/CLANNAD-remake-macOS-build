@@ -14,7 +14,7 @@
 
 ## 开始游玩
 
-前往[发行页][releases]查看已有的游戏包和独立高清包。标准版自带剧情、字体和音画，可以离线游玩。使用源码时，请选对应的平台分支。
+各平台游戏安装包尚未上传至[发行页][releases]。4× 高清素材包可选装。标准版自带剧情、字体和音画，可以离线游玩。使用源码时，请选对应的平台分支。
 
 | 平台 | 启动方式 |
 | --- | --- |
@@ -23,7 +23,12 @@
 | **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 |
 | **[macOS][macos]** | 「暂未适配」 |
 
-Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
+Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。[Windows 使用说明][windows-guide]
+
+**Android 版开发已基本完成。** 单个 APK 支持离线游玩、横屏触控、存读档和 4× 高清 ZIP 导入。调试包约 4 GB，安装或升级建议预留约 10 GB 空间。后续重点是优化高清素材的加载性能，并在中低端真机上验证快进、转场和音画同步。[Android 移植进度][android-status]
+
+<details>
+<summary><strong>Windows 11 提示「智能应用控制已阻止」怎么办？</strong></summary>
 
 **Windows 11 会阻止游戏运行，提示「智能应用控制已阻止」**
 
@@ -34,6 +39,8 @@ Windows 11 的智能应用控制（Smart App Control，简称 SAC）默认不信
 打开「Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置」，选择「关闭」，然后应该就能启动游戏。
 
 如果你确定自己不需要 Windows Defender 的安全防护，你还可以把 windows Defender 关闭； 
+
+</details>
 
 ## 阅读与鉴赏
 
@@ -80,7 +87,9 @@ Android 可轻点台词推进，点选分支，用系统返回键打开菜单或
 | macOS 本地打包的应用 | 在 Finder 对 `CLANNAD.app` 选择「显示包内容」，进入 `Contents/MacOS/`，创建或打开 `assets/` |
 | 桌面源码开发版 | 仓库根目录的 `assets/` |
 
-重启后，在 **Config → 显示与画面 → 高清素材** 中切换。个别高清图缺失或过期时，该图会使用标准版。Android 使用 APK 自带的标准素材，高清 ZIP 导入仍在开发计划中。[美术素材目录](assets/art/README.md) · [Android 高清包进度][android-status]
+桌面版重启后，在 **Config → 显示与画面 → 高清素材** 中切换。个别高清图缺失或过期时，该图会使用标准版。
+
+Android 在同一设置页点击「选择资源包」，通过系统文件选择器一次选择一个或多个同版本 ZIP。导入成功后立即启用，重新启动游戏会恢复访问。无需解压或复制整包，请保留选中的原 ZIP；文件无法访问、单图缺失、损坏或过期时使用标准素材。已导入后显示高清开关与资源状态；缺少分包或素材过期时显示「资源不完整」，可用「补充资源包」保留原选择并追加同版本分包。资源齐全时使用「更换资源包」重新选择。[美术素材目录](assets/art/README.md) · [Android 高清包进度][android-status]
 
 ## 从源码构建
 
