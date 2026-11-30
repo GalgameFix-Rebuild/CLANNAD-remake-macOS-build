@@ -16,12 +16,12 @@
 
 前往[发行页][releases]查看已有的游戏包和独立高清包。标准版自带剧情、字体和音画，可以离线游玩。使用源码时，请选对应的平台分支。
 
-| 平台 | 启动方式 | 适配进度 |
-| --- | --- | --- |
-| **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` | 日常开发与原生验证平台，支持 Wayland 和 X11 |
-| **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` | 便携包已通过 Wine 离线抽查，Windows 实机验收待完成 |
-| **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 | 已验证安装与模拟器运行，真机性能和音画同步待验收 |
-| **[macOS][macos]** | 在 Mac 上按下方步骤构建，打包后打开 `CLANNAD.app` | 提供原生构建与应用打包入口 |
+| 平台 | 启动方式 |
+| --- | --- |
+| **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` |
+| **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` |
+| **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 |
+| **[macOS][macos]** | 在 Mac 上按下方步骤构建，打包后打开 `CLANNAD.app` |
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。Android 调试包约 4 GB，安装或升级建议预留约 10 GB 空间。[Windows 使用说明][windows-guide] · [Android 移植进度][android-status]
 
