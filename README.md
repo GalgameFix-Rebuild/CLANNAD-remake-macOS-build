@@ -167,14 +167,13 @@ python3 tools/package.py --profile release
 
 </details>
 
-## 开发与素材文档
+## 重制版的画面与系统设计
 
-| 想了解的内容 | 文档 |
-| --- | --- |
-| 重绘背景、立绘与事件 CG | [章节美术清单](assets/art/chapter-provenance.json) |
-| 原作音效与配乐 | [音频来源](assets/audio/provenance.json) |
-| 字体与署名 | [思源黑体来源](assets/fonts/sans-provenance.json) · [字体许可](assets/fonts/OFL.txt) |
-| 当前分支的构建与验收 | [构建工作流](.github/workflows/desktop.yml) · [功能待办](TODO.md) |
+重绘保留了原作的取景和人物神态。初遇渚的坡道上，晨光穿过粉白的樱花，路面上的树影泛着蓝紫色。渚回过头时，红棕色的发梢也映着暖光。到了校舍走廊，光从一侧的窗户落在她的头发和校服上。
+
+- **对白与原声**　中日双语对白上下排在同一个对话框里。你可以把更熟悉的语言放在下方作为主文本，分别调整两种文字的字号。想再听一遍某句对白时，点开历史记录，就能重听那一句的原作配音。
+- **分支与回溯**　两条路线汇入同一段剧情时，时间线上只画一个场景，却会分别记住你从哪条路来到这里。回到先前的选择，试试另一个回答，原先走过的路线仍会留在图上。
+- **标题与收藏**　故事里收集到的光玉会在标题画面的树下逐颗亮起。音乐室可以只列出旅途中听过的曲子，CG 鉴赏也会记住同一场景中你看过的不同画面。
 
 [releases]: https://github.com/MuRongxin/CLANNAD-remake/releases
 [linux]: https://github.com/MuRongxin/CLANNAD-remake/tree/main
