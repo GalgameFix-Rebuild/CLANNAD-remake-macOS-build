@@ -20,12 +20,10 @@
 | --- | --- |
 | **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` |
 | **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` |
-| **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上安装 APK，横屏游玩 |
+| **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上点开 APK，按提示安装。打开游戏，在标题页点击 **New Game** 开始游玩。 |
 | **[macOS][macos]** | 「暂未适配」 |
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。[Windows 使用说明][windows-guide]
-
-**Android 版开发已基本完成。** 单个 APK 支持离线游玩、横屏触控、存读档和 4× 高清 ZIP 导入。调试包约 4 GB，安装或升级建议预留约 10 GB 空间。后续重点是优化高清素材的加载性能，并在中低端真机上验证快进、转场和音画同步。[Android 移植进度][android-status]
 
 <details>
 <summary><strong>Windows 11 提示「智能应用控制已阻止」怎么办？</strong></summary>
@@ -89,7 +87,7 @@ Android 可轻点台词推进，点选分支，用系统返回键打开菜单或
 
 桌面版重启后，在 **Config → 显示与画面 → 高清素材** 中切换。个别高清图缺失或过期时，该图会使用标准版。
 
-Android 在同一设置页点击「选择资源包」，通过系统文件选择器一次选择一个或多个同版本 ZIP。导入成功后立即启用，重新启动游戏会恢复访问。无需解压或复制整包，请保留选中的原 ZIP；文件无法访问、单图缺失、损坏或过期时使用标准素材。已导入后显示高清开关与资源状态；缺少分包或素材过期时显示「资源不完整」，可用「补充资源包」保留原选择并追加同版本分包。资源齐全时使用「更换资源包」重新选择。[美术素材目录](assets/art/README.md) · [Android 高清包进度][android-status]
+Android 在同一设置页点击「选择资源包」，通过系统文件选择器一次选择一个或多个同版本 ZIP。导入成功后立即启用，重新启动游戏会恢复访问。无需解压或复制整包，请保留选中的原 ZIP；文件无法访问、单图缺失、损坏或过期时使用标准素材。已导入后显示高清开关与资源状态；缺少分包或素材过期时显示「资源不完整」，可用「补充资源包」保留原选择并追加同版本分包。资源齐全时使用「更换资源包」重新选择。[美术素材目录](assets/art/README.md)
 
 ## 从源码构建
 
@@ -185,7 +183,6 @@ python3 tools/package.py --profile release
 [macos]: https://github.com/MuRongxin/CLANNAD-remake/tree/macos_platform
 [windows-guide]: https://github.com/MuRongxin/CLANNAD-remake/blob/windows_platform/docs/windows.md
 [windows-signing]: https://github.com/MuRongxin/CLANNAD-remake/blob/windows_platform/docs/windows-signing.md
-[android-status]: https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/TODO.md
 [android-build]: https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/packaging/android/build.py
 [macos-package]: https://github.com/MuRongxin/CLANNAD-remake/blob/macos_platform/tools/package.py
 
