@@ -4,24 +4,28 @@
 
 <h1 align="center"><img src="assets/branding/clannad-wordmark.png" width="188" alt="CLANNAD" align="middle"> 重制版</h1>
 
-<p align="center"><strong>学园篇 · After Story</strong><br>从樱花坡道上朋也与渚的相遇 到 </p>
+<p align="center"><strong>学园篇 · After Story</strong><br>从樱花坡道上的相遇开始</p>
 
 <p align="center">
   <a href="#开始游玩">开始游玩</a>　·　<a href="#阅读与鉴赏">阅读与鉴赏</a>　·　<a href="#高清素材">4× 高清素材</a>　·　<a href="#从源码构建">从源码构建</a>
 </p>
 
-《CLANNAD》是一部从校园延伸到家庭的视觉小说。本项目用 Rust 重写剧情引擎和游戏界面，以重绘的背景、立绘和事件 CG 呈现原作的故事、选择与配音。学园篇可走到各角色结局，After Story 的 90 节已接至尾声。
+《CLANNAD》是一部从校园延伸到家庭的视觉小说。本项目用 Rust 重写剧情引擎和游戏界面，以重绘的背景、立绘和事件 CG 呈现原作的故事、选择与配音。
 
 ## 开始游玩
 
-各平台游戏安装包尚未上传至[发行页][releases]。4× 高清素材包可选装。标准版自带剧情、字体和音画，可以离线游玩。使用源码时，请选对应的平台分支。
+**[下载 v2.0.0 游戏安装包][game-release]**。已提供 Linux、Windows 和 Android 版本。标准版自带剧情、字体和音画，可以离线游玩；高清美术扩展包可选装。
 
-| 平台 | 启动方式 |
-| --- | --- |
-| **[Linux][linux]** | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake` |
-| **[Windows][windows]** | 在 Windows 10 / 11 x64 上解压整个 ZIP，双击 `clannad-remake.exe` |
-| **[Android][android]** | 在 Android 7.0 及以上的 64 位 ARM 设备上点开 APK，按提示安装。打开游戏，在标题页点击 **New Game** 开始游玩。 |
-| **[macOS][macos]** | 「暂未适配」 |
+游戏包使用 **7z 分卷**。只需下载自己平台对应的全部分卷，放在同一个文件夹并保留文件名，再用支持 7z 分卷的解压工具打开 `.7z.001`。解压会还原出原始安装包，随后按下表安装或启动。
+
+| 平台 | 分卷文件名中的平台标识 / 卷数 | 还原原包后如何使用 |
+| --- | --- | --- |
+| **Linux · x86_64** | `linux-x86_64`：`.001` 至 `.009`，共 9 卷 | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake`。执行权限丢失时，先运行 `chmod +x clannad-remake`。 |
+| **Windows · x64** | `windows-x64`：`.001` 至 `.009`，共 9 卷 | 在 Windows 10 / 11 x64 上完整解压 ZIP，双击 `clannad-remake.exe`，保留同目录的 `standard.pak` 和其余文件。 |
+| **Android · ARM64** | `android-arm64`：`.001` 至 `.007`，共 7 卷 | 在 Android 7.0 及以上的 64 位 ARM 设备上点开还原出的 APK，按系统提示安装。 |
+| **macOS** | 暂未提供发行包 | 见下方源码构建说明。 |
+
+下载后可用 `SHA256SUMS.txt` 校验分卷，用 `ORIGINAL-SHA256SUMS.txt` 校验还原后的 APK、ZIP 或 TAR.GZ。发行页还提供离线说明 `INSTALL-zh-CN.txt`。GitHub 自动提供的 **Source code** 用于源码构建。
 
 Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。[Windows 使用说明][windows-guide]
 
@@ -77,7 +81,9 @@ Android 可轻点台词推进，点选分支，用系统返回键打开菜单或
 
 ## 高清素材
 
-桌面版可以选装 **4× 高清美术包**。把所有高清 ZIP 解压到下表的目录，合并同名文件夹。完成后应能在该目录中找到 `art-upscaled/4x/manifest.json`。
+在 **[高清美术扩展包发行页][hd-release]** 下载 4× 高清素材。同版本共 **11 个独立 ZIP**，可以分别使用；下载全部 11 个可安装完整素材。
+
+桌面版把下载的高清 ZIP 逐个解压到下表的目录，合并同名文件夹；如果 `assets/` 不存在，先创建这个文件夹。完成后应能在该目录中找到 `art-upscaled/4x/manifest.json`。
 
 | 运行方式 | 高清 ZIP 的解压位置 |
 | --- | --- |
@@ -90,6 +96,8 @@ Android 可轻点台词推进，点选分支，用系统返回键打开菜单或
 Android 在同一设置页点击「选择资源包」，通过系统文件选择器一次选择一个或多个同版本 ZIP。导入成功后立即启用，重新启动游戏会恢复访问。无需解压或复制整包，请保留选中的原 ZIP；文件无法访问、单图缺失、损坏或过期时使用标准素材。已导入后显示高清开关与资源状态；缺少分包或素材过期时显示「资源不完整」，可用「补充资源包」保留原选择并追加同版本分包。资源齐全时使用「更换资源包」重新选择。[美术素材目录](assets/art/README.md)
 
 ## 从源码构建
+
+平台源码分支：[Linux（main）][linux] · [Windows][windows] · [Android][android] · [macOS][macos]。
 
 以下命令都在含有完整 `assets/` 的仓库根目录执行。共用依赖为 **Rust 1.94+、Node.js 18+、Python 3 和 FFmpeg**（含 `ffprobe`）。Node.js 生成时间线布局，FFmpeg 转换游戏内影片。展开对应平台查看命令。
 
@@ -169,13 +177,14 @@ python3 tools/package.py --profile release
 
 ## 重制版的画面与系统设计
 
-重绘保留了原作的取景和人物神态。初遇渚的坡道上，晨光穿过粉白的樱花，路面上的树影泛着蓝紫色。渚回过头时，红棕色的发梢也映着暖光。到了校舍走廊，光从一侧的窗户落在她的头发和校服上。
+重绘保留了原作的取景和人物神态。初遇渚的坡道上，晨光穿过粉白的樱花，路面上的树影泛着蓝紫色。
 
 - **对白与原声**　中日双语对白上下排在同一个对话框里。你可以把更熟悉的语言放在下方作为主文本，分别调整两种文字的字号。想再听一遍某句对白时，点开历史记录，就能重听那一句的原作配音。
 - **分支与回溯**　两条路线汇入同一段剧情时，时间线上只画一个场景，却会分别记住你从哪条路来到这里。回到先前的选择，试试另一个回答，原先走过的路线仍会留在图上。
 - **标题与收藏**　故事里收集到的光玉会在标题画面的树下逐颗亮起。音乐室可以只列出旅途中听过的曲子，CG 鉴赏也会记住同一场景中你看过的不同画面。
 
-[releases]: https://github.com/MuRongxin/CLANNAD-remake/releases
+[game-release]: https://github.com/MuRongxin/CLANNAD-remake/releases/tag/v2.0.0
+[hd-release]: https://github.com/MuRongxin/CLANNAD-remake/releases/tag/art-4x-20261126
 [linux]: https://github.com/MuRongxin/CLANNAD-remake/tree/main
 [windows]: https://github.com/MuRongxin/CLANNAD-remake/tree/windows_platform
 [android]: https://github.com/MuRongxin/CLANNAD-remake/tree/android_platform
