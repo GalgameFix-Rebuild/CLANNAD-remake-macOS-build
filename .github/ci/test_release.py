@@ -70,6 +70,17 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different sources"):
                 release.require_draft("v2.0.0", [])
 
+    def test_draft_lookup_falls_back_to_release_listing(self):
+        draft = {"id": 12, "tag_name": "build-test-v2.0.0-123", "draft": True,
+                 "body": release.SOURCES_MARKER + "[] -->"}
+        with patch.object(release, "api", side_effect=[None, [draft]]) as api:
+            self.assertEqual(release.require_draft(draft["tag_name"], []), draft)
+        self.assertIn("releases?per_page=100", api.call_args_list[1].args[0])
+
+    def test_uncreated_release_returns_none(self):
+        with patch.object(release, "api", side_effect=[None, []]):
+            self.assertIsNone(release.require_draft("v2.0.1", []))
+
     def test_missing_identity_cannot_generate_a_replacement(self):
         with patch.dict(os.environ, {"CLANNAD_RELEASE_P12_BASE64": "",
                                      "CLANNAD_RELEASE_PASSWORD": ""}):

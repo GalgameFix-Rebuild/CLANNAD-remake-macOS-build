@@ -39,7 +39,7 @@ python3 .github/ci/configure_signing.py
    git push origin v2.0.1
    ```
 
-3. 工作流检查版本和签名，创建未公开的 Release 草稿，构建 Linux、Windows、Android，上传所有游戏包和校验文件。
+3. 工作流检查版本和签名，创建未公开的 Release 草稿。每个构建任务先验证草稿读取、上传和下载权限，再构建 Linux、Windows、Android，上传所有游戏包和校验文件。
 4. 全部任务成功后才公开 Release。失败时保留草稿供排查；已发布版本不会被覆盖。
 
 游戏包使用 **2000MiB 分卷**，每个文件小于 GitHub Release 的 2GiB 上限。分卷保留原始 APK、ZIP 或 TAR.GZ，下载同平台全部分卷后用 7-Zip 打开 `.7z.001`。最终附带 `SHA256SUMS.txt` 和 `ORIGINAL-SHA256SUMS.txt`，不发布签名旁文件、证书或开发记录。包直接上传 Release 草稿，不另外长期保留整套 Actions artifacts。

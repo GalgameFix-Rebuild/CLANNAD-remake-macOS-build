@@ -152,6 +152,14 @@ def release_body(tag, sources):
 
 def require_draft(tag, sources):
     release = api("releases/tags/" + quote(tag, safe=""), missing=True)
+    # The tag endpoint returns published releases. Find unpublished drafts by listing them.
+    page = 1
+    while release is None:
+        entries = api(f"releases?per_page=100&page={page}")
+        release = next((entry for entry in entries if entry["tag_name"] == tag), None)
+        if release is not None or len(entries) < 100:
+            break
+        page += 1
     if release:
         if not release["draft"]:
             raise ValueError(f"{tag} is already published; existing release files will not be replaced")
@@ -203,6 +211,30 @@ def draft():
                     "ref=refs/tags/" + tag, "-f", "sha=" + commit, stdout=subprocess.DEVNULL)
         gh("create", tag, "--verify-tag", "--draft", "--title", "CLANNAD " + tag,
            "--notes-file", notes)
+    if not require_draft(tag, sources):
+        raise ValueError("Cannot read the newly created draft")
+
+
+def check_draft():
+    tag, sources = os.environ["RELEASE_TAG"], read_sources()
+    if not require_draft(tag, sources):
+        raise ValueError("Cannot access the release draft")
+    platform = os.environ["RELEASE_PLATFORM"]
+    if platform not in PLATFORMS:
+        raise ValueError("Invalid release platform")
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        probe = root / f"ci-access-{platform}.txt"
+        probe.write_text("CLANNAD draft upload/download check\n", encoding="utf-8")
+        gh("upload", tag, probe, "--clobber")
+        try:
+            downloaded = root / "downloaded"
+            gh("download", tag, "--pattern", probe.name, "--dir", downloaded)
+            if digest(downloaded / probe.name) != digest(probe):
+                raise ValueError("Draft upload/download checksum mismatch")
+        finally:
+            gh("delete-asset", tag, probe.name, "--yes")
+    print("Draft read, upload and download permissions verified")
 
 
 def digest(path):
@@ -369,7 +401,7 @@ def finish():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["plan", "draft", "build", "upload", "finish", "clean-signing"])
+    parser.add_argument("command", choices=["plan", "draft", "check-draft", "build", "upload", "finish", "clean-signing"])
     parser.add_argument("--source", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, default=Path("packages"))
     args = parser.parse_args()
@@ -379,6 +411,8 @@ def main():
         upload(args.output.resolve())
     elif args.command == "clean-signing":
         shutil.rmtree(signing_folder(), ignore_errors=True)
+    elif args.command == "check-draft":
+        check_draft()
     else:
         globals()[args.command]()
 

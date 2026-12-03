@@ -111,6 +111,10 @@ jobs:
           path: coordinator
           persist-credentials: false
           sparse-checkout: .github
+      - name: Verify draft read and upload access before compiling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 coordinator/.github/ci/release.py check-draft
       - uses: actions/checkout@v7
         with:
           ref: ${{ matrix.sha }}
