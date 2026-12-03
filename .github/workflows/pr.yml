@@ -28,6 +28,9 @@ jobs:
       - id: files
         working-directory: proposed
         run: python3 .github/ci/pr_checks.py scope
+      - name: Check release coordination safety
+        working-directory: proposed
+        run: python3 -m unittest discover -s .github/ci -p test_release.py
       # Fetch the old Markdown blobs explicitly; private forks need no token after checkout.
       - uses: actions/checkout@v7
         if: steps.files.outputs.docs == 'true'

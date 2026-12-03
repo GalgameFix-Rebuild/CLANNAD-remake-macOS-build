@@ -196,6 +196,8 @@ python3 tools/package.py --profile release
 
 欢迎提交修复和改进。目标分支、验证命令与 PR 说明见[贡献指南](CONTRIBUTING.md)。
 
+维护者可通过 GitHub Actions 自动构建游戏包：推送版本标签后生成 Linux、Windows 和 Android 包，完成后发布 Release；macOS 可在手动运行时选入。[自动打包、签名与发布配置](.github/RELEASING.md)
+
 ## 免责声明
 
 本项目是玩家制作的《CLANNAD》非官方重制作品。原作的角色、剧本、美术、配音、音乐及标识的相关权利归各自权利人所有。请支持正版《CLANNAD》。

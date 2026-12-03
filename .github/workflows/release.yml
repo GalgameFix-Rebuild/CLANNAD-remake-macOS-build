@@ -1,0 +1,178 @@
+name: Build game release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, for example v2.0.1
+        required: true
+        type: string
+      include_macos:
+        description: Also build the experimental macOS Apple Silicon package
+        type: boolean
+        default: false
+      validate_only:
+        description: Check versions and signing configuration without building or creating a release
+        type: boolean
+        default: false
+      publish:
+        description: Publish after every package succeeds (otherwise keep a draft)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      sources: ${{ steps.plan.outputs.sources }}
+      tag: ${{ steps.plan.outputs.tag }}
+      coordinator: ${{ steps.coordinator.outputs.sha }}
+    steps:
+      # Use the maintained coordinator even when manually rebuilding an older tag.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github
+      - id: coordinator
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          INCLUDE_MACOS: ${{ inputs.include_macos || false }}
+          VALIDATE_ONLY: ${{ inputs.validate_only || false }}
+          CLANNAD_RELEASE_P12_BASE64: ${{ secrets.CLANNAD_RELEASE_P12_BASE64 }}
+          CLANNAD_RELEASE_PASSWORD: ${{ secrets.CLANNAD_RELEASE_PASSWORD }}
+        run: python3 .github/ci/release.py plan
+
+  draft:
+    needs: plan
+    if: inputs.validate_only != true
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.coordinator }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+          RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
+        run: python3 .github/ci/release.py draft
+
+  package:
+    needs: [plan, draft]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      CARGO_BUILD_JOBS: '1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_NET_OFFLINE: 'false'
+      RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+      RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
+      RELEASE_PLATFORM: ${{ matrix.platform }}
+    steps:
+      - name: Free Linux build space
+        if: runner.os == 'Linux'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL
+          if [ "$RELEASE_PLATFORM" != android-arm64 ]; then sudo rm -rf /usr/local/lib/android; fi
+          sudo apt-get clean
+          df -h /
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.coordinator }}
+          path: coordinator
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.sha }}
+          path: game
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/assets/direction/opening-*-v5.json
+            !/assets/story/opening-*-v5.json
+            /assets/direction/opening-school-ending-complete-v5.json
+            /assets/direction/opening-after90-complete-v5.json
+            /assets/direction/opening-after89-complete-v5.json
+            /assets/story/opening-school-ending-complete-v5.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libasound2-dev libxkbcommon-dev libwayland-dev p7zip-full osslsigncode mingw-w64 webp
+      - name: Install macOS tools
+        if: runner.os == 'macOS'
+        run: |
+          brew install ffmpeg sevenzip openssl@3
+          echo "$(brew --prefix openssl@3)/bin" >> "$GITHUB_PATH"
+      - name: Install Windows cross target
+        if: matrix.platform == 'windows-x64'
+        run: rustup target add x86_64-pc-windows-gnu
+      - uses: actions/setup-java@v5
+        if: matrix.platform == 'android-arm64'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android build tools
+        if: matrix.platform == 'android-arm64'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          rustup target add aarch64-linux-android
+          python3 -m pip install Pillow
+      - name: Build signed game and split into 2000 MiB volumes
+        env:
+          CLANNAD_RELEASE_P12_BASE64: ${{ secrets.CLANNAD_RELEASE_P12_BASE64 }}
+          CLANNAD_RELEASE_PASSWORD: ${{ secrets.CLANNAD_RELEASE_PASSWORD }}
+        run: python3 coordinator/.github/ci/release.py build --source game --output packages
+      - name: Upload packages to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 coordinator/.github/ci/release.py upload --output packages
+      - name: Remove temporary signing files
+        if: always()
+        run: python3 coordinator/.github/ci/release.py clean-signing
+
+  finish:
+    needs: [plan, package]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.coordinator }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+          RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
+          PUBLISH_RELEASE: ${{ github.event_name == 'push' || inputs.publish }}
+        run: python3 .github/ci/release.py finish
