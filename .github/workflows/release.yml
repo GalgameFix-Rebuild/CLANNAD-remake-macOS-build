@@ -65,6 +65,8 @@ jobs:
     needs: plan
     if: inputs.validate_only != true
     runs-on: ubuntu-24.04
+    outputs:
+      id: ${{ steps.draft.outputs.id }}
     permissions:
       contents: write
     steps:
@@ -73,11 +75,20 @@ jobs:
           ref: ${{ needs.plan.outputs.coordinator }}
           persist-credentials: false
           sparse-checkout: .github
-      - env:
+      - id: draft
+        env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.plan.outputs.tag }}
           RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
         run: python3 .github/ci/release.py draft
+      - name: Verify the newly created draft before starting builders
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+          RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
+          RELEASE_ID: ${{ steps.draft.outputs.id }}
+          RELEASE_PLATFORM: linux-x86_64
+        run: python3 .github/ci/release.py check-draft
 
   package:
     needs: [plan, draft]
@@ -97,6 +108,7 @@ jobs:
       RELEASE_TAG: ${{ needs.plan.outputs.tag }}
       RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
       RELEASE_PLATFORM: ${{ matrix.platform }}
+      RELEASE_ID: ${{ needs.draft.outputs.id }}
     steps:
       - name: Free Linux build space
         if: runner.os == 'Linux'
@@ -169,7 +181,7 @@ jobs:
         run: python3 coordinator/.github/ci/release.py clean-signing
 
   finish:
-    needs: [plan, package]
+    needs: [plan, draft, package]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -183,5 +195,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.plan.outputs.tag }}
           RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
+          RELEASE_ID: ${{ needs.draft.outputs.id }}
           PUBLISH_RELEASE: ${{ !inputs.test_build && (github.event_name == 'push' || inputs.publish) }}
         run: python3 .github/ci/release.py finish

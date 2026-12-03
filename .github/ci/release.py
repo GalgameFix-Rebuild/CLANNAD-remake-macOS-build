@@ -44,10 +44,12 @@ def repository():
     return name
 
 
-def api(path, missing=False):
+def api(path, missing=False, data=None):
     request = Request("https://api.github.com/repos/" + repository() + "/" + path,
+                      data=json.dumps(data).encode() if data is not None else None,
                       headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
                                "Accept": "application/vnd.github+json",
+                               "Content-Type": "application/json",
                                "User-Agent": "clannad-release"})
     try:
         with urlopen(request, timeout=60) as response:
@@ -151,7 +153,13 @@ def release_body(tag, sources):
 
 
 def require_draft(tag, sources):
-    release = api("releases/tags/" + quote(tag, safe=""), missing=True)
+    release_id = os.environ.get("RELEASE_ID")
+    if release_id:
+        if not release_id.isdigit():
+            raise ValueError("Invalid release ID")
+        release = api("releases/" + release_id)
+    else:
+        release = api("releases/tags/" + quote(tag, safe=""), missing=True)
     # The tag endpoint returns published releases. Find unpublished drafts by listing them.
     page = 1
     while release is None:
@@ -161,12 +169,19 @@ def require_draft(tag, sources):
             break
         page += 1
     if release:
+        validate_draft(tag, sources, release)
+    return release
+
+
+def validate_draft(tag, sources, release):
+    if release.get("tag_name", tag) != tag:
+        raise ValueError("Release ID points to a different version tag")
+    if release:
         if not release["draft"]:
             raise ValueError(f"{tag} is already published; existing release files will not be replaced")
         expected = SOURCES_MARKER + json.dumps(sources, separators=(",", ":")) + " -->"
         if expected not in (release.get("body") or ""):
             raise ValueError("Existing draft uses different sources; inspect or remove it before retrying")
-    return release
 
 
 def plan():
@@ -195,24 +210,27 @@ def plan():
 
 def draft():
     tag, sources = os.environ["RELEASE_TAG"], read_sources()
-    if require_draft(tag, sources):
+    release = require_draft(tag, sources)
+    if release:
         print("Reusing matching unpublished release draft")
-        return
-    with tempfile.TemporaryDirectory() as temp:
-        notes = Path(temp) / "notes.md"
-        notes.write_text(release_body(tag, sources), encoding="utf-8")
+    else:
+        reference = api("git/ref/tags/" + quote(tag, safe=""), missing=True)
         if tag.startswith("build-test-"):
             commit = next(row["sha"] for row in sources if row["platform"] == "linux-x86_64")
-            reference = api("git/ref/tags/" + quote(tag, safe=""), missing=True)
             if reference and reference["object"]["sha"] != commit:
                 raise ValueError("Existing test tag points to different source")
             if not reference:
                 run("gh", "api", f"repos/{repository()}/git/refs", "--method", "POST", "-f",
                     "ref=refs/tags/" + tag, "-f", "sha=" + commit, stdout=subprocess.DEVNULL)
-        gh("create", tag, "--verify-tag", "--draft", "--title", "CLANNAD " + tag,
-           "--notes-file", notes)
-    if not require_draft(tag, sources):
-        raise ValueError("Cannot read the newly created draft")
+        elif not reference:
+            raise ValueError("The version tag must already exist")
+        release = api("releases", data={"tag_name": tag, "draft": True,
+                                       "name": "CLANNAD " + tag, "body": release_body(tag, sources)})
+    validate_draft(tag, sources, release)
+    # Carry the POST response's ID across jobs; avoid draft indexing and tag lookup delays.
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+        print("id=" + str(release["id"]), file=stream)
+    print("Release draft ID:", release["id"])
 
 
 def check_draft():

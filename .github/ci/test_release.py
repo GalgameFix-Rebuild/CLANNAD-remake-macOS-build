@@ -81,6 +81,15 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "api", side_effect=[None, []]):
             self.assertIsNone(release.require_draft("v2.0.1", []))
 
+    def test_release_id_avoids_draft_discovery_and_rejects_the_wrong_tag(self):
+        record = {"id": 12, "tag_name": "build-test-v2.0.0-123", "draft": True,
+                  "body": release.SOURCES_MARKER + "[] -->"}
+        with patch.dict(os.environ, {"RELEASE_ID": "12"}), patch.object(release, "api", return_value=record) as api:
+            self.assertEqual(release.require_draft(record["tag_name"], []), record)
+            api.assert_called_once_with("releases/12")
+            with self.assertRaisesRegex(ValueError, "different version"):
+                release.require_draft("v2.0.1", [])
+
     def test_missing_identity_cannot_generate_a_replacement(self):
         with patch.dict(os.environ, {"CLANNAD_RELEASE_P12_BASE64": "",
                                      "CLANNAD_RELEASE_PASSWORD": ""}):
