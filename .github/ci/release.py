@@ -31,9 +31,10 @@ def run(*args, **kwargs):
 
 
 def tag_version(tag):
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+    match = re.fullmatch(r"(?:v|build-test-v)(\d+\.\d+\.\d+)(-\d+)?", tag)
+    if not match or bool(match[2]) != tag.startswith("build-test-"):
         raise ValueError("Release tag must be vMAJOR.MINOR.PATCH")
-    return tag[1:]
+    return match[1]
 
 
 def repository():
@@ -66,10 +67,10 @@ def source_metadata(commit):
     return tomllib.loads(base64.b64decode(data["content"]).decode())["package"]
 
 
-def make_sources(tag, macos=False):
+def make_sources(tag, macos=False, test_build=False):
     version = tag_version(tag)
     # Resolve every branch once; all build jobs subsequently check out these SHAs.
-    tag_commit = api("commits/" + quote(tag, safe=""))["sha"]
+    tag_commit = api("commits/" + ("main" if test_build else quote(tag, safe="")))["sha"]
     sources = []
     for platform, (branch, runner) in PLATFORMS.items():
         if platform == "macos-arm64" and not macos:
@@ -140,6 +141,8 @@ def release_body(tag, sources):
              "Windows 和 Android 沿用 Murongxin 自签名证书。",
              "macOS 如有提供，为实验性 Apple Silicon 版，未使用 Apple Developer 签名或公证。", "",
              "### 构建源码", "", "| 平台 | 分支 | 提交 |", "| --- | --- | --- |"]
+    if tag.startswith("build-test-"):
+        lines[0] += " · 测试草稿，不用于正式发布"
     for row in sources:
         lines.append(f"| {row['platform']} | `{row['branch']}` | "
                      f"[{row['sha'][:12]}](https://github.com/{repository()}/commit/{row['sha']}) |")
@@ -160,7 +163,13 @@ def require_draft(tag, sources):
 
 def plan():
     tag = os.environ["RELEASE_TAG"]
-    sources = make_sources(tag, os.environ.get("INCLUDE_MACOS") == "true")
+    test_build = os.environ.get("TEST_BUILD") == "true"
+    sources = make_sources(tag, os.environ.get("INCLUDE_MACOS") == "true", test_build=test_build)
+    if test_build:
+        if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+            raise ValueError("Specify the base version, such as v2.0.0, for a test build")
+        tag = f"build-test-{tag}-{os.environ['GITHUB_RUN_ID']}"
+        tag_version(tag)
     if os.environ.get("VALIDATE_ONLY") != "true":
         require_draft(tag, sources)
     try:
@@ -184,6 +193,14 @@ def draft():
     with tempfile.TemporaryDirectory() as temp:
         notes = Path(temp) / "notes.md"
         notes.write_text(release_body(tag, sources), encoding="utf-8")
+        if tag.startswith("build-test-"):
+            commit = next(row["sha"] for row in sources if row["platform"] == "linux-x86_64")
+            reference = api("git/ref/tags/" + quote(tag, safe=""), missing=True)
+            if reference and reference["object"]["sha"] != commit:
+                raise ValueError("Existing test tag points to different source")
+            if not reference:
+                run("gh", "api", f"repos/{repository()}/git/refs", "--method", "POST", "-f",
+                    "ref=refs/tags/" + tag, "-f", "sha=" + commit, stdout=subprocess.DEVNULL)
         gh("create", tag, "--verify-tag", "--draft", "--title", "CLANNAD " + tag,
            "--notes-file", notes)
 
@@ -231,28 +248,24 @@ def build(source, output):
             "test_sign_windows_release.py", cwd=source)
         run("python3", "tools/package.py", "--target", "x86_64-pc-windows-gnu",
             "--signing-config", config, cwd=source)
-        pattern = f"clannad-remake-{tag}-windows-x64.zip"
     elif platform == "android-arm64":
         run("python3", "packaging/android/tests/check.py", cwd=source)
         run("python3", "packaging/android/build.py", "--release-key", "--signing-config",
             config, cwd=source)
-        pattern = f"clannad-remake-{tag}-android-arm64.apk"
     else:
         if platform == "linux-x86_64":
             run("bash", "tools/build.sh", "build", "--release", "--locked", cwd=source)
             run(source / "target/release/clannad-remake", "--version", cwd=source)
-            pattern = f"clannad-remake-{tag}-linux-x86_64.tar.gz"
         else:
             run("cargo", "build", "--release", "--locked", cwd=source)
             binary = source / "target/release/clannad-remake"
             run("codesign", "--force", "--sign", "-", binary)
             run("codesign", "--verify", "--strict", binary)
-            pattern = f"clannad-remake-{tag}-darwin-arm64.zip"
         run("python3", "tools/package.py", "--profile", "release", "--signing-config",
             config, cwd=source)
-    archive = source / "dist" / pattern
+    archive = source / "dist" / expected_original(tag, platform)
     if not archive.is_file():
-        raise ValueError("Missing expected release package: " + pattern)
+        raise ValueError("Missing expected release package: " + archive.name)
     split_archive(archive, output, tag, platform)
 
 
@@ -290,7 +303,7 @@ def parse_checksums(text):
 def expected_original(tag, platform):
     suffix = {"linux-x86_64": "linux-x86_64.tar.gz", "windows-x64": "windows-x64.zip",
               "android-arm64": "android-arm64.apk", "macos-arm64": "darwin-arm64.zip"}[platform]
-    return f"clannad-remake-{tag}-{suffix}"
+    return f"clannad-remake-v{tag_version(tag)}-{suffix}"
 
 
 def finish():
@@ -347,7 +360,7 @@ def finish():
             gh("upload", tag, path, "--clobber")
         for name in temporary:
             gh("delete-asset", tag, name, "--yes")
-    if os.environ.get("PUBLISH_RELEASE") == "true":
+    if os.environ.get("PUBLISH_RELEASE") == "true" and not tag.startswith("build-test-"):
         gh("edit", tag, "--draft=false")
         print("Published all verified platform packages")
     else:

@@ -44,6 +44,27 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "already published"):
                 release.require_draft("v2.0.0", [])
 
+    def test_test_tags_keep_the_game_version_and_cannot_accept_arbitrary_suffixes(self):
+        self.assertEqual(release.tag_version("build-test-v2.0.0-123"), "2.0.0")
+        self.assertEqual(release.expected_original("build-test-v2.0.0-123", "android-arm64"),
+                         "clannad-remake-v2.0.0-android-arm64.apk")
+        for value in ["v2.0.0-123", "build-test-v2.0.0", "build-test-v2.0.0-abc"]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                release.tag_version(value)
+
+    def test_test_build_pins_current_main_without_resolving_the_formal_tag(self):
+        paths = []
+        def api(path):
+            paths.append(path)
+            if path.startswith("commits/"):
+                return {"sha": "a" * 40}
+            return {"content": base64.b64encode(
+                b'[package]\nversion="2.0.0"\nauthors=["Murongxin"]\n').decode()}
+        with patch.object(release, "api", side_effect=api):
+            release.make_sources("v2.0.0", test_build=True)
+        self.assertIn("commits/main", paths)
+        self.assertNotIn("commits/v2.0.0", paths)
+
     def test_mismatched_draft_is_not_reused(self):
         with patch.object(release, "api", return_value={"draft": True, "body": "old sources"}):
             with self.assertRaisesRegex(ValueError, "different sources"):
@@ -101,22 +122,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertFalse(any(c.args[0] == "edit" for c in calls.call_args_list))
 
     def test_finalization_retries_with_combined_hashes_and_keeps_draft(self):
-        tag, platform = "v2.0.0", "linux-x86_64"
-        name = f"clannad-remake-{tag}-{platform}.7z.001"
-        value = "a" * 64
-        def gh(*args):
-            if args[0] == "download":
-                root = Path(args[-1])
-                (root / "SHA256SUMS.txt").write_text(f"{value}  {name}\n")
-                (root / "ORIGINAL-SHA256SUMS.txt").write_text(
-                    f"{value}  {release.expected_original(tag, platform)}\n")
-        env = {"RELEASE_TAG": tag, "PUBLISH_RELEASE": "false", "RELEASE_SOURCES": json.dumps([
-            {"platform": platform, "sha": "a" * 40}])}
-        assets = [{"name": name, "size": 1, "digest": "sha256:" + value}]
-        with patch.dict(os.environ, env), patch.object(release, "require_draft", return_value={"id": 1}), \
-                patch.object(release, "api", return_value=assets), patch.object(release, "gh", side_effect=gh) as calls:
-            release.finish()
-            self.assertFalse(any(c.args[0] in ("edit", "delete-asset") for c in calls.call_args_list))
+        for tag, publish in [("v2.0.0", "false"), ("build-test-v2.0.0-123", "true")]:
+            with self.subTest(tag=tag, publish=publish):
+                platform = "linux-x86_64"
+                name = f"clannad-remake-{tag}-{platform}.7z.001"
+                value = "a" * 64
+                def gh(*args):
+                    if args[0] == "download":
+                        root = Path(args[-1])
+                        (root / "SHA256SUMS.txt").write_text(f"{value}  {name}\n")
+                        (root / "ORIGINAL-SHA256SUMS.txt").write_text(
+                            f"{value}  {release.expected_original(tag, platform)}\n")
+                env = {"RELEASE_TAG": tag, "PUBLISH_RELEASE": publish, "RELEASE_SOURCES": json.dumps([
+                    {"platform": platform, "sha": "a" * 40}])}
+                assets = [{"name": name, "size": 1, "digest": "sha256:" + value}]
+                with patch.dict(os.environ, env), patch.object(release, "require_draft", return_value={"id": 1}), \
+                        patch.object(release, "api", return_value=assets), patch.object(release, "gh", side_effect=gh) as calls:
+                    release.finish()
+                    self.assertFalse(any(c.args[0] in ("edit", "delete-asset") for c in calls.call_args_list))
 
     @unittest.skipUnless(shutil.which("7z") or shutil.which("7zz"), "7-Zip is unavailable")
     def test_volumes_reconstruct_the_original_and_both_hash_lists(self):

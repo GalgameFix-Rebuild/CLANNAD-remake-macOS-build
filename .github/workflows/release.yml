@@ -13,6 +13,10 @@ on:
         description: Also build the experimental macOS Apple Silicon package
         type: boolean
         default: false
+      test_build:
+        description: Build current platform branches into a separate test draft (never publish)
+        type: boolean
+        default: false
       validate_only:
         description: Check versions and signing configuration without building or creating a release
         type: boolean
@@ -52,6 +56,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
           INCLUDE_MACOS: ${{ inputs.include_macos || false }}
           VALIDATE_ONLY: ${{ inputs.validate_only || false }}
+          TEST_BUILD: ${{ inputs.test_build || false }}
           CLANNAD_RELEASE_P12_BASE64: ${{ secrets.CLANNAD_RELEASE_P12_BASE64 }}
           CLANNAD_RELEASE_PASSWORD: ${{ secrets.CLANNAD_RELEASE_PASSWORD }}
         run: python3 .github/ci/release.py plan
@@ -174,5 +179,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.plan.outputs.tag }}
           RELEASE_SOURCES: ${{ needs.plan.outputs.sources }}
-          PUBLISH_RELEASE: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH_RELEASE: ${{ !inputs.test_build && (github.event_name == 'push' || inputs.publish) }}
         run: python3 .github/ci/release.py finish
