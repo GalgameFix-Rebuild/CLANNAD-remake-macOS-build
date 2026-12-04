@@ -64,10 +64,11 @@ struct MusicPcm {
 }
 
 impl MusicSource {
-    pub(super) fn decode(bytes: &'static [u8], spec: &MusicSpec) -> Result<Self> {
+    pub(super) fn decode(bytes: impl AsRef<[u8]> + Send + Sync + 'static, spec: &MusicSpec) -> Result<Self> {
+        let byte_len = bytes.as_ref().len() as u64;
         let decoder = Decoder::builder()
             .with_data(Cursor::new(bytes))
-            .with_byte_len(bytes.len() as u64)
+            .with_byte_len(byte_len)
             .with_seekable(true)
             .with_gapless(true)
             .build()?;

@@ -121,6 +121,16 @@ python3 tools/package.py --profile release
 
 [Linux 便携版与桌面图标说明](packaging/linux/README.txt)
 
+当前 Linux `main` 开发版优先读取程序同级或启动目录下的 `assets/audio/` 文件。本地缺少对应音频时，可从玩家自己的原版安装目录读取：
+
+```bash
+./launch.sh --original-audio "/path/to/CLANNAD"
+```
+
+只需指定安装根目录，程序会按资源编号递归查找音乐、语音、音效和片头音轨，不要求固定的子目录名称。目前支持官方中文版的 NWA／OVK；原版片头音轨读取需要 FFmpeg。本地文件齐全时不会访问原版目录。迁移期间，未指定原版且本地文件缺失时仍可使用暂时保留的内置音频。
+
+需要验证原版来源时，加上 `--force-original-audio`；`--check-original-audio` 会自动强制使用原版并执行音频检查。首次启动的资源选择窗口仍在前端设计，尚未接入游戏。这些新参数适用于当前 `main` 构建，不代表旧发行包已经更新。
+
 </details>
 
 <details>

@@ -244,7 +244,7 @@ fn voice_metadata() -> &'static VoiceMetadata {
                 continue;
             };
             let group = actor_group(actor);
-            if metadata.samples[group].is_none() && super::voice_bytes(&clip).is_some() {
+            if metadata.samples[group].is_none() && super::voice_available(&clip).unwrap_or(false) {
                 metadata.samples[group] = Some(clip.clone());
             }
             metadata.actors.insert(clip, actor);

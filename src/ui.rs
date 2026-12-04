@@ -227,8 +227,8 @@ impl Ui {
         for node in &engine.story.nodes {
             if let Some(id) = &node.voice {
                 anyhow::ensure!(
-                    crate::audio::voice_bytes(id).is_some(),
-                    "Missing retained audio: {id}"
+                    crate::audio::voice_available(id)?,
+                    "Missing available voice audio: {id}"
                 );
             }
         }

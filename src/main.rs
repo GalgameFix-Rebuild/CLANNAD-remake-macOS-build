@@ -490,6 +490,21 @@ fn main() -> Result<()> {
         println!("CLANNAD {} — {}", env!("CARGO_PKG_VERSION"), env!("CARGO_PKG_AUTHORS"));
         return Ok(());
     }
+    let arguments: Vec<_> = std::env::args_os().collect();
+    let original_directory = if let Some(position) = arguments.iter().position(|a| a == "--original-audio") {
+        let path = arguments.get(position + 1).context("--original-audio 后需要原版游戏目录")?;
+        anyhow::ensure!(!path.to_string_lossy().starts_with("--"), "--original-audio 后需要原版游戏目录");
+        Some(std::path::PathBuf::from(path))
+    } else { None };
+    let check_original = arguments.iter().any(|a| a == "--check-original-audio");
+    let force_original = check_original || arguments.iter().any(|a| a == "--force-original-audio");
+    audio::configure_sources(original_directory, force_original)?;
+    if check_original {
+        return audio::check_original_audio();
+    }
+    if arguments.iter().any(|a| a == "--check-audio-playback") {
+        return audio::check_audio_playback();
+    }
     let smoke = std::env::args().any(|a| a == "--smoke-test");
     anyhow::ensure!(
         !(std::env::args().any(|a| a == "--x11") && std::env::args().any(|a| a == "--wayland")),
