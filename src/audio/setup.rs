@@ -1,8 +1,14 @@
 //! Startup availability checks: actual local files plus the player's original installation.
-//! Reads small headers and indexes without extracting audio.
+//! Optionally import verified containers into the game directory.
+mod background;
+mod import;
+pub use background::BackgroundImport;
+mod index;
 use super::{music, original::OriginalAudio, sources};
+use index::{Index, Stamp};
+use sha2::{Digest, Sha256};
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     fs::{self, File},
     io::{self, Read},
     path::{Path, PathBuf},
@@ -27,6 +33,7 @@ pub struct Progress {
 pub struct Verified {
     pub(super) sources: sources::Sources,
     pub root: Option<PathBuf>,
+    plan: Option<background::Plan>,
 }
 pub enum Event {
     Progress(Progress),
@@ -78,46 +85,95 @@ fn requirements() -> Vec<Required> {
     required
 }
 
-pub fn check(directory: Option<PathBuf>, force: bool) -> Job {
+const INDEX_FILE: &str = "audio-validation-v1.json";
+
+pub fn startup_directory(saved: Option<PathBuf>) -> Option<PathBuf> {
+    if saved
+        .as_ref()
+        .is_none_or(|p| p.ends_with(Path::new(import::FOLDER).join("current")))
+        && let Ok(store) = import::store()
+        && store.join("current").is_dir()
+    {
+        return Some(store.join("current"));
+    }
+    saved
+}
+
+pub fn clean_interrupted_import() {
+    if let Ok(store) = import::store()
+        && store.join(import::STAGING).exists()
+    {
+        std::thread::spawn(move || import::cleanup(&store));
+    }
+}
+
+pub fn check(directory: Option<PathBuf>, force: bool, copy: bool, config: Option<&Path>) -> Job {
     let (sender, receiver) = mpsc::channel();
     let cancel = Arc::new(AtomicBool::new(false));
     let cancellation = Arc::clone(&cancel);
+    let cache = config.map(|path| path.with_file_name(INDEX_FILE));
     std::thread::spawn(move || {
-        let outcome = verify(
-            sources::local_roots(),
-            directory,
-            force,
-            &cancellation,
-            |progress| {
-                let _ = sender.send(Event::Progress(progress.clone()));
-            },
-        );
+        let outcome = (|| {
+            let store = import::store().map_err(|e| failure("无法定位 remake 目录", e))?;
+            import::cleanup(&store);
+            run_check(
+                sources::local_roots(),
+                directory,
+                force,
+                copy.then_some(store.as_path()),
+                cache.as_deref(),
+                &cancellation,
+                |progress| {
+                    let _ = sender.send(Event::Progress(progress.clone()));
+                },
+                &requirements(),
+            )
+        })();
         if !cancellation.load(Ordering::Relaxed) {
             let _ = sender.send(Event::Finished(outcome));
         }
     });
     Job { receiver, cancel }
 }
-
-fn verify(
-    roots: Vec<PathBuf>,
-    directory: Option<PathBuf>,
-    force: bool,
-    cancel: &AtomicBool,
-    mut report: impl FnMut(&Progress),
-) -> Result<Verified, Progress> {
-    let required = requirements();
-    verify_required(roots, directory, force, cancel, &mut report, &required)
+fn failure(message: &str, error: impl ToString) -> Progress {
+    Progress {
+        message: message.into(),
+        errors: vec![error.to_string()],
+        ..Default::default()
+    }
 }
+#[cfg(test)]
 fn verify_required(
     roots: Vec<PathBuf>,
     directory: Option<PathBuf>,
     force: bool,
     cancel: &AtomicBool,
+    report: impl FnMut(&Progress),
+    required: &[Required],
+) -> Result<Verified, Progress> {
+    run_check(
+        roots, directory, force, None, None, cancel, report, required,
+    )
+}
+fn run_check(
+    roots: Vec<PathBuf>,
+    directory: Option<PathBuf>,
+    force: bool,
+    destination: Option<&Path>,
+    cache_path: Option<&Path>,
+    cancel: &AtomicBool,
     mut report: impl FnMut(&Progress),
     required: &[Required],
 ) -> Result<Verified, Progress> {
     let local = sources::Sources::verified(roots.clone(), None, false, None);
+    let mut cache = cache_path.map(Index::load).unwrap_or_default();
+    if let Some(root) = &directory
+        && cache.source.as_ref() != Some(root)
+        && root.ends_with(Path::new(import::FOLDER).join("current"))
+    {
+        cache = Index::load(&root.join(INDEX_FILE));
+    }
+    let mut next = Index::default();
     let mut progress = Progress {
         message: "正在检查本地音频…".into(),
         ..Default::default()
@@ -139,6 +195,7 @@ fn verify_required(
             let local = &local;
             for chunk in required.chunks(chunk_size) {
                 let sender = sender.clone();
+                let cache = &cache;
                 scope.spawn(move || {
                     for item in chunk {
                         if cancel.load(Ordering::Relaxed) {
@@ -146,12 +203,18 @@ fn verify_required(
                         }
                         let result = local.local_path(&item.paths).and_then(|path| {
                             path.map(|path| {
-                                check_local(&path).map_err(|error| {
-                                    io::Error::new(
-                                        error.kind(),
-                                        format!("{}：{error}", path.display()),
-                                    )
-                                })
+                                let stamp = Stamp::read(&path)?;
+                                if cache.local.get(&path) != Some(&stamp) {
+                                    check_local(&path)
+                                        .and_then(|()| stamp.ensure_same(&path))
+                                        .map_err(|e| {
+                                            io::Error::new(
+                                                e.kind(),
+                                                format!("{}：{e}", path.display()),
+                                            )
+                                        })?;
+                                }
+                                Ok::<_, io::Error>((path, stamp))
                             })
                             .transpose()
                         });
@@ -165,7 +228,10 @@ fn verify_required(
             for (index, (item, result)) in receiver.iter().enumerate() {
                 progress.active = Some(item.group);
                 match result {
-                    Ok(Some(())) => progress.done[item.group] += 1,
+                    Ok(Some((path, stamp))) => {
+                        next.local.insert(path, stamp);
+                        progress.done[item.group] += 1;
+                    }
                     Ok(None) => missing.push(item),
                     Err(error) => record(&mut progress, format!("本地音频 {}：{error}", item.id)),
                 }
@@ -174,8 +240,8 @@ fn verify_required(
                 }
             }
         });
-        missing.sort_unstable_by(|a, b| (a.group, &a.id).cmp(&(b.group, &b.id)));
     }
+    missing.sort_unstable_by(|a, b| (a.group, &a.id).cmp(&(b.group, &b.id)));
     if cancel.load(Ordering::Relaxed) {
         progress.message = "检查已取消".into();
         return Err(progress);
@@ -185,10 +251,12 @@ fn verify_required(
         return Err(progress);
     }
     if missing.is_empty() {
+        save_index(cache_path, &cache, &next);
         return Ok(Verified {
             // Retain a supplied fallback lazily, without touching the original directory.
             sources: sources::Sources::verified(roots, directory, false, None),
             root: None,
+            plan: None,
         });
     }
     let Some(directory) = directory else {
@@ -212,6 +280,7 @@ fn verify_required(
             return Err(progress);
         }
     };
+    next.source = Some(root.clone());
     let original = match OriginalAudio::open_cancellable(&root, cancel) {
         Ok(original) => original,
         Err(error) => {
@@ -222,59 +291,126 @@ fn verify_required(
     };
     progress.message = "正在核验原版音频…".into();
     report(&progress);
-    for (index, item) in missing.iter().enumerate() {
+    // Verify each physical container once. A voice archive serves many dialogue bindings.
+    let mut groups = BTreeMap::new();
+    for item in missing {
         if cancel.load(Ordering::Relaxed) {
-            progress.message = "检查已取消".into();
-            return Err(progress);
+            return Err(failure("检查已取消", "已停止当前核验"));
         }
-        progress.active = Some(item.group);
-        let check = match item.group {
-            0 => original
-                .check_nwa(&item.id, true)
-                .and_then(|(channels, rate, frames)| {
-                    let spec = music::specifications()
-                        .iter()
-                        .find(|s| s.resource == item.id)
-                        .unwrap();
-                    if channels == spec.channels
-                        && rate == spec.sample_rate
-                        && frames == spec.frame_count
-                    {
-                        Ok(())
-                    } else {
-                        Err(io::Error::other("音轨长度、采样率或声道与受支持版本不符"))
-                    }
-                }),
-            1 => original.contains_voice(&item.id).and_then(|found| {
-                if found {
-                    Ok(())
-                } else {
-                    Err(io::Error::other("缺少语音编号"))
-                }
-            }),
-            2 => original.check_nwa(&item.id, false).map(|_| ()),
-            _ => check_movie(&original, cancel),
-        };
-        match check {
-            Ok(()) => progress.done[item.group] += 1,
-            Err(error) => record(
+        match original.resource_file(item.group, &item.id) {
+            Ok((name, path)) => groups
+                .entry((item.group, name))
+                .or_insert_with(|| (path, Vec::new()))
+                .1
+                .push(item),
+            Err(e) => record(
                 &mut progress,
-                format!("{}／{}：{error}", LABELS[item.group], item.id),
+                format!("{}／{}：{e}", LABELS[item.group], item.id),
             ),
         }
-        if index % 256 == 0 || index + 1 == missing.len() {
-            report(&progress);
+    }
+    let mut files = Vec::new();
+    for ((group, name), (path, items)) in groups {
+        let checked = (|| -> io::Result<_> {
+            import::interrupted(cancel)?;
+            let stamp = Stamp::read(path)?;
+            let mut signature = Sha256::new();
+            for item in &items {
+                signature.update(item.id.as_bytes());
+                signature.update([0]);
+            }
+            if group == 0 {
+                signature.update(include_str!("../../assets/audio/music-loops.json").as_bytes());
+            }
+            let entry = (stamp.clone(), format!("{:x}", signature.finalize()));
+            if cache.original.get(path) != Some(&entry) {
+                for item in &items {
+                    import::interrupted(cancel)?;
+                    check_binding(&original, item, cancel)
+                        .map_err(|e| io::Error::new(e.kind(), format!("{}：{e}", item.id)))?;
+                }
+                stamp.ensure_same(path)?;
+            }
+            next.original.insert(path.to_owned(), entry);
+            Ok(import::Input {
+                path: path.to_owned(),
+                name,
+                stamp,
+                movie: group == 3,
+            })
+        })();
+        progress.active = Some(group);
+        match checked {
+            Ok(file) => {
+                files.push(file);
+                progress.done[group] += items.len();
+            }
+            Err(e) => record(
+                &mut progress,
+                format!("{}／{}：{e}", LABELS[group], path.display()),
+            ),
         }
+        report(&progress);
     }
     progress.active = None;
     if !progress.errors.is_empty() {
         progress.message = "资源核验未通过，请展开详情检查缺失、损坏或版本问题。".into();
         return Err(progress);
     }
+    save_index(cache_path, &cache, &next);
+    let plan = destination
+        .filter(|store| store.join("current").canonicalize().ok().as_ref() != Some(&root))
+        .map(|store| background::Plan {
+            store: store.to_owned(),
+            source: root.clone(),
+            roots: roots.clone(),
+            force,
+            files,
+            index: next,
+        });
     Ok(Verified {
         sources: sources::Sources::verified(roots, Some(root.clone()), force, Some(original)),
         root: Some(root),
+        plan,
     })
+}
+
+fn save_index(path: Option<&Path>, old: &Index, new: &Index) {
+    if old != new
+        && let Some(path) = path
+        && let Err(e) = new.save(path)
+    {
+        eprintln!("音频核验索引未能保存：{e}");
+    }
+}
+fn check_binding(original: &OriginalAudio, item: &Required, cancel: &AtomicBool) -> io::Result<()> {
+    match item.group {
+        0 => original
+            .check_nwa(&item.id, true)
+            .and_then(|(channels, rate, frames)| {
+                let spec = music::specifications()
+                    .iter()
+                    .find(|s| s.resource == item.id)
+                    .unwrap();
+                if channels == spec.channels
+                    && rate == spec.sample_rate
+                    && frames == spec.frame_count
+                {
+                    Ok(())
+                } else {
+                    Err(io::Error::other("音轨长度、采样率或声道与受支持版本不符"))
+                }
+            }),
+        1 => original.contains_voice(&item.id).and_then(|found| {
+            if found {
+                Ok(())
+            } else {
+                Err(io::Error::other("缺少语音编号"))
+            }
+        }),
+        2 => original.check_nwa(&item.id, false).map(|_| ()),
+        _ => check_movie_path(original.opening_path()?, cancel),
+    }
 }
 
 fn record(progress: &mut Progress, error: String) {
@@ -298,8 +434,7 @@ fn check_local(path: &Path) -> io::Result<()> {
         Err(io::Error::other("无法识别 Ogg／WAV 音频头"))
     }
 }
-fn check_movie(original: &OriginalAudio, cancel: &AtomicBool) -> io::Result<()> {
-    let path = original.opening_path()?;
+fn check_movie_path(path: &Path, cancel: &AtomicBool) -> io::Result<()> {
     let mut child = Command::new("ffmpeg")
         .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
         .arg(path)
@@ -327,18 +462,30 @@ fn check_movie(original: &OriginalAudio, cancel: &AtomicBool) -> io::Result<()> 
     }
 }
 
-pub fn install(verified: Verified) {
+impl Verified {
+    pub fn will_import(&self) -> bool {
+        self.plan.is_some()
+    }
+}
+pub fn install(verified: Verified) -> BackgroundImport {
     sources::install(verified.sources);
+    BackgroundImport::new(verified.plan)
 }
 #[cfg(test)]
 pub(crate) fn test_verified(root: PathBuf) -> Verified {
     Verified {
         sources: sources::Sources::verified(Vec::new(), Some(root.clone()), false, None),
         root: Some(root),
+        plan: None,
     }
 }
 pub fn check_headless(directory: Option<PathBuf>, force: bool) -> anyhow::Result<()> {
-    let job = check(directory, force);
+    let directory = if force {
+        directory
+    } else {
+        directory.or_else(|| startup_directory(None))
+    };
+    let job = check(directory, force, false, None);
     loop {
         match job.receiver.recv_timeout(Duration::from_secs(60))? {
             Event::Finished(Ok(verified)) => {
@@ -354,22 +501,23 @@ pub fn check_headless(directory: Option<PathBuf>, force: bool) -> anyhow::Result
     }
 }
 #[derive(serde::Serialize, serde::Deserialize)]
-struct Saved {
+pub struct Saved {
     version: u32,
-    original_directory: PathBuf,
+    pub original_directory: PathBuf,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub import_requested: bool,
 }
-pub fn remembered(path: &Path) -> Result<Option<PathBuf>, String> {
+pub fn remembered(path: &Path) -> Result<Option<Saved>, String> {
     let saved: Option<Saved> = crate::settings::read_json(path).map_err(|e| e.to_string())?;
-    Ok(saved
-        .filter(|s| s.version == 1)
-        .map(|s| s.original_directory))
+    Ok(saved.filter(|s| s.version == 1))
 }
-pub fn remember(path: &Path, root: &Path) -> Result<(), String> {
-    crate::settings::write_json(
+pub fn remember(path: &Path, root: &Path, import_requested: bool) -> Result<(), String> {
+    index::write_atomic(
         path,
         &Saved {
             version: 1,
-            original_directory: root.to_path_buf(),
+            original_directory: root.to_owned(),
+            import_requested,
         },
     )
     .map_err(|e| e.to_string())
@@ -683,7 +831,7 @@ mod tests {
     #[test]
     fn embedded_originals_do_not_bypass_the_setup_gate() {
         let cancel = AtomicBool::new(false);
-        let result = verify(Vec::new(), None, false, &cancel, |_| {});
+        let result = verify_required(Vec::new(), None, false, &cancel, |_| {}, &requirements());
         let Err(progress) = result else {
             panic!("embedded bytes bypassed startup");
         };
@@ -775,6 +923,58 @@ mod tests {
         );
         assert!(result.is_ok());
         assert!(result.ok().unwrap().root.is_none());
+        let store = base.join(import::FOLDER);
+        let run_import = || {
+            run_check(
+                vec![base.join("local")],
+                Some(base.join("original")),
+                false,
+                Some(&store),
+                None,
+                &cancel,
+                |_| {},
+                &items,
+            )
+            .unwrap()
+        };
+        let ready = run_import();
+        assert!(
+            ready
+                .sources
+                .original()
+                .unwrap()
+                .unwrap()
+                .effect("TRET")
+                .unwrap()
+                .starts_with(b"RIFF")
+        );
+        assert!(!store.exists());
+        drop(ready);
+        let plan = run_import().plan.unwrap();
+        let config = base.join("player/audio-sources.json");
+        remember(&config, &plan.source, true).unwrap();
+        let imported = plan.copy(&cancel, &config).unwrap();
+        fs::remove_dir_all(base.join("original")).unwrap();
+        let provider = imported.original().unwrap().unwrap();
+        assert!(provider.effect("TRET").unwrap().starts_with(b"RIFF"));
+        assert!(!store.join("current/S00.nwa").exists());
+        let live = store.join("current");
+        let saved = remembered(&config).unwrap().unwrap();
+        assert_eq!(saved.original_directory, live);
+        assert!(!saved.import_requested);
+        let restarted = run_check(
+            vec![base.join("local")],
+            Some(live.clone()),
+            false,
+            Some(&store),
+            None,
+            &cancel,
+            |_| {},
+            &items,
+        )
+        .unwrap();
+        assert_eq!(restarted.root, Some(live));
+        assert!(!restarted.will_import());
         fs::remove_dir_all(base).unwrap();
     }
 }

@@ -97,6 +97,8 @@ struct App {
     native_aspect: bool,
     consumed_window_press: bool,
     audio_setup: Option<ui::audio_setup::State>,
+    background_import: audio::setup::BackgroundImport,
+    awaiting_startup_title: bool,
     audio_config: std::path::PathBuf,
     force_original: bool,
     launch_actions: Vec<Action>,
@@ -110,6 +112,8 @@ impl App {
             return false;
         };
         match event {
+            WindowEvent::KeyboardInput { .. } | WindowEvent::Ime(_) | WindowEvent::MouseWheel { .. }
+                if self.awaiting_startup_title => {}
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(renderer) = &self.renderer {
                     setup.pointer(renderer.logical_pointer(position.x as f32, position.y as f32));
@@ -357,6 +361,7 @@ impl ApplicationHandler for App {
                     self.ui.start_audio();
                 }
                 eprintln!("Renderer: {}", renderer.adapter_name);
+                self.ui.reset_frame_clock();
                 renderer.window.set_visible(true);
                 renderer.window.request_redraw();
                 self.renderer = Some(renderer);
@@ -373,6 +378,8 @@ impl ApplicationHandler for App {
         }
         match event {
             WindowEvent::CloseRequested => {
+                drop(self.audio_setup.take());
+                self.background_import = Default::default();
                 if !self.smoke && self.ui.view != View::Title {
                     self.ui.autosave();
                 }
@@ -521,6 +528,7 @@ impl ApplicationHandler for App {
                 if self.audio_setup.is_none()
                     && let Some(error) = audio::take_source_failure()
                 {
+                    self.background_import = Default::default();
                     self.ui.clear_held_inputs();
                     self.ui.audio = audio::Audio::inactive();
                     self.audio_setup = Some(ui::audio_setup::State::recover(
@@ -538,7 +546,7 @@ impl ApplicationHandler for App {
                     if self.setup_smoke.is_some() {
                         assert_eq!(self.setup_smoke_stage, 2);
                         assert_eq!(
-                            audio::setup::remembered(&self.audio_config).unwrap(),
+                            audio::setup::remembered(&self.audio_config).unwrap().map(|s|s.original_directory),
                             verified.root
                         );
                         println!(
@@ -547,8 +555,9 @@ impl ApplicationHandler for App {
                         self.setup_smoke = None;
                     }
                     let warning = setup.warning.take();
-                    audio::setup::install(verified);
+                    self.background_import = audio::setup::install(verified);
                     self.audio_setup = None;
+                    self.awaiting_startup_title = false;
                     for action in std::mem::take(&mut self.launch_actions) {
                         self.ui.perform(action);
                     }
@@ -558,36 +567,23 @@ impl ApplicationHandler for App {
                     }
                     self.stage_started = Instant::now();
                 }
-                if let (Some(root), Some(setup)) = (&self.setup_smoke, &mut self.audio_setup) {
-                    if self.setup_smoke_stage == 0
-                        && self.stage_started.elapsed() > Duration::from_millis(650)
-                    {
-                        setup.set_input(
-                            self.audio_config
-                                .with_extension("missing-installation")
-                                .to_string_lossy()
-                                .into_owned(),
-                        );
-                        setup.check_path();
-                        self.setup_smoke_stage = 1;
-                    } else if self.setup_smoke_stage == 1 && !setup.checking() {
-                        assert!(setup.failed());
-                        setup.set_input(root.to_string_lossy().into_owned());
-                        setup.check_path();
-                        self.setup_smoke_stage = 2;
-                    }
-                }
-                let frame = if let Some(setup) = &mut self.audio_setup {
-                    setup.frame(self.ui.settings.hd_art)
+                let showing_setup = self.audio_setup.is_some() && !self.awaiting_startup_title;
+                let frame = if let Some(setup) = &mut self.audio_setup && showing_setup {
+                    let title = (self.ui.view == View::Title).then(|| self.ui.frame());
+                    setup.frame(self.ui.settings.hd_art, title)
                 } else {
                     self.ui.update();
                     self.ui.frame()
                 };
                 if let Some(renderer) = &mut self.renderer {
-                    let text_rect = self.audio_setup.as_ref().map_or_else(
-                        || self.ui.text_search_rect(),
-                        ui::audio_setup::State::text_rect,
-                    );
+                    let text_rect = if self.awaiting_startup_title {
+                        None
+                    } else {
+                        self.audio_setup.as_ref().map_or_else(
+                            || self.ui.text_search_rect(),
+                            ui::audio_setup::State::text_rect,
+                        )
+                    };
                     let ime_rect = text_rect.map(|[x, y, w, h]| {
                         let (scale, ox, oy) = renderer.geometry();
                         [ox + x * scale, oy + y * scale, w * scale, h * scale]
@@ -608,10 +604,48 @@ impl ApplicationHandler for App {
                     renderer
                         .window
                         .set_cursor_visible(self.audio_setup.is_some() || self.ui.cursor_visible());
-                    if let Err(error) = renderer.draw(&frame) {
-                        self.error = Some(format!("{error:#}"));
-                        events.exit();
-                        return;
+                    match renderer.draw(&frame) {
+                        Ok(true) => {}
+                        Ok(false) => return,
+                        Err(error) => {
+                            self.error = Some(format!("{error:#}"));
+                            events.exit();
+                            return;
+                        }
+                    }
+                    if self.audio_setup.is_none()
+                        && (self.ui.view != View::Title || self.ui.title_menu_ready())
+                        && let Some(message) = self.background_import.after_present(&self.audio_config)
+                    {
+                        self.ui.notify(message);
+                    }
+                    if self.awaiting_startup_title && self.ui.title_menu_ready() {
+                        self.awaiting_startup_title = false;
+                        if self.setup_smoke.is_some() {
+                            println!("SMOKE_TITLE_MENU_PRESENTED");
+                        }
+                    }
+                }
+                if showing_setup
+                    && let (Some(root), Some(setup)) = (&self.setup_smoke, &mut self.audio_setup)
+                {
+                    if self.setup_smoke_stage == 0
+                        && self.stage_started.elapsed() > Duration::from_millis(650)
+                    {
+                        println!("SMOKE_AUDIO_SETUP_CARD_PRESENTED");
+                        setup.set_input(
+                            self.audio_config
+                                .with_extension("missing-installation")
+                                .to_string_lossy()
+                                .into_owned(),
+                        );
+                        setup.check_path();
+                        self.setup_smoke_stage = 1;
+                    } else if self.setup_smoke_stage == 1 && !setup.checking() {
+                        assert!(setup.failed());
+                        setup.set_input(root.to_string_lossy().into_owned());
+                        setup.check_path();
+                        self.setup_smoke_stage = 2;
                     }
                 }
                 if self.audio_setup.is_none() {
@@ -766,6 +800,8 @@ fn main() -> Result<()> {
         native_aspect: false,
         consumed_window_press: false,
         audio_setup,
+        background_import: Default::default(),
+        awaiting_startup_title: true,
         audio_config,
         force_original: force_original || show_audio_setup,
         launch_actions,
@@ -774,6 +810,8 @@ fn main() -> Result<()> {
         smoke_started: Instant::now(),
     };
     event_loop.run_app(&mut app)?;
+    drop(app.audio_setup.take());
+    drop(app.background_import);
     if smoke {
         let _ = std::fs::remove_dir_all(save_dir);
     }

@@ -16,6 +16,7 @@ enum Control {
     Input,
     Choose,
     Auto,
+    Import,
     Help,
     Details,
     Quit,
@@ -23,6 +24,18 @@ enum Control {
     Cancel,
     Candidate(usize),
 }
+
+const FOCUS: [Control; 8] = [
+    Control::Input,
+    Control::Choose,
+    Control::Auto,
+    Control::Import,
+    Control::Help,
+    Control::Details,
+    Control::Quit,
+    Control::Check,
+];
+const CARD_HEIGHT: f32 = 452.;
 
 pub struct State {
     path: String,
@@ -49,6 +62,8 @@ pub struct State {
     picker: Option<Job>,
     config: PathBuf,
     force: bool,
+    import_audio: bool,
+    previous_import: Option<PathBuf>,
     candidates: Vec<PathBuf>,
     candidate_scroll: usize,
     pub warning: Option<String>,
@@ -68,7 +83,21 @@ impl State {
             Ok(path) => (path, None),
             Err(e) => (None, Some(format!("原版位置记录无法读取：{e}"))),
         };
-        let directory = directory.or(saved);
+        let resume =
+            !show && directory.is_none() && saved.as_ref().is_some_and(|s| s.import_requested);
+        let directory = directory.or_else(|| {
+            let selected = saved.map(|s| s.original_directory);
+            if resume && selected.as_ref().is_some_and(|p| !p.is_dir()) {
+                setup::startup_directory(None).or(selected)
+            } else {
+                setup::startup_directory(selected)
+            }
+        });
+        let previous_import = if resume {
+            setup::startup_directory(None).filter(|p| Some(p) != directory.as_ref())
+        } else {
+            None
+        };
         let path = directory
             .as_ref()
             .map(|p| p.to_string_lossy().into_owned())
@@ -98,19 +127,28 @@ impl State {
             picker: None,
             config,
             force: force || show,
+            import_audio: resume,
+            previous_import,
             candidates: Vec::new(),
             candidate_scroll: 0,
             warning,
             #[cfg(target_os = "linux")]
             clipboard: None,
         };
-        if !show {
+        if show {
+            setup::clean_interrupted_import();
+        } else {
             state.start(directory);
         }
         state
     }
     fn start(&mut self, root: Option<PathBuf>) {
-        self.worker = Some(setup::check(root, self.force));
+        self.worker = Some(setup::check(
+            root,
+            self.force,
+            self.import_audio,
+            Some(&self.config),
+        ));
         self.busy = true;
         self.searching = false;
         self.progress = Progress {
@@ -123,6 +161,7 @@ impl State {
         self.preedit.clear();
     }
     fn changed(&mut self) {
+        self.previous_import = None;
         self.worker = None;
         self.busy = false;
         self.searching = false;
@@ -179,7 +218,9 @@ impl State {
                     match result {
                         Ok(verified) => {
                             if let Some(root) = &verified.root {
-                                if let Err(error) = setup::remember(&self.config, root) {
+                                if let Err(error) =
+                                    setup::remember(&self.config, root, verified.will_import())
+                                {
                                     self.warning = Some(format!(
                                         "本次可正常使用，但原版位置未能保存：{error}"
                                     ));
@@ -188,6 +229,12 @@ impl State {
                             return Some(verified);
                         }
                         Err(progress) => {
+                            if let Some(previous) = self.previous_import.take() {
+                                self.set_input(previous.to_string_lossy().into_owned());
+                                self.import_audio = false;
+                                self.start(Some(previous));
+                                continue;
+                            }
                             self.progress = progress;
                             self.scroll = 0.;
                         }
@@ -304,7 +351,10 @@ impl State {
                         self.worker = None;
                         self.busy = false;
                         self.searching = false;
-                        self.progress.message = "检查已取消。".into();
+                        self.progress = Progress {
+                            message: "检查已取消。".into(),
+                            ..Default::default()
+                        };
                     }
                     self.picker = Some(setup::choose_directory(
                         setup::normalize_path(&self.path).ok(),
@@ -323,18 +373,32 @@ impl State {
                     ..Default::default()
                 };
             }
+            Control::Import if !self.busy => {
+                self.focus = FOCUS
+                    .iter()
+                    .position(|item| *item == Control::Import)
+                    .unwrap();
+                self.import_audio = !self.import_audio;
+            }
             Control::Help => self.help = !self.help,
             Control::Details => {
                 self.details = !self.details;
                 self.scroll = 0.;
             }
-            Control::Quit => return true,
+            Control::Quit => {
+                self.worker = None;
+                self.picker = None;
+                return true;
+            }
             Control::Check if !self.busy => self.check_path(),
             Control::Cancel => {
                 self.worker = None;
                 self.busy = false;
                 self.searching = false;
-                self.progress.message = "检查已取消。".into();
+                self.progress = Progress {
+                    message: "检查已取消。".into(),
+                    ..Default::default()
+                };
             }
             Control::Candidate(index) => {
                 if let Some(root) = self.candidates.get(index).cloned() {
@@ -397,7 +461,13 @@ impl State {
     }
     pub fn key(&mut self, key: &Key) -> bool {
         if matches!(key, Key::Named(NamedKey::Tab)) {
-            self.focus = (self.focus + if self.modifiers.shift_key() { 6 } else { 1 }) % 7;
+            self.focus = (self.focus
+                + if self.modifiers.shift_key() {
+                    FOCUS.len() - 1
+                } else {
+                    1
+                })
+                % FOCUS.len();
             self.preedit.clear();
             return false;
         }
@@ -412,16 +482,18 @@ impl State {
             return false;
         }
         if matches!(key, Key::Named(NamedKey::Enter)) {
-            let control = [
-                Control::Check,
-                Control::Choose,
-                Control::Auto,
-                Control::Help,
-                Control::Details,
-                Control::Quit,
-                Control::Check,
-            ][self.focus];
+            let control = match FOCUS[self.focus] {
+                Control::Input => Control::Check,
+                Control::Check if self.busy => Control::Cancel,
+                control => control,
+            };
             return self.activate(control);
+        }
+        if FOCUS[self.focus] == Control::Import
+            && (matches!(key, Key::Named(NamedKey::Space))
+                || matches!(key, Key::Character(c) if c == " "))
+        {
+            return self.activate(Control::Import);
         }
         if self.focus != 0 {
             return false;
@@ -539,18 +611,22 @@ impl State {
         feedback + candidates + help + details
     }
     fn max_scroll(&self) -> f32 {
-        (64. + 360. + self.extra_height() - 690.).max(0.)
+        (64. + CARD_HEIGHT + self.extra_height() - 690.).max(0.)
     }
-    pub fn frame(&mut self, hd: bool) -> Frame {
+    pub fn frame(&mut self, hd: bool, title: Option<Frame>) -> Frame {
         self.scroll = self.scroll.min(self.max_scroll());
         let offset = self.scroll;
         let y = 64. - offset;
-        let height = 360. + self.extra_height();
-        let mut frame = Frame {
-            hd_art: hd,
-            ..Frame::default()
-        };
-        frame.image([0., 0., 1280., 720.], TITLE_BACKGROUND_TEXTURE, 1.);
+        let height = CARD_HEIGHT + self.extra_height();
+        let mut frame = title.unwrap_or_else(|| {
+            let mut background = Frame {
+                hd_art: hd,
+                ..Frame::default()
+            };
+            background.image([0., 0., 1280., 720.], TITLE_BACKGROUND_TEXTURE, 1.);
+            background
+        });
+        frame.begin_overlay();
         frame.rect([0., 0., 1280., 720.], [0.07, 0.20, 0.16, 0.06]);
         // A few translucent expanded rectangles give the card its quiet paper shadow.
         for (spread, alpha) in [(18., 0.018), (12., 0.025), (7., 0.035), (3., 0.045)] {
@@ -627,7 +703,49 @@ impl State {
             false,
             self.picker.is_none(),
         );
-        let mut section_y = y + 232.;
+        let toggle = [298., y + 223., 140., 31.];
+        let square = [300., y + 231., 16., 16.];
+        if !self.busy {
+            self.buttons.push((Control::Import, toggle));
+            if FOCUS[self.focus] == Control::Import {
+                outline(&mut frame, toggle, ACCENT);
+            }
+        }
+        outline(&mut frame, square, ACCENT);
+        if self.import_audio {
+            frame.rect(square, [0.22, 0.38, 0.29, 1.]);
+            for (x, dy, length, angle) in [(303., 9., 5., 0.78), (306., 11., 10., -0.86)] {
+                let cy = square[1] + dy;
+                frame.rect([x, cy - 1., length, 2.], [1.; 4]);
+                let stroke = frame.quads.last_mut().unwrap();
+                stroke.rotation = angle;
+                stroke.pivot = [x, cy];
+            }
+        }
+        text(
+            &mut frame,
+            "audio-setup-import",
+            "游戏资源加速",
+            [327., y + 226., 180., 27.],
+            16.,
+            INK,
+            false,
+        );
+        frame.text(
+            "audio-setup-import-description",
+            "默认从原版目录读取资源。勾选后，进入游戏时会在后台将remake必要的资源复制到remake目录。",
+            [298., y + 260., 714., 24.],
+            14.,
+            MUTED,
+        );
+        frame.text(
+            "audio-setup-import-space",
+            "导入会额外占用磁盘空间。不勾选也能正常游戏。",
+            [298., y + 283., 714., 24.],
+            14.,
+            MUTED,
+        );
+        let mut section_y = y + 324.;
         if self.busy || !self.progress.message.is_empty() {
             frame.text(
                 "audio-setup-status",
@@ -773,7 +891,11 @@ impl State {
         frame.rect([298., footer - 10., 714., 1.], [0.87, 0.90, 0.86, 1.]);
         frame.text(
             "audio-setup-remember",
-            "通过后自动记住此位置，下次启动无需重复选择。",
+            if self.import_audio {
+                "核验通过后即可游玩，资源将在后台复制。"
+            } else {
+                "通过后自动记住此位置，下次启动无需重复选择。"
+            },
             [298., footer + 10., if self.busy { 380. } else { 435. }, 28.],
             14.,
             MUTED,
@@ -876,15 +998,7 @@ impl State {
         } else {
             frame.text.last_mut().unwrap().style.centered = true;
         }
-        let keyboard = [
-            Control::Input,
-            Control::Choose,
-            Control::Auto,
-            Control::Help,
-            Control::Details,
-            Control::Quit,
-            Control::Check,
-        ][self.focus];
+        let keyboard = FOCUS[self.focus];
         if enabled && keyboard == control && self.focus != 0 {
             outline(frame, rect, ACCENT);
         }
@@ -1032,10 +1146,14 @@ mod tests {
             false,
             true,
         );
-        let closed = state.frame(false);
+        let mut title = Frame::default();
+        title.text("test-title", "CLANNAD", [800., 80., 400., 80.], 28., INK);
+        let closed = state.frame(false, Some(title));
+        assert_eq!(closed.overlay_start, Some((0, 1)));
+        assert_eq!(closed.text[0].id, "test-title");
         state.help = true;
         state.help_amount = 1.;
-        let open = state.frame(false);
+        let open = state.frame(false, None);
         assert!(closed.frost.is_none() && open.frost.is_none());
         assert_eq!(
             closed
@@ -1051,6 +1169,38 @@ mod tests {
                 .rect[1]
         );
         assert!(open.text.iter().any(|t| t.value.contains("浏览本地文件")));
+    }
+    #[test]
+    fn import_is_optional_and_can_be_toggled_by_pointer_and_keyboard() {
+        let mut state = State::new(
+            PathBuf::from("/nonexistent/audio-setup-test.json"),
+            None,
+            false,
+            true,
+        );
+        let frame = state.frame(false, None);
+        assert!(!state.import_audio);
+        assert!(
+            frame
+                .text
+                .iter()
+                .any(|t| t.value.contains("不勾选也能正常游戏"))
+        );
+        let rect = state
+            .buttons
+            .iter()
+            .find(|(c, _)| *c == Control::Import)
+            .unwrap()
+            .1;
+        state.pointer((rect[0] + 5., rect[1] + 5.));
+        state.mouse_down();
+        state.mouse_up();
+        assert!(state.import_audio);
+        state.key(&Key::Named(NamedKey::Space));
+        assert!(!state.import_audio);
+        state.busy = true;
+        state.activate(Control::Import);
+        assert!(!state.import_audio);
     }
     #[test]
     fn successful_check_saves_and_completes_without_a_second_click() {
@@ -1069,7 +1219,12 @@ mod tests {
             .ok()
             .unwrap();
         assert!(state.poll().is_some());
-        assert_eq!(setup::remembered(&config).unwrap(), Some(root));
+        assert_eq!(
+            setup::remembered(&config)
+                .unwrap()
+                .map(|s| s.original_directory),
+            Some(root)
+        );
         std::fs::remove_dir_all(directory).unwrap();
     }
     #[test]

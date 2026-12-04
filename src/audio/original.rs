@@ -136,6 +136,20 @@ impl OriginalAudio {
         Ok((channels, rate, samples / channels as usize))
     }
 
+    /// Map a gameplay binding to the physical source file; many voice bindings share an OVK.
+    pub(super) fn resource_file(&self, group: usize, id: &str) -> Result<(String, &Path)> {
+        let (name, path) = match group {
+            0 => (format!("{id}.nwa"), lookup(&self.music, id)?),
+            1 => {
+                let (bank, _) = voice_key(id)?;
+                (format!("{bank}.ovk"), lookup(&self.voices, &bank)?)
+            }
+            2 => (format!("{id}.nwa"), lookup(&self.effects, id)?),
+            _ => ("OP00_HIGH.wmv".into(), lookup(&self.movies, "OP00_HIGH")?),
+        };
+        Ok((name, path))
+    }
+
     pub fn opening_path(&self) -> Result<&Path> {
         lookup(&self.movies, "OP00_HIGH").map(PathBuf::as_path)
     }

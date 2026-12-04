@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import json
 import mmap
+import os
 import subprocess
 import tempfile
 
@@ -39,8 +40,10 @@ def check_binary(binary, missing_source=False):
     if policy.get("original_audio_embedded") is not False or policy.get("policy", "").encode() != MARKER:
         raise ValueError("Executable is not an external-original-audio build")
     if missing_source:
-        with tempfile.TemporaryDirectory(prefix="clannad-no-audio-") as directory:
-            result = subprocess.run([str(binary), "--check-audio-setup"], cwd=directory,
+        with tempfile.TemporaryDirectory(prefix="clannad-no-audio-", dir=binary.parent) as directory:
+            isolated = Path(directory) / binary.name
+            os.link(binary, isolated)
+            result = subprocess.run([str(isolated), "--check-audio-setup"], cwd=directory,
                                     capture_output=True, text=True, timeout=30)
         if result.returncode == 0 or "请选择原版游戏安装目录" not in result.stdout + result.stderr:
             raise ValueError("Executable bypassed original-audio setup without local audio")

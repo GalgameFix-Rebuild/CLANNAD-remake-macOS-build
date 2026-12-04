@@ -347,7 +347,13 @@ impl Ui {
         } else {
             self.audio.set_theme("title");
         }
+        self.reset_frame_clock();
+    }
+    pub fn reset_frame_clock(&mut self) {
         self.last_tick = Instant::now();
+    }
+    pub fn title_menu_ready(&self) -> bool {
+        self.view == View::Title && self.title.ready()
     }
     pub fn complete(&self) -> bool {
         if self.director.state.effects.message_instant {

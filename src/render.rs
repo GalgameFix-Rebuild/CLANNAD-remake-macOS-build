@@ -686,7 +686,8 @@ impl Renderer {
             (self.config.height as f32 - H * scale) * 0.5,
         )
     }
-    pub fn draw(&mut self, frame: &Frame) -> Result<()> {
+    /// Returns true only when the frame has been submitted for presentation.
+    pub fn draw(&mut self, frame: &Frame) -> Result<bool> {
         let (scale, ox, oy) = self.geometry();
         self.textures.prepare(
             &self.device,
@@ -996,16 +997,16 @@ impl Renderer {
             wgpu::CurrentSurfaceTexture::Success(frame) => (frame, false),
             wgpu::CurrentSurfaceTexture::Suboptimal(frame) => (frame, true),
             wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Outdated => {
                 self.surface.configure(&self.device, &self.config);
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Lost => {
                 self.surface = self.instance.create_surface(self.window.clone())?;
                 self.surface.configure(&self.device, &self.config);
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Validation => anyhow::bail!("图形表面校验失败"),
         };
@@ -1137,7 +1138,7 @@ impl Renderer {
             self.surface.configure(&self.device, &self.config);
         }
         self.atlas.trim();
-        Ok(())
+        Ok(true)
     }
 }
 
