@@ -295,6 +295,7 @@ mod tests {
 mod may_tests {
     use super::*;
     #[test]
+    #[ignore = "requires local original-audio fixtures"]
     fn may01_02_new_bgm_and_op_decode_to_the_recorded_pcm_lengths() {
         for id in ["BGM25B", "OP00"] {
             let spec = specification(id);

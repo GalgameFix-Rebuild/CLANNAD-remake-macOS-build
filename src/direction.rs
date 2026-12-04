@@ -1198,7 +1198,7 @@ impl Director {
                 }
                 Step::Music { resource, .. } => {
                     ensure!(
-                        crate::assets::music_bytes(resource).is_some(),
+                        crate::assets::has_music(resource),
                         "未绑定的配乐"
                     )
                 }
@@ -2331,7 +2331,7 @@ impl Director {
                 .music
                 .resource
                 .as_ref()
-                .is_none_or(|r| crate::assets::music_bytes(r).is_some()),
+                .is_none_or(|r| crate::assets::has_music(r)),
             "存档中的配乐资源无效"
         );
         if let Gate::Time { until_ms, .. } = saved.gate {

@@ -291,6 +291,9 @@ def build(source, output):
     package = tomllib.loads((source / "Cargo.toml").read_text())["package"]
     if commit != row["sha"] or package["version"] != tag_version(tag):
         raise ValueError("Checked-out source does not match the release plan")
+    # Refuse older platform sources that still distribute embedded originals.
+    checker = Path(__file__).resolve().parents[2] / "tools/verify_audio_policy.py"
+    run("python3", checker, "--source", source)
     config = prepare_signing()
     run("python3", "tools/export_timeline.py", "--check", cwd=source)
     if platform == "windows-x64":
@@ -305,7 +308,9 @@ def build(source, output):
     else:
         if platform == "linux-x86_64":
             run("bash", "tools/build.sh", "build", "--release", "--locked", cwd=source)
-            run(source / "target/release/clannad-remake", "--version", cwd=source)
+            binary = source / "target/release/clannad-remake"
+            run(binary, "--version", cwd=source)
+            run("python3", checker, "--binary", binary, "--expect-missing-source")
         else:
             run("cargo", "build", "--release", "--locked", cwd=source)
             binary = source / "target/release/clannad-remake"

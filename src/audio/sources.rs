@@ -6,10 +6,11 @@ use std::{
     fs::File,
     io::{self, Read},
     path::{Component, Path, PathBuf},
-    sync::{Mutex, OnceLock},
+    sync::{Arc, Mutex, OnceLock, RwLock},
 };
 
-static SOURCES: OnceLock<Sources> = OnceLock::new();
+static SOURCES: OnceLock<RwLock<Arc<Sources>>> = OnceLock::new();
+static FAILURE: Mutex<Option<String>> = Mutex::new(None);
 const MAX_BYTES: u64 = 256 * 1024 * 1024;
 
 pub(super) fn configure(original: Option<PathBuf>, force_original: bool) -> io::Result<()> {
@@ -34,22 +35,42 @@ pub(super) fn configure(original: Option<PathBuf>, force_original: bool) -> io::
         } else {
             "not-configured"
         },
-        if force_original || sources.original_path.is_some() {
-            "disabled"
-        } else {
-            "legacy-only"
-        },
+        "disabled",
     );
-    SOURCES
-        .set(sources)
-        .map_err(|_| io::Error::other("Audio sources already configured"))
+    install(sources);
+    Ok(())
 }
 
-pub(super) fn current() -> &'static Sources {
-    SOURCES.get_or_init(|| Sources::new(local_roots(), None, false))
+pub(super) fn current() -> Arc<Sources> {
+    Arc::clone(
+        &SOURCES
+            .get_or_init(|| RwLock::new(Arc::new(Sources::new(local_roots(), None, false))))
+            .read()
+            .unwrap_or_else(|e| e.into_inner()),
+    )
 }
 
-fn local_roots() -> Vec<PathBuf> {
+pub(super) fn install(sources: Sources) {
+    let sources = Arc::new(sources);
+    let shared = SOURCES.get_or_init(|| RwLock::new(Arc::clone(&sources)));
+    *shared.write().unwrap_or_else(|e| e.into_inner()) = sources;
+    let _ = take_failure();
+}
+
+pub(super) fn failed(kind: &str, id: &str, error: &dyn std::fmt::Display) {
+    if matches!(kind, "voice" | "music" | "effect") {
+        let mut failure = FAILURE.lock().unwrap_or_else(|e| e.into_inner());
+        if failure.is_none() {
+            *failure = Some(format!("音频资源无法读取：{kind}/{id}\n{error}"));
+        }
+    }
+}
+
+pub(crate) fn take_failure() -> Option<String> {
+    FAILURE.lock().unwrap_or_else(|e| e.into_inner()).take()
+}
+
+pub(super) fn local_roots() -> Vec<PathBuf> {
     let mut roots = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(parent) = exe.parent() {
@@ -73,7 +94,23 @@ pub(super) struct Sources {
 }
 
 impl Sources {
-    fn new(roots: Vec<PathBuf>, original_path: Option<PathBuf>, force_original: bool) -> Self {
+    pub(super) fn verified(
+        roots: Vec<PathBuf>,
+        path: Option<PathBuf>,
+        force: bool,
+        provider: Option<OriginalAudio>,
+    ) -> Self {
+        let sources = Self::new(roots, path, force);
+        if let Some(provider) = provider {
+            let _ = sources.original.set(Ok(provider));
+        }
+        sources
+    }
+    pub(super) fn new(
+        roots: Vec<PathBuf>,
+        original_path: Option<PathBuf>,
+        force_original: bool,
+    ) -> Self {
         Self {
             roots,
             original_path,
@@ -115,7 +152,7 @@ impl Sources {
         Ok(())
     }
 
-    fn local_path(&self, paths: &[String]) -> io::Result<Option<PathBuf>> {
+    pub(super) fn local_path(&self, paths: &[String]) -> io::Result<Option<PathBuf>> {
         for relative in paths {
             let relative = Path::new(relative);
             if !relative
@@ -166,7 +203,7 @@ impl Sources {
                 return in_original(provider);
             }
         }
-        Ok((!self.force_original || standalone) && embedded_available)
+        Ok(standalone && embedded_available)
     }
 
     pub(super) fn load(
@@ -205,8 +242,8 @@ impl Sources {
                 return Ok(Cow::Owned(bytes));
             }
         }
-        // Original audio is retained during migration; independently supplied sounds stay available.
-        if !self.force_original || standalone {
+        // Only independently supplied sounds may use embedded bytes.
+        if standalone {
             if let Some(bytes) = embedded {
                 self.remember(
                     kind,
@@ -389,10 +426,10 @@ mod tests {
     }
 
     #[test]
-    fn legacy_embedded_and_unsafe_or_unreadable_local_paths() {
+    fn embedded_originals_are_rejected_and_unsafe_or_unreadable_paths_fail() {
         let root = fixture("legacy");
         let sources = Sources::new(vec![root.0.clone()], None, false);
-        assert_eq!(
+        assert!(
             sources
                 .load(
                     "voice",
@@ -401,9 +438,7 @@ mod tests {
                     Some(b"legacy"),
                     |_| unreachable!()
                 )
-                .unwrap()
-                .as_ref(),
-            b"legacy"
+                .is_err()
         );
         assert!(
             sources

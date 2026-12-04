@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,os,platform,shutil,subprocess,plistlib,tarfile,zipfile
 from release_metadata import metadata, signing_identity, sign_archive
+from verify_audio_policy import check_binary, check_package
 
 base=Path(__file__).resolve().parents[1]
 FONT_NOTICES = [
@@ -23,6 +24,7 @@ output.mkdir(parents=True,exist_ok=True)
 package_files=[]
 source=base/'target'/args.profile/('clannad-remake.exe' if system=='windows' else 'clannad-remake')
 if not source.exists():raise SystemExit(f'Build the executable first: {source}')
+check_binary(source)
 if system=='darwin':
     app=output/'CLANNAD.app/Contents'
     (app/'MacOS').mkdir(parents=True,exist_ok=True)
@@ -53,12 +55,14 @@ for relative, name_ in FONT_NOTICES:
     shutil.copy2(base/relative,destination)
     package_files.append(destination)
 if system=='linux':
+    check_package(output)
     archive=output.with_name(output.name+'.tar.gz')
     # Most of the embedded PNG/OGG data is already compressed.
     with tarfile.open(archive,'w:gz',compresslevel=1) as f:
         for p in package_files:
             f.add(p,arcname=p.relative_to(output.parent),recursive=False)
 else:
+    check_package(output)
     archive=output.with_name(output.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
         for p in package_files:

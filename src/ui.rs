@@ -1,4 +1,5 @@
 mod progress;
+pub(crate) mod audio_setup;
 use crate::{
     audio::{Audio, MusicContext},
     fonts::{DEFAULT_FAMILY, FontColor, FontPreferences, FontTarget, TextMode},
@@ -224,14 +225,7 @@ impl Ui {
     pub fn new(save_dir: PathBuf) -> anyhow::Result<Self> {
         let mut engine = Engine::parse(include_str!("../assets/story/opening.json"))?;
         engine.attach_japanese(include_str!("../assets/story/japanese.json"))?;
-        for node in &engine.story.nodes {
-            if let Some(id) = &node.voice {
-                anyhow::ensure!(
-                    crate::audio::voice_available(id)?,
-                    "Missing available voice audio: {id}"
-                );
-            }
-        }
+        // The asynchronous audio setup verifies availability before enabling gameplay.
         let font_preferences_path = save_dir.join("font-settings.json");
         let (font_preferences, font_error) = match FontPreferences::load(&font_preferences_path) {
             Ok(preferences) => (preferences, None),
@@ -340,7 +334,7 @@ impl Ui {
             read_dirty: false,
         })
     }
-    fn notify(&mut self, text: impl Into<String>) {
+    pub(crate) fn notify(&mut self, text: impl Into<String>) {
         self.toast = Some((text.into(), Instant::now()));
     }
     pub fn start_audio(&mut self) {
@@ -2077,10 +2071,10 @@ fn music_theme(resource: &str) -> &'static str {
         "BGM09B" => "BGM09B",
         "BGM11" => "BGM11",
         "BGM15" => "BGM15",
-        _ => clannad_remake::assets::MUSIC_ASSETS
+        _ => clannad_remake::assets::MUSIC_IDS
             .iter()
-            .find(|(id, _)| *id == resource)
-            .map(|(id, _)| *id)
+            .find(|id| **id == resource)
+            .copied()
             .expect("unmapped music"),
     }
 }

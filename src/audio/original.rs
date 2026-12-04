@@ -39,9 +39,17 @@ struct VoiceTable {
 
 impl OriginalAudio {
     pub fn open(root: &Path) -> Result<Self> {
+        Self::open_cancellable(root, &std::sync::atomic::AtomicBool::new(false))
+    }
+
+    pub fn open_cancellable(root: &Path, cancel: &std::sync::atomic::AtomicBool) -> Result<Self> {
         let root = root.canonicalize()?;
-        let files = scan(&root)?;
-        if files.music.is_empty() || files.effects.is_empty() || files.voices.is_empty() {
+        let files = scan_cancellable(&root, cancel)?;
+        if files.music.is_empty()
+            && files.effects.is_empty()
+            && files.voices.is_empty()
+            && files.movies.is_empty()
+        {
             return Err(invalid(
                 "安装目录内未找到完整的 NWA 配乐／音效与 zNNNN.ovk 语音资源；请选择受支持的官方中文版安装目录",
             ));
@@ -70,8 +78,66 @@ impl OriginalAudio {
         self.nwa(&self.effects, resource)
     }
 
-    pub fn effect_ids(&self) -> impl Iterator<Item = &str> {
-        self.effects.keys().map(String::as_str)
+    /// Check headers and offset bounds without decoding every PCM sample.
+    pub fn check_nwa(&self, id: &str, music: bool) -> Result<(u16, u32, usize)> {
+        let path = lookup(if music { &self.music } else { &self.effects }, id)?;
+        let mut file = File::open(path)?;
+        let len = file.metadata()?.len();
+        let mut header = [0; 44];
+        file.read_exact(&mut header)?;
+        let channels = u16::from_le_bytes(header[..2].try_into().unwrap());
+        let rate = u32_at(&header, 4)?;
+        let mode = u32_at(&header, 8)? as i32;
+        let count = u32_at(&header, 16)? as usize;
+        let samples = u32_at(&header, 28)? as usize;
+        let size = u32_at(&header, 20)? as usize;
+        if !matches!(channels, 1 | 2)
+            || u16::from_le_bytes(header[2..4].try_into().unwrap()) != 16
+            || !(8000..=192000).contains(&rate)
+            || samples == 0
+            || size > MAX_AUDIO_BYTES
+            || size != samples * 2
+            || !samples.is_multiple_of(channels as usize)
+        {
+            return Err(invalid(format!("{id} 的 NWA 音频头无效")));
+        }
+        if mode == -1 {
+            if len != 44 + size as u64 {
+                return Err(invalid(format!("{id} 的 PCM 数据不完整")));
+            }
+        } else {
+            let end = 44u64 + count as u64 * 4;
+            let unit = u32_at(&header, 32)? as usize;
+            let last = u32_at(&header, 36)? as usize;
+            if !(0..=5).contains(&mode)
+                || count == 0
+                || count > 100_000
+                || end > len
+                || len != u64::from(u32_at(&header, 24)?)
+                || u32_at(&header, 12)? > 1
+                || (count - 1)
+                    .checked_mul(unit)
+                    .and_then(|v| v.checked_add(last))
+                    != Some(samples)
+            {
+                return Err(invalid(format!("{id} 的 NWA 索引不完整")));
+            }
+            let mut previous = 0;
+            for _ in 0..count {
+                let mut bytes = [0; 4];
+                file.read_exact(&mut bytes)?;
+                let offset = u64::from(u32::from_le_bytes(bytes));
+                if offset < end || offset >= len || offset <= previous {
+                    return Err(invalid(format!("{id} 的音频块越界")));
+                }
+                previous = offset;
+            }
+        }
+        Ok((channels, rate, samples / channels as usize))
+    }
+
+    pub fn opening_path(&self) -> Result<&Path> {
+        lookup(&self.movies, "OP00_HIGH").map(PathBuf::as_path)
     }
 
     fn nwa(&self, files: &BTreeMap<String, PathBuf>, resource: &str) -> Result<Vec<u8>> {
@@ -257,12 +323,15 @@ struct AudioIndex {
     movies: BTreeMap<String, PathBuf>,
 }
 
-fn scan(root: &Path) -> Result<AudioIndex> {
+fn scan_cancellable(root: &Path, cancel: &std::sync::atomic::AtomicBool) -> Result<AudioIndex> {
     let mut files = AudioIndex::default();
     let mut pending = vec![(root.to_path_buf(), 0)];
     let mut count = 0;
     while let Some((directory, depth)) = pending.pop() {
         for entry in fs::read_dir(&directory)? {
+            if cancel.load(std::sync::atomic::Ordering::Relaxed) {
+                return Err(io::Error::new(io::ErrorKind::Interrupted, "扫描已取消"));
+            }
             let entry = entry?;
             count += 1;
             if count > 100_000 {
@@ -366,6 +435,15 @@ fn read_voice_table(file: &mut File) -> Result<VoiceTable> {
     spans.sort_unstable();
     if spans.windows(2).any(|p| p[0].1 > p[1].0) {
         return Err(invalid("Overlapping OVK entries"));
+    }
+    if let Some(entry) = entries.values().next() {
+        file.seek(SeekFrom::Start(entry.offset))?;
+        let mut magic = [0; 4];
+        file.read_exact(&mut magic)?;
+        let key = magic[0] ^ b'O';
+        if magic.map(|b| b ^ key) != *b"OggS" {
+            return Err(invalid("OVK 音频数据格式无法识别"));
+        }
     }
     Ok(VoiceTable {
         bytes: metadata.len(),
@@ -694,6 +772,9 @@ mod tests {
         assert!(OriginalAudio::open(&f.0).is_err());
         let f = fixture("empty");
         fs::remove_file(f.0.join("BGM/BGM01.NWA")).unwrap();
+        assert!(OriginalAudio::open(&f.0).unwrap().contains_voice("041400260").unwrap());
+        fs::remove_file(f.0.join("Wav/S00.nwa")).unwrap();
+        fs::remove_file(f.0.join("Koe/Z0414.OVK")).unwrap();
         assert!(OriginalAudio::open(&f.0).is_err());
     }
 

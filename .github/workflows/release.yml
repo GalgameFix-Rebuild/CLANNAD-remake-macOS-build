@@ -122,7 +122,9 @@ jobs:
           ref: ${{ needs.plan.outputs.coordinator }}
           path: coordinator
           persist-credentials: false
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            tools
       - name: Verify draft read and upload access before compiling
         env:
           GH_TOKEN: ${{ github.token }}
