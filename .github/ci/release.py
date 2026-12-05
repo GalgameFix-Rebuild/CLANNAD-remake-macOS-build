@@ -135,7 +135,7 @@ def read_sources():
 
 
 def release_body(tag, sources):
-    lines = [f"CLANNAD {tag} · {PUBLISHER}", "", "### 下载与安装", "",
+    lines = [f"CLANNAD Remake {tag} · {PUBLISHER}", "", "### 下载与安装", "",
              "下载自己平台的全部 `.7z.001`、`.002` 等分卷，放在同一目录，",
              "用 7-Zip 打开 `.7z.001`，再解压其中的原始游戏包或安装 APK。",
              f"每卷最多 {VOLUME_MIB}MiB；可选高清素材需另行下载。", "",
@@ -144,11 +144,16 @@ def release_body(tag, sources):
              "- **Linux / Windows**　在标题画面点击「选择文件夹」，指定原版游戏的位置。也可粘贴路径后点「检查目录」。",
              "- **Android**　把电脑上的整个原版游戏目录复制到手机，再点「选择文件夹」选中它，并允许访问。", "",
              "核验通过后自动进入游戏。默认直接读取原版目录。想在游玩时后台复制所需资源，可在选择目录前勾选「游戏资源加速」。", "",
-             "Windows 和 Android 沿用 Murongxin 自签名证书。",
-             "macOS 如有提供，为实验性 Apple Silicon 版，未使用 Apple Developer 签名或公证。", "",
+             "Linux 包内已附带读取片头音轨所需的工具。Windows 和 Android 沿用 Murongxin 自签名证书。", "",
+             "### 切换游戏美术", "",
+             "Linux、Windows 和 Android 默认使用「重绘」。在「设置 → 显示与画面 → 游戏美术」中选择「原版」，即可从当前台词继续，存档通用。",
+             "原版背景、立绘和事件 CG 按 4:3 完整居中显示，两侧留黑。请保留原版目录中的 `g00` 文件夹。", "",
              "### 构建源码", "", "| 平台 | 分支 | 提交 |", "| --- | --- | --- |"]
     if tag.startswith("build-test-"):
         lines[0] += " · 测试草稿，不用于正式发布"
+    if any(row["platform"] == "macos-arm64" for row in sources):
+        section = lines.index("### 切换游戏美术")
+        lines[section:section] = ["macOS 为实验性 Apple Silicon 版，未使用 Apple Developer 签名或公证。", ""]
     for row in sources:
         lines.append(f"| {row['platform']} | `{row['branch']}` | "
                      f"[{row['sha'][:12]}](https://github.com/{repository()}/commit/{row['sha']}) |")
@@ -229,7 +234,7 @@ def draft():
         elif not reference:
             raise ValueError("The version tag must already exist")
         release = api("releases", data={"tag_name": tag, "draft": True,
-                                       "name": "CLANNAD " + tag, "body": release_body(tag, sources)})
+                                       "name": "CLANNAD Remake " + tag, "body": release_body(tag, sources)})
     validate_draft(tag, sources, release)
     # Carry the POST response's ID across jobs; avoid draft indexing and tag lookup delays.
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
