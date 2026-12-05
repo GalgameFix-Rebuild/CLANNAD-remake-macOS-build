@@ -296,6 +296,31 @@ impl OriginalAudio {
         })
     }
 
+    /// Validate the staged copy before the atomic directory swap. Rebase its
+    /// indexed paths to the future live directory without opening that path:
+    /// a provider-open error must not discard the previously published import.
+    #[cfg(any(target_os = "macos", test))]
+    pub(super) fn open_for_publish(
+        staging: &Path, live: &Path, cancel: &std::sync::atomic::AtomicBool,
+    ) -> Result<Self> {
+        let staging = staging.canonicalize()?;
+        let parent = live.parent().ok_or_else(|| invalid("Missing import parent"))?.canonicalize()?;
+        let name = live.file_name().ok_or_else(|| invalid("Missing live import name"))?;
+        let live = parent.join(name);
+        if staging.parent() != Some(parent.as_path()) || staging == live {
+            return Err(invalid("Invalid staged import destination"));
+        }
+        let mut provider = Self::open_cancellable(&staging, cancel)?;
+        for paths in [&mut provider.music, &mut provider.effects, &mut provider.voices, &mut provider.movies] {
+            for path in paths.values_mut() {
+                let relative = path.strip_prefix(&staging)
+                    .map_err(|_| invalid("Imported resource outside staging directory"))?;
+                *path = live.join(relative);
+            }
+        }
+        Ok(provider)
+    }
+
     pub fn music(&self, resource: &str) -> Result<Vec<u8>> {
         self.nwa(&self.music, resource)
     }

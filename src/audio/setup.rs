@@ -90,10 +90,15 @@ pub fn startup_directory(saved: Option<PathBuf>) -> Option<PathBuf> {
     if saved
         .as_ref()
         .is_none_or(|p| p.ends_with(Path::new(import::FOLDER).join("current")))
-        && let Ok(store) = import::store()
-        && store.join("current").is_dir()
     {
-        return Some(store.join("current"));
+        let store = import::store().ok();
+        // Preserve previous imports for reading, without writing into the app
+        // or silently moving files. New imports always target user data.
+        #[cfg(target_os = "macos")]
+        let legacy = import::legacy_store().ok();
+        #[cfg(not(target_os = "macos"))]
+        let legacy: Option<PathBuf> = None;
+        return import::select_current(saved, store.as_deref(), legacy.as_deref());
     }
     saved
 }
@@ -113,13 +118,27 @@ pub fn check(directory: Option<PathBuf>, force: bool, copy: bool, config: Option
     let cache = config.map(|path| path.with_file_name(INDEX_FILE));
     std::thread::spawn(move || {
         let outcome = (|| {
-            let store = import::store().map_err(|e| failure("无法定位 remake 目录", e))?;
-            import::cleanup(&store);
+            #[cfg(target_os = "macos")]
+            let store = match import::store() {
+                Ok(store) => Some(store),
+                Err(error) if !copy => {
+                    // Optional acceleration must not prevent direct, read-only
+                    // use of a valid original installation.
+                    eprintln!("无法定位用户导入目录：{error}");
+                    None
+                }
+                Err(error) => return Err(failure("无法定位用户导入目录", error)),
+            };
+            #[cfg(not(target_os = "macos"))]
+            let store = Some(import::store().map_err(|e| failure("无法定位 remake 目录", e))?);
+            if let Some(store) = &store {
+                import::cleanup(store);
+            }
             run_check(
                 sources::local_roots(),
                 directory,
                 force,
-                copy.then_some(store.as_path()),
+                if copy { store.as_deref() } else { None },
                 cache.as_deref(),
                 &cancellation,
                 |progress| {
@@ -1018,7 +1037,7 @@ mod tests {
         let provider = imported.original().unwrap().unwrap();
         assert!(provider.effect("TRET").unwrap().starts_with(b"RIFF"));
         assert!(!store.join("current/S00.nwa").exists());
-        let live = store.join("current");
+        let live = store.join("current").canonicalize().unwrap();
         let saved = remembered(&config).unwrap().unwrap();
         assert_eq!(saved.original_directory, live);
         assert!(!saved.import_requested);

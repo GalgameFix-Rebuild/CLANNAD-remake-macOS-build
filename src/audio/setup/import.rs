@@ -13,7 +13,8 @@ use std::{
 pub(super) const FOLDER: &str = "assets/audio/imported";
 pub(super) const STAGING: &str = ".partial";
 
-pub(super) fn store() -> io::Result<PathBuf> {
+/// Legacy lookup is read-only on macOS. Never select it as an import destination.
+pub(super) fn legacy_store() -> io::Result<PathBuf> {
     let exe = std::env::current_exe()?;
     let parent = exe
         .parent()
@@ -27,14 +28,89 @@ pub(super) fn store() -> io::Result<PathBuf> {
     Ok(project.unwrap_or(parent).join(FOLDER))
 }
 
+#[cfg(any(target_os = "macos", test))]
+fn user_store(data_dir: &Path) -> PathBuf {
+    data_dir.join(FOLDER)
+}
+
+/// Refuse a user-data path redirected into a bundle, including when only its
+/// nearest existing ancestor can be canonicalized. No directory is created.
+#[cfg(any(target_os = "macos", test))]
+fn checked_user_store(data_dir: &Path) -> io::Result<PathBuf> {
+    let store = user_store(data_dir);
+    let mut ancestor = store.as_path();
+    loop {
+        match fs::symlink_metadata(ancestor) {
+            Ok(_) => {
+                let actual = ancestor.canonicalize()?;
+                if actual.ancestors().any(|p| {
+                    p.extension().and_then(|extension| extension.to_str())
+                        .is_some_and(|extension| extension.eq_ignore_ascii_case("app"))
+                }) {
+                    return Err(io::Error::other("用户资源目录不能指向应用包"));
+                }
+                return Ok(store);
+            }
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                ancestor = ancestor.parent().ok_or(error)?;
+            }
+            Err(error) => return Err(error),
+        }
+    }
+}
+
+pub(super) fn store() -> io::Result<PathBuf> {
+    #[cfg(target_os = "macos")]
+    {
+        // Same Application Support directory as saves and resource settings.
+        let dirs = directories::ProjectDirs::from("org", "springhill", "clannad-remake")
+            .ok_or_else(|| io::Error::other("无法定位用户资源数据目录"))?;
+        checked_user_store(dirs.data_local_dir())
+    }
+    #[cfg(not(target_os = "macos"))]
+    legacy_store()
+}
+
+/// Select a previously imported copy without creating, moving, or modifying
+/// files. A valid remembered legacy path remains readable until a new import.
+pub(super) fn select_current(
+    saved: Option<PathBuf>, primary: Option<&Path>, legacy: Option<&Path>,
+) -> Option<PathBuf> {
+    if let Some(path) = primary.map(|p| p.join("current")).filter(|p| p.is_dir()) {
+        return Some(path);
+    }
+    if saved.as_ref().is_none_or(|p| !p.is_dir())
+        && let Some(path) = legacy.map(|p| p.join("current")).filter(|p| p.is_dir())
+    {
+        return Some(path);
+    }
+    saved
+}
+
+#[cfg(any(target_os = "macos", all(test, unix)))]
+fn private_directory(path: &Path, recursive: bool) -> io::Result<()> {
+    use std::os::unix::fs::DirBuilderExt;
+    fs::DirBuilder::new().recursive(recursive).mode(0o700).create(path)
+}
+
 fn lock(store: &Path) -> io::Result<File> {
+    #[cfg(target_os = "macos")]
+    {
+        private_directory(store, true)?;
+        if !fs::symlink_metadata(store)?.is_dir() {
+            return Err(io::Error::other("资源导入路径不是普通目录"));
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
     fs::create_dir_all(store)?;
-    let file = OpenOptions::new()
-        .read(true)
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .open(store.join(".import.lock"))?;
+    let mut options = OpenOptions::new();
+    options.read(true).write(true).create(true).truncate(false);
+    #[cfg(target_os = "macos")]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let file = options.open(store.join(".import.lock"))?;
     file.try_lock().map_err(|e| match e {
         std::fs::TryLockError::WouldBlock => {
             io::Error::new(io::ErrorKind::WouldBlock, "另一份游戏正在导入资源")
@@ -68,7 +144,15 @@ pub(super) struct Staging {
 impl Staging {
     pub(super) fn new(store: &Path) -> io::Result<Self> {
         let lock = lock(store)?;
+        // Use the canonical store for the published index and rebound provider.
+        #[cfg(target_os = "macos")]
+        let canonical = store.canonicalize()?;
+        #[cfg(target_os = "macos")]
+        let store = canonical.as_path();
         discard_pending(store)?;
+        #[cfg(target_os = "macos")]
+        private_directory(&store.join(STAGING), false)?;
+        #[cfg(not(target_os = "macos"))]
         fs::create_dir(store.join(STAGING))?;
         Ok(Self {
             store: store.to_owned(),
@@ -87,19 +171,24 @@ impl Staging {
         File::open(&src)?.sync_all()?;
         let parent = File::open(&self.store)?;
         parent.sync_all()?;
-        if dst.try_exists()? {
-            #[cfg(target_os = "linux")]
-            rustix::fs::renameat_with(
-                rustix::fs::CWD,
-                &src,
-                rustix::fs::CWD,
-                &dst,
-                rustix::fs::RenameFlags::EXCHANGE,
-            )?;
-            #[cfg(not(target_os = "linux"))]
-            return Err(io::Error::other("此平台尚未接入替换已导入资源"));
-        } else {
-            fs::rename(src, dst)?;
+        #[cfg(target_os = "macos")]
+        publish_macos(&parent, &dst)?;
+        #[cfg(not(target_os = "macos"))]
+        {
+            if dst.try_exists()? {
+                #[cfg(target_os = "linux")]
+                rustix::fs::renameat_with(
+                    rustix::fs::CWD,
+                    &src,
+                    rustix::fs::CWD,
+                    &dst,
+                    rustix::fs::RenameFlags::EXCHANGE,
+                )?;
+                #[cfg(not(target_os = "linux"))]
+                return Err(io::Error::other("此平台尚未接入替换已导入资源"));
+            } else {
+                fs::rename(src, dst)?;
+            }
         }
         // The rename is the commit point. A late sync error cannot undo that rename.
         if let Err(error) = parent.sync_all() {
@@ -108,6 +197,22 @@ impl Staging {
         Ok(())
     }
 }
+/// Darwin RENAME_SWAP is an atomic exchange: current never disappears, and a
+/// failed swap leaves the prior generation intact. The private stage receives
+/// the old directory only after a successful commit. No destructive fallback.
+#[cfg(any(target_os = "macos", all(test, target_os = "linux")))]
+fn publish_macos(parent: &File, dst: &Path) -> io::Result<()> {
+    use rustix::fs::{RenameFlags, renameat_with};
+    let flags = match fs::symlink_metadata(dst) {
+        Ok(meta) if meta.is_dir() => RenameFlags::EXCHANGE,
+        Ok(_) => return Err(io::Error::other("已有导入资源不是普通目录")),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => RenameFlags::NOREPLACE,
+        Err(error) => return Err(error),
+    };
+    renameat_with(parent, STAGING, parent, "current", flags)?;
+    Ok(())
+}
+
 impl Drop for Staging {
     fn drop(&mut self) {
         if let Err(e) = discard_pending(&self.store) {
@@ -258,6 +363,108 @@ fn pace_io(started: Instant, bytes: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn user_store_and_legacy_selection_do_not_write_to_application() {
+        let root = std::env::temp_dir().join(format!(
+            "import-user-store-test-{}", std::process::id()
+        ));
+        let app = root.join("Preview.app/Contents/MacOS");
+        let legacy = app.join(FOLDER);
+        let user_data = root.join("Library/Application Support/org.example");
+        fs::create_dir(&root).unwrap();
+        let store = checked_user_store(&user_data).unwrap();
+        assert_eq!(store, user_data.join(FOLDER));
+        assert!(!store.starts_with(&app));
+        fs::create_dir_all(legacy.join("current")).unwrap();
+        fs::write(legacy.join("current/marker"), b"legacy fixture").unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::{PermissionsExt, symlink};
+            fs::set_permissions(&app, fs::Permissions::from_mode(0o555)).unwrap();
+            let redirect = root.join("redirect");
+            symlink(&app, &redirect).unwrap();
+            assert!(checked_user_store(&redirect).is_err());
+        }
+        assert_eq!(
+            select_current(None, Some(&store), Some(&legacy)),
+            Some(legacy.join("current"))
+        );
+        assert!(!store.exists());
+        assert_eq!(
+            select_current(Some(legacy.join("current")), Some(&store), Some(&legacy)),
+            Some(legacy.join("current"))
+        );
+        fs::create_dir_all(store.join("current")).unwrap();
+        assert_eq!(
+            select_current(None, Some(&store), Some(&legacy)),
+            Some(store.join("current"))
+        );
+        assert_eq!(fs::read(legacy.join("current/marker")).unwrap(), b"legacy fixture");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(fs::metadata(&app).unwrap().permissions().mode() & 0o777, 0o555);
+            fs::set_permissions(&app, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[test]
+    fn atomic_publish_and_staged_provider_preserve_old_import_on_failure() {
+        use crate::audio::original::OriginalAudio;
+        use std::os::unix::fs::PermissionsExt;
+
+        let store = std::env::temp_dir().join(format!(
+            "import-native-swap-test-{}", std::process::id()
+        ));
+        private_directory(&store, false).unwrap();
+        assert_eq!(fs::metadata(&store).unwrap().permissions().mode() & 0o777, 0o700);
+        let stage = store.join(STAGING);
+        let live = store.join("current");
+        let parent = File::open(&store).unwrap();
+        private_directory(&stage, false).unwrap();
+        fs::write(stage.join("tone.nwa"), b"old fixture").unwrap();
+        publish_macos(&parent, &live).unwrap();
+        assert!(!stage.exists());
+        let old_reader = File::open(live.join("tone.nwa")).unwrap();
+
+        // A failed stage scan never reaches publication.
+        private_directory(&stage, false).unwrap();
+        let cancel = AtomicBool::new(false);
+        assert!(OriginalAudio::open_for_publish(&stage, &live, &cancel).is_err());
+        assert_eq!(fs::read(live.join("tone.nwa")).unwrap(), b"old fixture");
+        fs::remove_dir(&stage).unwrap();
+
+        // Missing stage makes the native rename fail; current stays untouched.
+        assert!(publish_macos(&parent, &live).is_err());
+        assert_eq!(fs::read(live.join("tone.nwa")).unwrap(), b"old fixture");
+
+        private_directory(&stage, false).unwrap();
+        fs::write(stage.join("tone.nwa"), b"new fixture").unwrap();
+        let provider = OriginalAudio::open_for_publish(&stage, &live, &cancel).unwrap();
+        assert_eq!(provider.location("effect", "tone"), live.canonicalize().unwrap().join("tone.nwa").display().to_string());
+        assert_eq!(fs::read(live.join("tone.nwa")).unwrap(), b"old fixture");
+        publish_macos(&parent, &live).unwrap();
+        assert_eq!(fs::read(live.join("tone.nwa")).unwrap(), b"new fixture");
+        assert_eq!(fs::read(stage.join("tone.nwa")).unwrap(), b"old fixture");
+        fs::remove_dir_all(&stage).unwrap();
+        // Existing open file handles remain valid; new path opens see the new
+        // complete generation. Long-lived path maps are not generation-pinned.
+        let mut old = Vec::new();
+        (&old_reader).read_to_end(&mut old).unwrap();
+        assert_eq!(old, b"old fixture");
+        assert_eq!(fs::read(provider.location("effect", "tone")).unwrap(), b"new fixture");
+
+        // A non-directory (including a redirected symlink) is never replaced.
+        fs::remove_dir_all(&live).unwrap();
+        fs::write(&live, b"unexpected file fixture").unwrap();
+        private_directory(&stage, false).unwrap();
+        assert!(publish_macos(&parent, &live).is_err());
+        assert_eq!(fs::read(&live).unwrap(), b"unexpected file fixture");
+        fs::remove_dir_all(store).unwrap();
+    }
 
     #[test]
     fn cancellation_or_crash_preserves_the_published_copy() {
