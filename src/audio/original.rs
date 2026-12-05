@@ -17,8 +17,47 @@ fn invalid(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
 }
 
-/// Portable Linux builds keep the OP00 helper beside the game, regardless of the
-/// launch directory. Source builds can use the FFmpeg already on PATH.
+/// The Finder does not inherit a login shell's Homebrew PATH. Prefer a
+/// packaged helper, then standard Homebrew locations, and finally PATH.
+#[cfg(any(target_os = "macos", all(test, unix)))]
+fn macos_ffmpeg_path(exe: Option<&Path>, brew_prefixes: &[&Path]) -> Option<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    let is_executable = |path: &Path| {
+        fs::metadata(path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+    };
+    if let Some(macos) = exe.and_then(Path::parent).filter(|p| p.ends_with("MacOS"))
+        && let Some(contents) = macos.parent().filter(|p| p.ends_with("Contents"))
+        && let Some(bundle) = contents
+            .parent()
+            .filter(|p| p.extension() == Some(std::ffi::OsStr::new("app")))
+    {
+        let helper = contents.join("Helpers/ffmpeg");
+        // A packaged helper must resolve inside this bundle, unlike Homebrew's
+        // conventional symlinks into its Cellar.
+        if is_executable(&helper)
+            && let (Ok(actual), Ok(bundle)) = (helper.canonicalize(), bundle.canonicalize())
+            && actual.starts_with(bundle)
+        {
+            return Some(helper);
+        }
+    }
+    for prefix in brew_prefixes {
+        for relative in [
+            "opt/ffmpeg-full/bin/ffmpeg",
+            "opt/ffmpeg/bin/ffmpeg",
+            "bin/ffmpeg",
+        ] {
+            let path = prefix.join(relative);
+            if is_executable(&path) {
+                return Some(path);
+            }
+        }
+    }
+    None
+}
+
+/// Native helpers are discovered regardless of the launch directory. Source
+/// builds can still use the FFmpeg already on PATH.
 pub(super) fn ffmpeg() -> std::process::Command {
     #[cfg(target_os = "linux")]
     if let Ok(exe) = std::env::current_exe()
@@ -27,6 +66,18 @@ pub(super) fn ffmpeg() -> std::process::Command {
         let bundled = dir.join("tools/ffmpeg");
         if bundled.is_file() {
             return std::process::Command::new(bundled);
+        }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let prefixes = if cfg!(target_arch = "aarch64") {
+            [Path::new("/opt/homebrew"), Path::new("/usr/local")]
+        } else {
+            [Path::new("/usr/local"), Path::new("/opt/homebrew")]
+        };
+        let exe = std::env::current_exe().ok();
+        if let Some(path) = macos_ffmpeg_path(exe.as_deref(), &prefixes) {
+            return std::process::Command::new(path);
         }
     }
     std::process::Command::new("ffmpeg")
@@ -674,6 +725,78 @@ fn fix_streaming_wav(data: &mut [u8]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    fn helper_placeholder(path: &Path, mode: u32) {
+        use std::os::unix::fs::PermissionsExt;
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, b"synthetic path fixture; never executed").unwrap();
+        fs::set_permissions(path, fs::Permissions::from_mode(mode)).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn macos_helper_discovery_prefers_bundle_then_brew_and_ignores_nonexecutables() {
+        let root = std::env::temp_dir().join(format!(
+            "macos-helper-test-{}-priority",
+            std::process::id()
+        ));
+        fs::create_dir(&root).unwrap();
+        let root = Fixture(root);
+        let exe = root.0.join("Example App.app/Contents/MacOS/program");
+        let helper = root.0.join("Example App.app/Contents/Helpers/ffmpeg");
+        let brew = root.0.join("homebrew");
+        let full = brew.join("opt/ffmpeg-full/bin/ffmpeg");
+        let normal = brew.join("opt/ffmpeg/bin/ffmpeg");
+        let bin = brew.join("bin/ffmpeg");
+        let other = root.0.join("other-prefix");
+        let other_bin = other.join("bin/ffmpeg");
+        let prefixes = [brew.as_path(), other.as_path()];
+        for path in [&helper, &full, &normal, &bin, &other_bin] {
+            helper_placeholder(path, 0o755);
+        }
+        for path in [&helper, &full, &normal, &bin, &other_bin] {
+            assert_eq!(
+                macos_ffmpeg_path(Some(&exe), &prefixes).as_ref(),
+                Some(path)
+            );
+            helper_placeholder(path, 0o644);
+        }
+        assert_eq!(macos_ffmpeg_path(Some(&exe), &prefixes), None);
+        fs::remove_file(&bin).unwrap();
+        fs::create_dir(&bin).unwrap();
+        assert_eq!(macos_ffmpeg_path(None, &prefixes), None);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn macos_helper_discovery_rejects_bundle_escape_and_allows_homebrew_symlinks() {
+        use std::os::unix::fs::symlink;
+        let root = std::env::temp_dir().join(format!(
+            "macos-helper-test-{}-links",
+            std::process::id()
+        ));
+        fs::create_dir(&root).unwrap();
+        let root = Fixture(root);
+        let exe = root.0.join("Example.app/Contents/MacOS/program");
+        let helper = root.0.join("Example.app/Contents/Helpers/ffmpeg");
+        let external = root.0.join("cellar/ffmpeg");
+        helper_placeholder(&external, 0o755);
+        fs::create_dir_all(helper.parent().unwrap()).unwrap();
+        symlink(&external, &helper).unwrap();
+        let brew = root.0.join("homebrew");
+        let bin = brew.join("bin/ffmpeg");
+        fs::create_dir_all(bin.parent().unwrap()).unwrap();
+        symlink(&external, &bin).unwrap();
+
+        assert_eq!(macos_ffmpeg_path(Some(&exe), &[]), None);
+        assert_eq!(macos_ffmpeg_path(Some(&exe), &[&brew]), Some(bin));
+
+        let standalone = root.0.join("standalone/Contents/MacOS/program");
+        let unbundled = root.0.join("standalone/Contents/Helpers/ffmpeg");
+        helper_placeholder(&unbundled, 0o755);
+        assert_eq!(macos_ffmpeg_path(Some(&standalone), &[]), None);
+    }
 
     #[test]
     fn voice_numbers_and_unsafe_resource_names() {

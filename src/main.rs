@@ -5,6 +5,8 @@
 mod audio;
 mod bindings;
 mod fonts;
+#[cfg(target_os = "macos")]
+mod macos_resources;
 mod render;
 mod settings;
 mod ui;
@@ -719,21 +721,8 @@ fn main() -> Result<()> {
         return audio::setup::check_headless(original_directory, force_original);
     }
     #[cfg(target_os = "macos")]
-    {
-        let root = if let Some(position) = arguments.iter().position(|a| a == "--resource-root") {
-            let path = arguments.get(position + 1)
-                .context("--resource-root requires a resource directory")?;
-            anyhow::ensure!(
-                !path.to_string_lossy().starts_with("--"),
-                "--resource-root requires a resource directory"
-            );
-            std::path::PathBuf::from(path)
-        } else {
-            std::env::var_os("CLANNAD_RESOURCE_ROOT")
-                .map(std::path::PathBuf::from)
-                .context("External artwork requires an explicit local resource directory (--resource-root or CLANNAD_RESOURCE_ROOT)")?
-        };
-        clannad_remake::asset_data::configure_root(root)?;
+    if !macos_resources::select_and_configure(&arguments)? {
+        return Ok(());
     }
     let smoke = std::env::args().any(|a| a == "--smoke-test");
     anyhow::ensure!(

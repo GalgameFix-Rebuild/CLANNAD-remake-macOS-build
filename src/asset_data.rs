@@ -1,5 +1,7 @@
 //! Cheap immutable data descriptors. External payloads are read only on demand.
 mod store;
+#[cfg(any(target_os = "macos", test))]
+pub mod onboarding;
 
 use std::{borrow::Cow, io, path::Path, sync::OnceLock};
 use store::{Descriptor, Store};
@@ -17,7 +19,10 @@ pub enum AssetData {
 /// Select one local, owner-supplied root for this process. Changing roots requires
 /// restart, so existing renderer caches cannot accidentally mix resource sets.
 pub fn configure_root(root: impl AsRef<Path>) -> io::Result<()> {
-    let candidate = Store::new(root, MAX_RESOURCE_BYTES).map_err(io::Error::other)?;
+    configure_store(Store::new(root, MAX_RESOURCE_BYTES).map_err(io::Error::other)?)
+}
+
+fn configure_store(candidate: Store) -> io::Result<()> {
     if let Err(candidate) = RESOURCE_ROOT.set(candidate)
         && RESOURCE_ROOT.get().is_none_or(|old| old.root() != candidate.root())
     {

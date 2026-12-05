@@ -562,6 +562,20 @@ pub fn choose_directory(
     let (sender, receiver) = mpsc::channel();
     let cancel = Arc::new(AtomicBool::new(false));
     let cancellation = Arc::clone(&cancel);
+    // Winit exposes the AppKit window handle only on the main thread. Prepare
+    // the parented dialog here (called from the UI) before starting its worker.
+    // Rfd dispatches the synchronous macOS panel back to the AppKit main thread.
+    #[cfg(target_os = "macos")]
+    let dialog = {
+        let mut dialog = rfd::FileDialog::new().set_title("请选择原版游戏安装目录");
+        if let Some(window) = &parent {
+            dialog = dialog.set_parent(window.as_ref());
+        }
+        if let Some(path) = initial.filter(|p| p.is_dir()) {
+            dialog = dialog.set_directory(path);
+        }
+        dialog
+    };
     std::thread::spawn(move || {
         #[cfg(target_os = "linux")]
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -575,7 +589,14 @@ pub fn choose_directory(
             dialog.pick_folder()
         }))
         .map_err(|_| "无法打开系统文件夹选择器，请手动输入或粘贴路径。".into());
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            // Keep the native window alive until the dialog has closed.
+            let _parent = parent;
+            dialog.pick_folder()
+        }))
+        .map_err(|_| "无法打开系统文件夹选择器，请手动输入或粘贴路径。".into());
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let result: Result<Option<PathBuf>, String> = {
             let _ = (initial, parent);
             Err("当前平台的系统文件夹选择尚未接入，请手动输入路径。".into())
@@ -706,18 +727,29 @@ fn read_vdf(path: &Path) -> Result<Value, String> {
     }
     vdf(std::str::from_utf8(&bytes).map_err(|e| e.to_string())?)
 }
-fn steam_installs(cancel: &AtomicBool) -> Result<Vec<PathBuf>, String> {
-    let home = std::env::var_os("HOME")
-        .map(PathBuf::from)
-        .ok_or("无法定位 Steam 的用户目录。")?;
+fn steam_roots(home: &Path, xdg_data: Option<PathBuf>, macos: bool) -> Vec<PathBuf> {
     let mut roots = vec![
         home.join(".steam/steam"),
         home.join(".local/share/Steam"),
         home.join(".var/app/com.valvesoftware.Steam/.local/share/Steam"),
     ];
-    if let Some(data) = std::env::var_os("XDG_DATA_HOME") {
-        roots.push(PathBuf::from(data).join("Steam"));
+    if macos {
+        roots.insert(0, home.join("Library/Application Support/Steam"));
     }
+    if let Some(data) = xdg_data {
+        roots.push(data.join("Steam"));
+    }
+    roots
+}
+fn steam_installs(cancel: &AtomicBool) -> Result<Vec<PathBuf>, String> {
+    let home = std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .ok_or("无法定位 Steam 的用户目录。")?;
+    let roots = steam_roots(
+        &home,
+        std::env::var_os("XDG_DATA_HOME").map(PathBuf::from),
+        cfg!(target_os = "macos"),
+    );
     let mut libraries = BTreeSet::new();
     for root in roots {
         if let Ok(path) = root.canonicalize() {
@@ -809,6 +841,24 @@ mod tests {
         );
         assert!(normalize_path("\"\"").is_err());
         assert!(normalize_path("a\nb").is_err());
+    }
+    #[test]
+    fn steam_roots_include_native_macos_path_and_preserve_linux_candidates() {
+        let home = Path::new("/home/player");
+        let xdg = Some(PathBuf::from("/custom data"));
+        let linux = steam_roots(home, xdg.clone(), false);
+        assert_eq!(
+            linux,
+            [
+                home.join(".steam/steam"),
+                home.join(".local/share/Steam"),
+                home.join(".var/app/com.valvesoftware.Steam/.local/share/Steam"),
+                PathBuf::from("/custom data/Steam"),
+            ]
+        );
+        let macos = steam_roots(home, xdg, true);
+        assert_eq!(macos[0], home.join("Library/Application Support/Steam"));
+        assert_eq!(&macos[1..], linux.as_slice());
     }
     #[test]
     fn vdf_accepts_steam_libraries_and_rejects_truncation() {
