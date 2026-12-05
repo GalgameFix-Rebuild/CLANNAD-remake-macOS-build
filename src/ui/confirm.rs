@@ -601,7 +601,13 @@ impl Ui {
 // The bottom of a bust may be cropped. Exposed cuts along the head or sides
 // become visible when the dialog places the sprite away from the stage edge.
 fn visible_portrait_bounds(art: &Art) -> Option<Rect> {
-    let pixels = image::load_from_memory(art.bytes).ok()?.into_rgba8();
+    let pixels = match assets::decode_image(art.bytes) {
+        Ok(image) => image.into_rgba8(),
+        Err(error) => {
+            eprintln!("artwork {}: {error:#}", art.path);
+            return None;
+        }
+    };
     let (width, height) = pixels.dimensions();
     let (mut left, mut top, mut right, mut bottom) = (width, height, 0, 0);
     let (mut solid_left, mut solid_top, mut solid_right) = (width, height, 0);

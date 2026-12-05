@@ -1,6 +1,7 @@
 //! Scene-aware menu surfaces and a reversible, presentation-only drawer clock.
 use super::*;
 use crate::render::{Quad, Text};
+use clannad_remake::{asset_data::AssetData, assets::decode_image};
 use glyphon::Weight;
 use std::collections::HashMap;
 use winit::keyboard::{Key, NamedKey};
@@ -376,10 +377,10 @@ impl MenuState {
                 self.drawer.hidden()
             }
     }
-    fn palette(&mut self, texture: usize, bytes: Option<&[u8]>, fallback: [u8; 3]) -> Palette {
+    fn palette(&mut self, texture: usize, bytes: Option<AssetData>, fallback: [u8; 3]) -> Palette {
         if let Some(bytes) = bytes {
             *self.themes.entry(texture).or_insert_with(|| {
-                image::load_from_memory(bytes)
+                decode_image(bytes)
                     .map(|im| {
                         Palette::from_rgb(
                             im.resize_exact(64, 36, image::imageops::FilterType::Triangle)
@@ -388,7 +389,12 @@ impl MenuState {
                                 .map(|p| p.0),
                         )
                     })
-                    .unwrap_or_else(|_| Palette::from_rgb(std::iter::once(fallback)))
+                    .unwrap_or_else(|error| {
+                        if matches!(bytes, AssetData::External { .. }) {
+                            eprintln!("artwork texture {texture}: {error:#}");
+                        }
+                        Palette::from_rgb(std::iter::once(fallback))
+                    })
             })
         } else {
             Palette::from_rgb(std::iter::once(fallback))
@@ -396,7 +402,7 @@ impl MenuState {
     }
 }
 
-fn source(ui: &Ui) -> (usize, Option<&'static [u8]>, [f32; 2], [u8; 3]) {
+fn source(ui: &Ui) -> (usize, Option<AssetData>, [f32; 2], [u8; 3]) {
     if ui.title_background() {
         let art = ui.title_art();
         return (art.texture, Some(art.bytes), art.size, [230, 240, 235]);
@@ -415,18 +421,18 @@ fn source(ui: &Ui) -> (usize, Option<&'static [u8]>, [f32; 2], [u8; 3]) {
         return (0, None, [1280., 720.], [255, 0, 0]);
     }
     let scene = resource_scene(resource);
-    let bytes: Option<&'static [u8]> = match scene {
-        Scene::Hill => Some(include_bytes!("../../assets/art/hill.png")),
-        Scene::Snow => Some(include_bytes!("../../assets/art/opening-v3/snow.png")),
-        Scene::Road => Some(include_bytes!("../../assets/art/opening-v3/road.png")),
-        Scene::Gate => Some(include_bytes!("../../assets/art/opening-v3/gate.png")),
-        Scene::Sky => Some(include_bytes!("../../assets/art/opening-v3/sky.png")),
-        Scene::NagisaA => Some(include_bytes!("../../assets/art/opening-v3/nagisa-a.png")),
-        Scene::NagisaB => Some(include_bytes!("../../assets/art/opening-v3/nagisa-b.png")),
-        Scene::NagisaC => Some(include_bytes!("../../assets/art/opening-v3/nagisa-c.png")),
-        Scene::NagisaD => Some(include_bytes!("../../assets/art/opening-v3/nagisa-d.png")),
-        Scene::NagisaE => Some(include_bytes!("../../assets/art/opening-v4/nagisa-e.png")),
-        Scene::Uphill => Some(include_bytes!("../../assets/art/opening-v4/uphill.png")),
+    let bytes: Option<AssetData> = match scene {
+        Scene::Hill => Some(AssetData::Embedded(include_bytes!("../../assets/art/hill.png"))),
+        Scene::Snow => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/snow.png"))),
+        Scene::Road => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/road.png"))),
+        Scene::Gate => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/gate.png"))),
+        Scene::Sky => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/sky.png"))),
+        Scene::NagisaA => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/nagisa-a.png"))),
+        Scene::NagisaB => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/nagisa-b.png"))),
+        Scene::NagisaC => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/nagisa-c.png"))),
+        Scene::NagisaD => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v3/nagisa-d.png"))),
+        Scene::NagisaE => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v4/nagisa-e.png"))),
+        Scene::Uphill => Some(AssetData::Embedded(include_bytes!("../../assets/art/opening-v4/uphill.png"))),
         _ => None,
     };
     (

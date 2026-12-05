@@ -58,7 +58,7 @@ pub fn texture_start() -> usize { 17 + crate::assets::CHAPTER_ART.len() + crate:
 pub fn photo_image(index: usize) -> anyhow::Result<image::RgbaImage> {
     let p=&photos()[index];
     let art=crate::assets::art(&p.base_resource).expect("canonical recap CG");
-    let original=image::load_from_memory(art.bytes)?;
+    let original=crate::assets::decode_image(art.bytes)?;
     let width=(original.height()*4/3).min(original.width());
     let cropped=original.crop_imm((original.width()-width)/2,0,width,original.height());
     let mut rgba=cropped.resize_exact(960,720,image::imageops::FilterType::Lanczos3).to_rgba8();
