@@ -37,15 +37,26 @@ shutil.copy2(source,binary)
 package_files.append(binary)
 if system!='windows':binary.chmod(0o755)
 if system=='linux':
-    for relative in ['tools/install_linux_desktop.py',
+    recipe = base / 'packaging/linux/build-audio-helper.sh'
+    helper = base / 'target/linux-audio-helper'
+    subprocess.run(['bash', str(recipe), str(helper)], check=True)
+    archive_name = (helper / 'source.name').read_text().strip()
+    linux_files = [
+        (helper / 'ffmpeg', 'tools/ffmpeg'),
+        (helper / 'COPYING.LGPLv2.1', 'licenses/ffmpeg/COPYING.LGPLv2.1'),
+        (helper / archive_name, 'licenses/ffmpeg/' + archive_name),
+        (recipe, 'licenses/ffmpeg/build-audio-helper.sh'),
+        (base / 'packaging/linux/README.txt', 'README-Linux.txt'),
+    ]
+    for relative in ('tools/install_linux_desktop.py',
                      'packaging/linux/org.springhill.clannad-remake.desktop.in',
-                     'assets/branding/app-icon.png']:
-        destination=output/relative
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(base/relative,destination)
+                     'assets/branding/app-icon.png'):
+        linux_files.append((base / relative, relative))
+    for origin, relative in linux_files:
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(origin, destination)
         package_files.append(destination)
-    shutil.copy2(base/'packaging/linux/README.txt',output/'README-Linux.txt')
-    package_files.append(output/'README-Linux.txt')
 if args.profile=='debug' and system=='linux' and shutil.which('strip'):
     subprocess.run(['strip',str(binary)],check=True)
 # Ship player-facing runtime files and notices; development records stay in Git.

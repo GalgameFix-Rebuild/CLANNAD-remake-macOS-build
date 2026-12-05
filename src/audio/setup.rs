@@ -12,7 +12,7 @@ use std::{
     fs::{self, File},
     io::{self, Read},
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::Stdio,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -435,7 +435,7 @@ fn check_local(path: &Path) -> io::Result<()> {
     }
 }
 fn check_movie_path(path: &Path, cancel: &AtomicBool) -> io::Result<()> {
-    let mut child = Command::new("ffmpeg")
+    let mut child = super::original::ffmpeg()
         .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
         .arg(path)
         .args(["-map", "0:a:0", "-t", "0", "-f", "null", "-"])
@@ -443,7 +443,7 @@ fn check_movie_path(path: &Path, cancel: &AtomicBool) -> io::Result<()> {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|e| io::Error::other(format!("片头音轨检查需要可用的 FFmpeg：{e}")))?;
+        .map_err(|e| io::Error::other(format!("无法启动片头音轨读取工具：{e}")))?;
     let started = Instant::now();
     loop {
         if cancel.load(Ordering::Relaxed) || started.elapsed() > Duration::from_secs(15) {

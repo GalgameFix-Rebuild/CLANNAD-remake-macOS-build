@@ -5,7 +5,7 @@ use std::{
     fs::{self, File, OpenOptions},
     io::{self, Read, Write},
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::Stdio,
     sync::atomic::{AtomicBool, Ordering},
     time::{Duration, Instant},
 };
@@ -136,7 +136,7 @@ pub(super) fn copy_files(stage: &Staging, files: &[Input], cancel: &AtomicBool) 
     if let Some(movie) = files.iter().find(|f| f.movie) {
         interrupted(cancel)?;
         let out = folder.join(&movie.name);
-        let mut child = Command::new("ffmpeg")
+        let mut child = crate::audio::original::ffmpeg()
             .args(["-nostdin", "-v", "error", "-i"])
             .arg(&movie.path)
             .args([
@@ -166,7 +166,7 @@ pub(super) fn copy_files(stage: &Staging, files: &[Input], cancel: &AtomicBool) 
             if let Some(status) = child.try_wait()? {
                 if !status.success() {
                     return Err(io::Error::other(
-                        "片头音轨导入失败，请检查剩余空间及 FFmpeg",
+                        "片头音轨导入失败，请检查磁盘剩余空间和片头音轨读取工具",
                     ));
                 }
                 break;

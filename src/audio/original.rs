@@ -17,6 +17,21 @@ fn invalid(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
 }
 
+/// Portable Linux builds keep the OP00 helper beside the game, regardless of the
+/// launch directory. Source builds can use the FFmpeg already on PATH.
+pub(super) fn ffmpeg() -> std::process::Command {
+    #[cfg(target_os = "linux")]
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+    {
+        let bundled = dir.join("tools/ffmpeg");
+        if bundled.is_file() {
+            return std::process::Command::new(bundled);
+        }
+    }
+    std::process::Command::new("ffmpeg")
+}
+
 pub struct OriginalAudio {
     music: BTreeMap<String, PathBuf>,
     effects: BTreeMap<String, PathBuf>,
@@ -254,11 +269,10 @@ impl OriginalAudio {
     }
 
     /// Read only the original movie's audio into memory; no media cache is written.
-    /// FFmpeg must currently be available in PATH for the original opening soundtrack.
     pub fn opening_soundtrack(&self) -> Result<Vec<u8>> {
-        use std::process::{Command, Stdio};
+        use std::process::Stdio;
         let path = lookup(&self.movies, "OP00_HIGH")?;
-        let mut child = Command::new("ffmpeg")
+        let mut child = ffmpeg()
             .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
             .arg(path)
             .args([
