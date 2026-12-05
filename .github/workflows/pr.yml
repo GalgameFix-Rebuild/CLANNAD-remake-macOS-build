@@ -61,8 +61,8 @@ jobs:
     needs: scope
     if: >-
       needs.scope.outputs.code == 'true' &&
-      contains(fromJSON('["windows_platform","android_platform","macos_platform"]'), github.base_ref)
-    runs-on: ${{ github.base_ref == 'windows_platform' && 'windows-latest' || github.base_ref == 'macos_platform' && 'macos-latest' || 'ubuntu-latest' }}
+      contains(fromJSON('["windows_platform","android_platform","macos_platform","macos-dev"]'), github.base_ref)
+    runs-on: ${{ github.base_ref == 'windows_platform' && 'windows-latest' || github.base_ref == 'macos-dev' && 'macos-26' || github.base_ref == 'macos_platform' && 'macos-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         if: github.base_ref == 'android_platform'
@@ -83,6 +83,10 @@ jobs:
             /*
             !/assets/direction/opening-*-v5.json
             !/assets/story/opening-*-v5.json
+            /assets/direction/opening-school-ending-complete-v5.json
+            /assets/direction/opening-after90-complete-v5.json
+            /assets/direction/opening-after89-complete-v5.json
+            /assets/story/opening-school-ending-complete-v5.json
       - uses: dtolnay/rust-toolchain@stable
       - name: Android HD import and ZIP reader
         if: github.base_ref == 'android_platform'
@@ -100,13 +104,23 @@ jobs:
       - if: runner.os == 'Windows'
         run: if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
       - if: runner.os == 'macOS'
-        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+        run: bash .github/ci/macos-ffmpeg.sh
       - name: Check the native desktop target
         if: runner.os != 'Linux'
         env:
           CARGO_BUILD_JOBS: '1'
           CARGO_PROFILE_DEV_DEBUG: '0'
         run: cargo check --locked --bin clannad-remake
+
+      - name: Build and check the Apple Silicon executable
+        if: github.base_ref == 'macos-dev'
+        env:
+          CARGO_BUILD_JOBS: '1'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          test "$(uname -m)" = arm64
+          cargo build --locked --bin clannad-remake
+          python3 tools/verify_audio_policy.py --binary target/debug/clannad-remake --expect-missing-source
 
   acceptance:
     name: PR acceptance
@@ -130,7 +144,7 @@ jobs:
             true)
               test "$LINUX" = success
               case "$BASE_BRANCH" in
-                windows_platform|macos_platform|android_platform) test "$PLATFORM" = success ;;
+                windows_platform|macos_platform|macos-dev|android_platform) test "$PLATFORM" = success ;;
                 *) test "$PLATFORM" = skipped ;;
               esac ;;
             *) exit 1 ;;
