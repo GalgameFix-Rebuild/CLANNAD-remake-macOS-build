@@ -1,0 +1,87 @@
+name: Track upstream game releases
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *'
+
+permissions: {}
+
+concurrency:
+  group: track-upstream-releases
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.repository == 'GalgameFix-Rebuild/CLANNAD-remake-macOS-build'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      pr: ${{ steps.release.outputs.pr }}
+    steps:
+      - name: Open a macOS baseline update when a stable release is available
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: MuRongxin/CLANNAD-remake
+          BASE: macos-dev
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$UPSTREAM/releases/latest" --jq '.tag_name')
+          if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected game release tag: $tag"
+            exit 1
+          fi
+          sha=$(gh api "repos/$UPSTREAM/commits/$tag" --jq '.sha')
+          repo="repos/$GITHUB_REPOSITORY"
+          status=$(gh api "$repo/compare/$BASE...$sha" --jq '.status')
+          if [[ $status == identical || $status == behind ]]; then
+            echo "$BASE already contains $tag ($sha)." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch="sync/upstream-$tag"
+          prs=$(gh api -X GET "$repo/pulls" -f state=all -f base="$BASE" -f head="$GITHUB_REPOSITORY_OWNER:$branch")
+          if [[ $(jq 'length' <<<"$prs") -gt 0 ]]; then
+            jq -r '.[0] | "Already proposed: " + .html_url + " (" + .state + ")"' <<<"$prs" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          refs=$(gh api "$repo/git/matching-refs/heads/$branch")
+          existing=$(jq -r --arg ref "refs/heads/$branch" '.[] | select(.ref == $ref) | .object.sha' <<<"$refs")
+          if [[ -z $existing ]]; then
+            gh api "$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" > /dev/null
+          elif [[ $existing != "$sha" ]]; then
+            echo "::error::Existing $branch does not match $tag ($sha)."
+            exit 1
+          fi
+          body=$(printf 'Upstream release: https://github.com/%s/releases/tag/%s\n\nUpstream commit: %s\n\nReview the combined changes and the macOS build before merging.' "$UPSTREAM" "$tag" "$sha")
+          result=$(gh api "$repo/pulls" -f base="$BASE" -f head="$branch" -f title="Update macOS baseline to $tag" -f body="$body")
+          jq -r '.html_url' <<<"$result" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "pr=$(jq -r '.number' <<<"$result")" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build proposed baseline on Apple Silicon
+    needs: propose
+    if: needs.propose.outputs.pr != ''
+    runs-on: macos-15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ needs.propose.outputs.pr }}/merge
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check build dependencies
+        run: |
+          set -eu
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || brew install ffmpeg
+          node --version
+          python3 --version
+          rustc --version
+          df -h .
+      - name: Build the proposed merge
+        run: cargo build --release --locked --bin clannad-remake
