@@ -31,6 +31,13 @@ fn configure_store(candidate: Store) -> io::Result<()> {
     Ok(())
 }
 
+/// The canonical root already activated for this process, if any. Merely
+/// inspecting it does not select a root, open assets, or consult the environment.
+#[cfg(any(target_os = "macos", test))]
+pub fn selected_root() -> Option<&'static Path> {
+    RESOURCE_ROOT.get().map(Store::root)
+}
+
 fn configured_root() -> io::Result<&'static Store> {
     if let Some(root) = RESOURCE_ROOT.get() {
         return Ok(root);

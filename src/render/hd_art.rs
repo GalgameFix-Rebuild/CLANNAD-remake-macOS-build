@@ -55,7 +55,43 @@ pub(super) fn installed() -> Option<&'static Pack> {
 }
 
 fn find_pack() -> Option<Pack> {
-    let exe = env::current_exe().ok()?;
+    let exe = env::current_exe().ok();
+    #[cfg(target_os = "macos")]
+    {
+        // Startup activates the validated resource root before the UI or
+        // renderer first accesses this LazyLock. HD packs stay optional and
+        // read-only; the user never needs to modify a signed application.
+        let saves = clannad_remake::persistence::save_directory().ok();
+        let user_root = saves.as_deref().and_then(Path::parent);
+        find_macos_pack(
+            clannad_remake::asset_data::selected_root(),
+            user_root,
+            exe.as_deref(),
+        )
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        find_legacy_pack(exe.as_deref()?)
+    }
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn find_macos_pack(
+    resource_root: Option<&Path>,
+    user_root: Option<&Path>,
+    executable: Option<&Path>,
+) -> Option<Pack> {
+    // A missing or invalid optional pack must not prevent trying the next
+    // location. Do not merge manifests from separate resource roots.
+    [resource_root, user_root]
+        .into_iter()
+        .flatten()
+        .find_map(|root| Pack::read(root.join(PACK_DIR)).ok())
+        // Retain support for existing portable/development installations.
+        .or_else(|| executable.and_then(find_legacy_pack))
+}
+
+fn find_legacy_pack(exe: &Path) -> Option<Pack> {
     let directory = exe.parent()?;
     let local = directory.join(PACK_DIR);
     if local.join("manifest.json").exists() {
@@ -194,4 +230,120 @@ impl Entry {
 
 fn hash_matches(bytes: &[u8], expected: &str) -> bool {
     format!("{:x}", Sha256::digest(bytes)) == expected
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    struct Fixture(PathBuf);
+    impl Fixture {
+        fn new() -> Self {
+            static NEXT: AtomicU64 = AtomicU64::new(0);
+            let path = env::temp_dir().join(format!(
+                "hd-root-fixture-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            ));
+            fs::create_dir(&path).unwrap();
+            Self(path)
+        }
+
+        fn pack(&self, relative: &str) -> PathBuf {
+            let root = self.0.join(relative).join(PACK_DIR);
+            fs::create_dir_all(&root).unwrap();
+            // Purely synthetic metadata and placeholder bytes: discovery
+            // does not decode or read any artwork file.
+            fs::write(root.join("placeholder.webp"), b"test").unwrap();
+            fs::write(
+                root.join("manifest.json"),
+                br#"{
+                "format_version": 1,
+                "pack_id": "clannad-art-animesharp-4x",
+                "scale": 4,
+                "source_map": {"test.png": "test"},
+                "results": {"test": {
+                    "path": "placeholder.webp",
+                    "status": "ready",
+                    "lossless_verified": true,
+                    "bytes": 4,
+                    "input_size": [1, 1],
+                    "size": [4, 4],
+                    "input_sha256": "synthetic",
+                    "sha256": "synthetic"
+                }}
+            }"#,
+            )
+            .unwrap();
+            root.canonicalize().unwrap()
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn macos_pack_prefers_selected_root_then_user_data() {
+        let fixture = Fixture::new();
+        let selected = fixture.pack("selected 日本語 resources");
+        let user = fixture.pack("Application Support/org.springhill.clannad-remake");
+        let selected_root = fixture.0.join("selected 日本語 resources");
+        let user_root = fixture.0.join("Application Support/org.springhill.clannad-remake");
+        let bundle_exe = fixture.0.join("Test.app/Contents/MacOS/program");
+
+        assert_eq!(
+            find_macos_pack(Some(&selected_root), Some(&user_root), Some(&bundle_exe))
+                .unwrap()
+                .root,
+            selected
+        );
+        // An invalid manifest or missing artwork in the preferred candidate
+        // never hides the valid user-installed pack.
+        fs::write(selected.join("manifest.json"), b"invalid").unwrap();
+        assert_eq!(
+            find_macos_pack(Some(&selected_root), Some(&user_root), Some(&bundle_exe))
+                .unwrap()
+                .root,
+            user
+        );
+        let selected = fixture.pack("selected 日本語 resources");
+        fs::remove_file(selected.join("placeholder.webp")).unwrap();
+        assert_eq!(
+            find_macos_pack(Some(&selected_root), Some(&user_root), None)
+                .unwrap()
+                .root,
+            user
+        );
+        // No access to the application bundle or executable is necessary.
+        assert_eq!(
+            find_macos_pack(None, Some(&user_root), None).unwrap().root,
+            user
+        );
+        assert!(!bundle_exe.parent().unwrap().exists());
+        assert!(find_macos_pack(None, None, None).is_none());
+    }
+
+    #[test]
+    fn preserves_portable_and_cargo_discovery() {
+        let fixture = Fixture::new();
+        let local = fixture.pack("portable");
+        let portable_exe = fixture.0.join("portable/program");
+        assert_eq!(find_legacy_pack(&portable_exe).unwrap().root, local);
+        let development = fixture.pack("project");
+        let dev_exe = fixture.0.join("project/target/debug/program");
+        assert_eq!(find_legacy_pack(&dev_exe).unwrap().root, development);
+        assert_eq!(
+            find_macos_pack(None, None, Some(&dev_exe)).unwrap().root,
+            development
+        );
+        // Existing non-macOS behavior: a present but invalid executable-
+        // adjacent manifest suppresses the Cargo fallback.
+        let invalid_local = fixture.pack("project/target/debug");
+        fs::write(invalid_local.join("manifest.json"), b"invalid").unwrap();
+        assert!(find_legacy_pack(&dev_exe).is_none());
+    }
 }

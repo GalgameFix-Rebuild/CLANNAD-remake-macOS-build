@@ -90,8 +90,10 @@ Android 会沿用首次启动时授予的目录访问权限。如果移动了文
 | 运行方式 | 高清 ZIP 的解压位置 |
 | --- | --- |
 | Linux / Windows 便携包 | 可执行文件同级的 `assets/` |
-| macOS 本地打包的应用 | 在 Finder 对 `CLANNAD.app` 选择「显示包内容」，进入 `Contents/MacOS/`，创建或打开 `assets/` |
+| macOS 本地打包的应用 | 所选外部资源根目录的 `assets/`，或 `~/Library/Application Support/org.springhill.clannad-remake/assets/` |
 | 桌面源码开发版 | 仓库根目录的 `assets/` |
+
+macOS 优先读取启动时选定的资源根目录，其次读取用户数据目录中的高清包；缺失或无效时再尝试旧版便携目录或源码开发目录。请勿修改已签名的 `CLANNAD.app` 内容；不同目录的扩展包不会合并。
 
 桌面版重启后，在 **Config → 显示与画面 → 高清素材** 中切换。个别高清图缺失或过期时，该图会使用标准版。
 
