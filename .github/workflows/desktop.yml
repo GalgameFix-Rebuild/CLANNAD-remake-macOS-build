@@ -61,7 +61,9 @@ jobs:
       - run: python tools/export_timeline.py --check
       - name: Verify macOS ZIP helper with synthetic fixtures on Linux
         if: runner.os == 'Linux'
-        run: python3 -B -m unittest discover -s tools -p test_macos_bundle.py -v
+        run: |
+          python3 -B -m unittest discover -s tools -p test_macos_bundle.py -v
+          python3 -B -m unittest discover -s tools -p test_staged_movie_banks.py -v
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev libxkbcommon-dev libwayland-dev
       - if: runner.os == 'macOS'
@@ -72,6 +74,17 @@ jobs:
         run: bash tools/build.sh test --locked --lib --bin clannad-remake school_ending_completion -- --test-threads=1
       - if: runner.os != 'Linux'
         run: cargo test --locked --lib --bin clannad-remake school_ending_completion -- --test-threads=1
+      - name: Exercise portable macOS hardening fixtures on Linux
+        if: runner.os == 'Linux'
+        run: |
+          bash tools/build.sh test --locked --lib asset_data:: -- --test-threads=1
+          bash tools/build.sh test --locked --lib resource_image:: -- --test-threads=1
+          bash tools/build.sh test --locked --lib persistence::atomic:: -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake render::hd_art::tests:: -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake macos_helper_discovery -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback_real_synthetic_audio -- --ignored --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake generic_settings_json_keeps_previous_value -- --test-threads=1
       - if: runner.os == 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)
         run: bash tools/build.sh build --locked
       - if: runner.os != 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)
