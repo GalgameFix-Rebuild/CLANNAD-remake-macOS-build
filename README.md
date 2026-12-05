@@ -166,15 +166,7 @@ python3 packaging/android/build.py --debug-key
 <details>
 <summary><strong>macOS</strong> · 原生构建与应用打包</summary>
 
-在 Mac 上准备 Xcode 命令行工具和上述共用依赖，然后运行：
-
-```bash
-git switch macos_platform
-cargo build --release --locked
-python3 tools/package.py --profile release
-```
-
-生成的 ZIP 和包含 `CLANNAD.app` 的目录位于 `dist/` 下。[macOS 打包脚本][macos-package]
+本 fork 的 Apple Silicon 移植使用 `macos-dev`。请按[原生 macOS 本地构建与验收指南](packaging/macos/README.md)准备依赖，检出明确的待验收提交，并进行本地构建及音频编码探针。指南区分本地 debug 打包与需要发布者签名配置的正式 release；不要在未核实内容权利前公开分发游戏包。
 
 </details>
 
