@@ -62,7 +62,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev libxkbcommon-dev libwayland-dev
       - if: runner.os == 'macOS'
-        run: command -v ffmpeg >/dev/null || brew install ffmpeg
+        run: bash .github/ci/macos-ffmpeg.sh
       - if: runner.os == 'Windows'
         run: if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
       - if: runner.os == 'Linux'

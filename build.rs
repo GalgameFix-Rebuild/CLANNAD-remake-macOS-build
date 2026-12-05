@@ -277,11 +277,16 @@ fn main() {
     println!("cargo:rerun-if-changed=assets/art/chapter-layout.tsv");
     let layouts = fs::read_to_string(base.join("assets/art/chapter-layout.tsv")).unwrap();
     let mut source = String::from(
-        "pub struct Art { pub resource: &'static str, pub texture: usize, pub path: &'static str, pub bytes: &'static [u8], pub size: [f32;2], pub sprite_rect: [f32;4] }\npub static CHAPTER_ART: &[Art] = &[\n",
+        "pub struct Art { pub resource: &'static str, pub texture: usize, pub path: &'static str, pub bytes: crate::asset_data::AssetData, pub size: [f32;2], pub sprite_rect: [f32;4] }\npub static CHAPTER_ART: &[Art] = &[\n",
     );
+    // On macOS, only the descriptor enters the executable. An authorized
+    // local resource root supplies the payload later; no asset pack is made.
+    let external_art = env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos");
     for (i, file) in arts.iter().enumerate() {
         println!("cargo:rerun-if-changed={}", file.display());
-        let bytes = fs::read(file).unwrap();
+        let mut bytes = [0u8; 24];
+        use std::io::Read;
+        fs::File::open(file).unwrap().read_exact(&mut bytes).unwrap();
         assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
         let width = u32::from_be_bytes(bytes[16..20].try_into().unwrap());
         let height = u32::from_be_bytes(bytes[20..24].try_into().unwrap());
@@ -307,8 +312,13 @@ fn main() {
         } else {
             [0., 0., 1280., 720.]
         };
-        let embedded_bytes = embedded.slice(file);
-        source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:{embedded_bytes},size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
+        let data = if external_art {
+            let length = fs::metadata(file).unwrap().len();
+            format!("crate::asset_data::AssetData::External {{ relative: {path:?}, length: {length} }}")
+        } else {
+            format!("crate::asset_data::AssetData::Embedded({})", embedded.slice(file))
+        };
+        source.push_str(&format!("Art {{resource:{resource:?},texture:{},path:{path:?},bytes:{data},size:[{width}.,{height}.],sprite_rect:{rect:?}}},\n", i+17));
     }
     source.push_str(
         r#"];

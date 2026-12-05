@@ -1,6 +1,7 @@
 //! Compact timeline previews have their own bounded, asynchronous image cache.
 use super::{Quad, upload};
 use anyhow::{Context, Result};
+use clannad_remake::{asset_data::AssetData, assets::decode_image};
 use image::RgbaImage;
 use std::{
     collections::{HashMap, HashSet},
@@ -13,7 +14,7 @@ const PENDING_LIMIT: usize = 2;
 
 struct Request {
     index: usize,
-    bytes: &'static [u8],
+    bytes: AssetData,
 }
 
 struct Texture {
@@ -31,10 +32,12 @@ pub(super) struct Cache {
     placeholder: Option<wgpu::BindGroup>,
 }
 
-fn decode(bytes: &[u8]) -> Result<RgbaImage> {
-    Ok(image::load_from_memory(bytes)?
-        .thumbnail(EDGE, EDGE)
-        .to_rgba8())
+fn thumbnail(image: image::DynamicImage) -> RgbaImage {
+    image.thumbnail(EDGE, EDGE).to_rgba8()
+}
+
+fn decode(bytes: AssetData) -> Result<RgbaImage> {
+    Ok(thumbnail(decode_image(bytes)?))
 }
 
 impl Cache {
@@ -68,7 +71,7 @@ impl Cache {
         layout: &wgpu::BindGroupLayout,
         sampler: &wgpu::Sampler,
         quads: &[Quad],
-        bytes: &[Option<&'static [u8]>],
+        bytes: &[Option<AssetData>],
         frame: u64,
     ) {
         let active: HashSet<_> = quads
@@ -140,7 +143,7 @@ impl Cache {
             {
                 continue;
             }
-            let Some(Some(bytes)) = bytes.get(index) else {
+            let Some(Some(bytes)) = bytes.get(index).copied() else {
                 continue;
             };
             match self.requests.try_send(Request { index, bytes }) {
@@ -185,7 +188,7 @@ mod tests {
 
     #[test]
     fn preview_preserves_aspect_ratio_and_transparency() {
-        let image = decode(&png()).unwrap();
+        let image = thumbnail(image::load_from_memory(&png()).unwrap());
         assert_eq!(image.dimensions(), (384, 192));
         assert_eq!(image.get_pixel(100, 100), &Rgba([40, 80, 120, 128]));
     }
@@ -193,13 +196,13 @@ mod tests {
     #[test]
     fn worker_decodes_and_reports_failures_without_loading_the_render_thread() {
         let cache = Cache::new().unwrap();
-        // Render-side requests borrow compressed bytes; the worker owns the pixel allocation.
+        // Render-side requests send descriptors; the worker owns the pixel allocation.
         assert!(
             cache
                 .requests
                 .try_send(Request {
                     index: 7,
-                    bytes: include_bytes!("../../../assets/art/opening-v3/sky.png")
+                    bytes: AssetData::Embedded(include_bytes!("../../../assets/art/opening-v3/sky.png"))
                 })
                 .is_ok()
         );
@@ -211,7 +214,7 @@ mod tests {
                 .requests
                 .try_send(Request {
                     index: 9,
-                    bytes: b"invalid image"
+                    bytes: AssetData::Embedded(b"invalid image")
                 })
                 .is_ok()
         );
