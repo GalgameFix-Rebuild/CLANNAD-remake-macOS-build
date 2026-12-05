@@ -27,11 +27,19 @@ export CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0
 python3 tools/verify_audio_policy.py --source .
 python3 tools/export_timeline.py --check
 cargo build --locked --bin clannad-remake
-lipo -archs target/debug/clannad-remake
-python3 tools/verify_audio_policy.py --binary target/debug/clannad-remake --expect-missing-source
+python3 .github/ci/check-macos-layout.py target/debug/clannad-remake
+bash .github/ci/macos-executable.sh target/debug/clannad-remake
 ```
 
-要在本机检查应用包，可运行 `python3 tools/package.py --profile debug`。打包器在 dist 中创建版本目录与 ZIP。请在新的空目录解压 ZIP，检查 Contents/Info.plist、入口文件可执行权限和 Mach-O 架构，然后从 Finder 打开解压后的应用。正式发布还需核对包内每项素材的再分发授权，及发行使用的签名配置。
+macOS 构建将大型美术资源保留为本地读取的描述符，以避免主 Mach-O 映像与 dyld 共享区域重叠。构建时只读取现有资源的元数据，不生成新的美术资源包。交互启动应显式指定包含已获授权的本地资源目录的根路径：
+
+```bash
+./target/debug/clannad-remake --resource-root "$PWD"
+```
+
+也可使用 CLANNAD_RESOURCE_ROOT。此阶段的 Finder 资源根目录选择和持久化仍待后续接入；无资源根目录的普通 GUI 启动会明确报错，命令行音频策略检查不依赖该目录。不要把该目录或未获授权的素材上传到发行包。
+
+要在本机检查应用包，可运行 `python3 tools/package.py --profile debug`。打包器在 dist 中创建版本目录与 ZIP。请在新的空目录解压 ZIP，检查 Contents/Info.plist、入口文件可执行权限和 Mach-O 架构，可用明确的本地资源根目录从终端启动进行预验收。Finder 双击启动待资源根目录交互接入后验收。正式发布还需核对包内每项素材的再分发授权，及发行使用的签名配置。
 
 ## 实机验收记录
 
