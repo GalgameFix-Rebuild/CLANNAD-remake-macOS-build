@@ -22,6 +22,13 @@ pub(super) struct Plan {
     pub files: Vec<import::Input>,
     pub index: Index,
 }
+#[cfg(target_os = "macos")]
+fn request_current(config: &Path, source: &Path) -> bool {
+    remembered(config).is_ok_and(|saved| saved.is_some_and(|saved| {
+        saved.import_requested && saved.original_directory == source
+    }))
+}
+
 impl Plan {
     pub(super) fn copy(self, cancel: &AtomicBool, config: &Path) -> io::Result<sources::Sources> {
         let stage = import::Staging::new(&self.store)?;
@@ -55,9 +62,7 @@ impl Plan {
         // On macOS, do not replace an existing import when the request
         // record is missing or unreadable either.
         #[cfg(target_os = "macos")]
-        if !remembered(config).is_ok_and(|saved| saved.is_some_and(|saved| {
-            saved.import_requested && saved.original_directory == self.source
-        })) {
+        if !request_current(config, &self.source) {
             return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
         }
         #[cfg(not(target_os = "macos"))]
@@ -67,11 +72,24 @@ impl Plan {
             return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
         }
         #[cfg(target_os = "macos")]
-        import::interrupted(cancel)?;
+        stage.publish_checked(|| {
+            import::interrupted(cancel)?;
+            if !request_current(config, &self.source) {
+                return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
+            }
+            import::interrupted(cancel)
+        })?;
+        #[cfg(not(target_os = "macos"))]
         stage.publish()?;
         #[cfg(not(target_os = "macos"))]
         let provider = OriginalAudio::open(&live)?;
-        if let Err(error) = remember(config, &live, false) {
+        // macOS retains the import lock through this update; do not overwrite
+        // a newer source selection observed after publication.
+        #[cfg(target_os = "macos")]
+        let should_remember = request_current(config, &self.source);
+        #[cfg(not(target_os = "macos"))]
+        let should_remember = true;
+        if should_remember && let Err(error) = remember(config, &live, false) {
             eprintln!("后台资源导入完成，来源记录未能保存：{error}");
         }
         Ok(sources::Sources::verified(

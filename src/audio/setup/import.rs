@@ -165,12 +165,21 @@ impl Staging {
     pub(super) fn destination(&self) -> PathBuf {
         self.store.join("current")
     }
+    #[cfg(any(not(target_os = "macos"), test))]
     pub(super) fn publish(self) -> io::Result<()> {
+        self.publish_checked(|| Ok(()))
+    }
+
+    // The caller can retain the writer lock through its source-record update.
+    // Recheck cancellation/request validity after the potentially slow syncs,
+    // immediately before the atomic publication commit point.
+    pub(super) fn publish_checked(&self, check: impl FnOnce() -> io::Result<()>) -> io::Result<()> {
         let src = self.path();
         let dst = self.destination();
         File::open(&src)?.sync_all()?;
         let parent = File::open(&self.store)?;
         parent.sync_all()?;
+        check()?;
         #[cfg(target_os = "macos")]
         publish_macos(&parent, &dst)?;
         #[cfg(not(target_os = "macos"))]
@@ -463,6 +472,23 @@ mod tests {
         private_directory(&stage, false).unwrap();
         assert!(publish_macos(&parent, &live).is_err());
         assert_eq!(fs::read(&live).unwrap(), b"unexpected file fixture");
+        fs::remove_dir_all(store).unwrap();
+    }
+
+    #[test]
+    fn failed_final_check_keeps_previous_import_and_lock() {
+        let store = std::env::temp_dir().join(format!("import-final-check-{}", std::process::id()));
+        let old = Staging::new(&store).unwrap();
+        fs::write(old.path().join("track"), b"old fixture").unwrap();
+        old.publish().unwrap();
+        let stage = Staging::new(&store).unwrap();
+        fs::write(stage.path().join("track"), b"new fixture").unwrap();
+        let result = stage.publish_checked(|| Err(io::ErrorKind::Interrupted.into()));
+        assert_eq!(result.unwrap_err().kind(), io::ErrorKind::Interrupted);
+        assert_eq!(fs::read(store.join("current/track")).unwrap(), b"old fixture");
+        assert!(Staging::new(&store).is_err(), "writer lock must remain held");
+        drop(stage);
+        assert!(!store.join(STAGING).exists());
         fs::remove_dir_all(store).unwrap();
     }
 
