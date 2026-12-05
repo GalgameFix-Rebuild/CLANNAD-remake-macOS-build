@@ -2,7 +2,7 @@ use crate::audio::AudioSettings;
 use crate::fonts::TextMode;
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, fs, io::Write, path::Path};
+use std::{collections::BTreeSet, fs, path::Path};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -106,13 +106,8 @@ pub fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<Option<T
     }
 }
 pub fn write_json(path: &Path, value: &impl Serialize) -> Result<()> {
-    fs::create_dir_all(path.parent().context("设置路径无效")?)?;
-    let temporary = path.with_extension("tmp");
-    let mut file = fs::File::create(&temporary).context("无法创建设置文件")?;
-    file.write_all(&serde_json::to_vec_pretty(value)?)?;
-    file.sync_all()?;
-    drop(file);
-    fs::rename(temporary, path).context("无法保存设置")
+    let bytes = serde_json::to_vec_pretty(value)?;
+    clannad_remake::persistence::write_atomic(path, &bytes).context("无法保存设置")
 }
 
 /// Separate from saves so loading/rolling back a game cannot erase the read log.
@@ -147,6 +142,36 @@ mod tests {
         settings.auto_speed = 2;
         assert_eq!(settings.auto_wait_ms(20), 100);
     }
+    #[test]
+    fn generic_settings_json_keeps_previous_value_on_serialization_failure() {
+        struct FailingValue;
+        impl Serialize for FailingValue {
+            fn serialize<S: serde::Serializer>(&self, _: S) -> std::result::Result<S::Ok, S::Error> {
+                Err(serde::ser::Error::custom("synthetic serialization failure"))
+            }
+        }
+        let directory = std::env::temp_dir().join(format!(
+            "generic-settings-write-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        fs::create_dir(&directory).unwrap();
+        struct Cleanup(std::path::PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = fs::remove_dir_all(&self.0);
+            }
+        }
+        let directory = Cleanup(directory);
+        let path = directory.0.join("settings.json");
+        let expected = serde_json::json!({"fixture": [1, 2, 3]});
+        write_json(&path, &expected).unwrap();
+        assert!(write_json(&path, &FailingValue).is_err());
+        assert_eq!(read_json::<serde_json::Value>(&path).unwrap(), Some(expected.clone()));
+        assert_eq!(fs::read(&path).unwrap(), serde_json::to_vec_pretty(&expected).unwrap());
+        assert_eq!(fs::read_dir(&directory.0).unwrap().count(), 1);
+    }
+
     #[test]
     fn settings_normalize_and_round_trip_without_affecting_fonts_or_progress() {
         let path = std::env::temp_dir().join(format!(

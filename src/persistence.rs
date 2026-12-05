@@ -1,8 +1,10 @@
 use crate::story::Snapshot;
 use anyhow::{Context, Result, bail, ensure};
-use std::fs::{self, File};
-use std::io::Write;
+use std::fs;
 use std::path::{Path, PathBuf};
+
+mod atomic;
+pub use atomic::write_atomic;
 
 /// Full stage snapshots and rollback history span both completed days.
 pub const MAX_SAVE_BYTES: u64 = 16 * 1024 * 1024;
@@ -14,17 +16,9 @@ pub fn save_directory() -> Result<PathBuf> {
 }
 
 pub fn write_snapshot(path: &Path, snapshot: &Snapshot) -> Result<()> {
-    let parent = path.parent().context("存档路径无效")?;
-    fs::create_dir_all(parent)?;
-    let temporary = path.with_extension("tmp");
     let bytes = serde_json::to_vec_pretty(snapshot)?;
     ensure!(bytes.len() as u64 <= MAX_SAVE_BYTES, "存档内容超出容量上限");
-    let mut file = File::create(&temporary).context("无法创建存档")?;
-    file.write_all(&bytes)?;
-    file.sync_all()?;
-    drop(file);
-    fs::rename(&temporary, path).context("无法完成存档写入")?;
-    Ok(())
+    write_atomic(path, &bytes).context("无法完成存档写入")
 }
 
 pub fn read_snapshot(path: &Path) -> Result<Snapshot> {
