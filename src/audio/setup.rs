@@ -12,13 +12,12 @@ use std::{
     fs::{self, File},
     io::{self, Read},
     path::{Path, PathBuf},
-    process::Stdio,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
         mpsc,
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 pub const LABELS: [&str; 4] = ["音乐", "角色语音", "音效与环境声", "片头音轨"];
@@ -323,7 +322,10 @@ fn run_check(
                 signature.update(include_str!("../../assets/audio/music-loops.json").as_bytes());
             }
             let entry = (stamp.clone(), format!("{:x}", signature.finalize()));
-            if cache.original.get(path) != Some(&entry) {
+            // The file's stamp cannot establish that external FFmpeg still
+            // exists or works after a user changes their Homebrew installation.
+            if cache.original.get(path) != Some(&entry) || (cfg!(target_os = "macos") && group == 3)
+            {
                 for item in &items {
                     import::interrupted(cancel)?;
                     check_binding(&original, item, cancel)
@@ -434,8 +436,16 @@ fn check_local(path: &Path) -> io::Result<()> {
         Err(io::Error::other("无法识别 Ogg／WAV 音频头"))
     }
 }
+#[cfg(target_os = "macos")]
 fn check_movie_path(path: &Path, cancel: &AtomicBool) -> io::Result<()> {
-    let mut child = super::original::ffmpeg()
+    // Selection already validates actual decoding of a sample from this file.
+    super::original::ffmpeg(path, cancel, super::original::FfmpegPurpose::Decode).map(|_| ())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn check_movie_path(path: &Path, cancel: &AtomicBool) -> io::Result<()> {
+    use std::{process::Stdio, time::Instant};
+    let mut child = super::original::ffmpeg(path, cancel, super::original::FfmpegPurpose::Decode)?
         .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
         .arg(path)
         .args(["-map", "0:a:0", "-t", "0", "-f", "null", "-"])

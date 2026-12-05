@@ -6,7 +6,7 @@ use std::{
     fs::{self, File},
     io::{self, Read, Seek, SeekFrom},
     path::{Path, PathBuf},
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, atomic::AtomicBool},
     time::SystemTime,
 };
 
@@ -17,13 +17,32 @@ fn invalid(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum FfmpegPurpose {
+    Decode,
+    Import,
+}
+
 /// The Finder does not inherit a login shell's Homebrew PATH. Prefer a
-/// packaged helper, then standard Homebrew locations, and finally PATH.
+/// packaged helper, then standard Homebrew locations, and finally each PATH
+/// entry. Do not let an earlier executable shadow a later working candidate.
 #[cfg(any(target_os = "macos", all(test, unix)))]
-fn macos_ffmpeg_path(exe: Option<&Path>, brew_prefixes: &[&Path]) -> Option<PathBuf> {
-    use std::os::unix::fs::PermissionsExt;
-    let is_executable = |path: &Path| {
-        fs::metadata(path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+fn macos_ffmpeg_candidates(
+    exe: Option<&Path>,
+    brew_prefixes: &[&Path],
+    path: Option<&std::ffi::OsStr>,
+) -> Vec<PathBuf> {
+    use std::{collections::BTreeSet, os::unix::fs::PermissionsExt};
+    let mut paths = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut add = |path: PathBuf| {
+        if fs::metadata(&path).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+            // Different symlink paths can have different launch contexts
+            // (for example, wrapper scripts). Only deduplicate identical paths.
+            && seen.insert(path.clone())
+        {
+            paths.push(path);
+        }
     };
     if let Some(macos) = exe.and_then(Path::parent).filter(|p| p.ends_with("MacOS"))
         && let Some(contents) = macos.parent().filter(|p| p.ends_with("Contents"))
@@ -34,11 +53,10 @@ fn macos_ffmpeg_path(exe: Option<&Path>, brew_prefixes: &[&Path]) -> Option<Path
         let helper = contents.join("Helpers/ffmpeg");
         // A packaged helper must resolve inside this bundle, unlike Homebrew's
         // conventional symlinks into its Cellar.
-        if is_executable(&helper)
-            && let (Ok(actual), Ok(bundle)) = (helper.canonicalize(), bundle.canonicalize())
+        if let (Ok(actual), Ok(bundle)) = (helper.canonicalize(), bundle.canonicalize())
             && actual.starts_with(bundle)
         {
-            return Some(helper);
+            add(helper);
         }
     }
     for prefix in brew_prefixes {
@@ -47,40 +65,182 @@ fn macos_ffmpeg_path(exe: Option<&Path>, brew_prefixes: &[&Path]) -> Option<Path
             "opt/ffmpeg/bin/ffmpeg",
             "bin/ffmpeg",
         ] {
-            let path = prefix.join(relative);
-            if is_executable(&path) {
-                return Some(path);
+            add(prefix.join(relative));
+        }
+    }
+    if let Some(path) = path {
+        let cwd = std::env::current_dir().ok();
+        for dir in std::env::split_paths(path) {
+            // Use explicit paths, not another implicit PATH search when a
+            // relative (or empty) PATH component is encountered.
+            if dir.is_absolute() {
+                add(dir.join("ffmpeg"));
+            } else if let Some(cwd) = &cwd {
+                add(cwd.join(dir).join("ffmpeg"));
             }
         }
     }
-    None
+    paths
+}
+
+#[cfg(any(target_os = "macos", all(test, unix)))]
+fn probe_ffmpeg(
+    candidate: &Path,
+    movie: &Path,
+    purpose: FfmpegPurpose,
+    cancel: &AtomicBool,
+    timeout: std::time::Duration,
+) -> Result<()> {
+    use std::{
+        process::{Command, Stdio},
+        sync::atomic::Ordering,
+        time::{Duration, Instant},
+    };
+    if cancel.load(Ordering::Relaxed) {
+        return Err(io::Error::new(io::ErrorKind::Interrupted, "片头音轨检查已取消"));
+    }
+    let mut command = Command::new(candidate);
+    command
+        .args(["-nostdin", "-v", "error", "-xerror", "-threads", "1", "-i"])
+        .arg(movie)
+        .args([
+            "-map", "0:a:0", "-vn", "-frames:a", "1", "-abort_on", "empty_output",
+        ]);
+    // Exercise the required codec/muxer, not just `-version`: an executable
+    // with the wrong architecture, missing libraries or insufficient codec
+    // support must not mask the next candidate.
+    match purpose {
+        FfmpegPurpose::Decode => command.args([
+            "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", "-f", "wav",
+        ]),
+        FfmpegPurpose::Import => command.args(["-c:a", "copy", "-map_metadata", "-1", "-f", "asf"]),
+    };
+    let started = Instant::now();
+    let mut child = command
+        .arg("pipe:1")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()?;
+    loop {
+        let waited = child.try_wait();
+        if let Ok(Some(status)) = waited {
+            return if status.success() {
+                Ok(())
+            } else {
+                Err(io::Error::other(format!("退出状态 {status}")))
+            };
+        }
+        let canceled = cancel.load(Ordering::Relaxed);
+        if canceled || started.elapsed() >= timeout || waited.is_err() {
+            // Null streams avoid pipe backpressure, and always reap a failed
+            // or timed-out child before trying another candidate.
+            let _ = child.kill();
+            let _ = child.wait();
+            waited?;
+            return if canceled {
+                Err(io::Error::new(io::ErrorKind::Interrupted, "片头音轨检查已取消"))
+            } else {
+                Err(io::Error::new(io::ErrorKind::TimedOut, "工具探测超时"))
+            };
+        }
+        std::thread::sleep(Duration::from_millis(15));
+    }
+}
+
+#[cfg(any(target_os = "macos", all(test, unix)))]
+fn select_ffmpeg(
+    candidates: &[PathBuf],
+    movie: &Path,
+    purpose: FfmpegPurpose,
+    cancel: &AtomicBool,
+    per_candidate: std::time::Duration,
+    total: std::time::Duration,
+) -> Result<PathBuf> {
+    use std::{sync::atomic::Ordering, time::Instant};
+    let started = Instant::now();
+    let mut failures = Vec::new();
+    for candidate in candidates {
+        if cancel.load(Ordering::Relaxed) {
+            return Err(io::Error::new(io::ErrorKind::Interrupted, "片头音轨检查已取消"));
+        }
+        let remaining = total.saturating_sub(started.elapsed());
+        if remaining.is_zero() {
+            failures.push("已达到工具探测总时限".to_string());
+            break;
+        }
+        match probe_ffmpeg(candidate, movie, purpose, cancel, per_candidate.min(remaining)) {
+            Ok(()) => return Ok(candidate.clone()),
+            Err(error) if cancel.load(Ordering::Relaxed) => return Err(error),
+            Err(error) => {
+                eprintln!("audio ffmpeg_rejected={candidate:?}: {error}");
+                if failures.len() < 12 {
+                    failures.push(format!("{}：{error}", candidate.display()));
+                }
+            }
+        }
+    }
+    if cancel.load(Ordering::Relaxed) {
+        return Err(io::Error::new(io::ErrorKind::Interrupted, "片头音轨检查已取消"));
+    }
+    let details = if failures.is_empty() {
+        "应用内 Helpers、Homebrew 及 PATH 中未找到可执行工具".into()
+    } else {
+        failures.join("；")
+    };
+    Err(io::Error::other(format!(
+        "找不到能读取片头音轨的 FFmpeg。请确认 {} 可以正常播放，并安装或修复兼容本机的 FFmpeg（例如 brew install ffmpeg）。检查结果：{details}",
+        movie.display()
+    )))
 }
 
 /// Native helpers are discovered regardless of the launch directory. Source
-/// builds can still use the FFmpeg already on PATH.
-pub(super) fn ffmpeg() -> std::process::Command {
+/// builds can still use FFmpeg already on PATH. On macOS selection exercises
+/// the requested operation on one audio frame before handing back a command.
+pub(super) fn ffmpeg(
+    path: &Path,
+    cancel: &AtomicBool,
+    purpose: FfmpegPurpose,
+) -> Result<std::process::Command> {
     #[cfg(target_os = "linux")]
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
         let bundled = dir.join("tools/ffmpeg");
         if bundled.is_file() {
-            return std::process::Command::new(bundled);
+            return Ok(std::process::Command::new(bundled));
         }
     }
     #[cfg(target_os = "macos")]
     {
+        use std::time::Duration;
         let prefixes = if cfg!(target_arch = "aarch64") {
             [Path::new("/opt/homebrew"), Path::new("/usr/local")]
         } else {
             [Path::new("/usr/local"), Path::new("/opt/homebrew")]
         };
         let exe = std::env::current_exe().ok();
-        if let Some(path) = macos_ffmpeg_path(exe.as_deref(), &prefixes) {
-            return std::process::Command::new(path);
-        }
+        let candidates = macos_ffmpeg_candidates(
+            exe.as_deref(),
+            &prefixes,
+            std::env::var_os("PATH").as_deref(),
+        );
+        let selected = select_ffmpeg(
+            &candidates,
+            path,
+            purpose,
+            cancel,
+            Duration::from_secs(3),
+            Duration::from_secs(15),
+        )?;
+        eprintln!("audio ffmpeg_selected={selected:?}");
+        Ok(std::process::Command::new(selected))
     }
-    std::process::Command::new("ffmpeg")
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (path, cancel, purpose);
+        Ok(std::process::Command::new("ffmpeg"))
+    }
 }
 
 pub struct OriginalAudio {
@@ -323,7 +483,7 @@ impl OriginalAudio {
     pub fn opening_soundtrack(&self) -> Result<Vec<u8>> {
         use std::process::Stdio;
         let path = lookup(&self.movies, "OP00_HIGH")?;
-        let mut child = ffmpeg()
+        let mut child = ffmpeg(path, &AtomicBool::new(false), FfmpegPurpose::Decode)?
             .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
             .arg(path)
             .args([
@@ -757,15 +917,15 @@ mod tests {
         }
         for path in [&helper, &full, &normal, &bin, &other_bin] {
             assert_eq!(
-                macos_ffmpeg_path(Some(&exe), &prefixes).as_ref(),
+                macos_ffmpeg_candidates(Some(&exe), &prefixes, None).first(),
                 Some(path)
             );
             helper_placeholder(path, 0o644);
         }
-        assert_eq!(macos_ffmpeg_path(Some(&exe), &prefixes), None);
+        assert!(macos_ffmpeg_candidates(Some(&exe), &prefixes, None).is_empty());
         fs::remove_file(&bin).unwrap();
         fs::create_dir(&bin).unwrap();
-        assert_eq!(macos_ffmpeg_path(None, &prefixes), None);
+        assert!(macos_ffmpeg_candidates(None, &prefixes, None).is_empty());
     }
 
     #[cfg(unix)]
@@ -789,13 +949,198 @@ mod tests {
         fs::create_dir_all(bin.parent().unwrap()).unwrap();
         symlink(&external, &bin).unwrap();
 
-        assert_eq!(macos_ffmpeg_path(Some(&exe), &[]), None);
-        assert_eq!(macos_ffmpeg_path(Some(&exe), &[&brew]), Some(bin));
+        assert!(macos_ffmpeg_candidates(Some(&exe), &[], None).is_empty());
+        assert_eq!(macos_ffmpeg_candidates(Some(&exe), &[&brew], None), vec![bin]);
 
         let standalone = root.0.join("standalone/Contents/MacOS/program");
         let unbundled = root.0.join("standalone/Contents/Helpers/ffmpeg");
         helper_placeholder(&unbundled, 0o755);
-        assert_eq!(macos_ffmpeg_path(Some(&standalone), &[]), None);
+        assert!(macos_ffmpeg_candidates(Some(&standalone), &[], None).is_empty());
+    }
+
+    #[cfg(unix)]
+    fn helper_script(path: &Path, script: &str) {
+        helper_placeholder(path, 0o755);
+        fs::write(path, format!("#!/bin/sh\n{script}\n")).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn ffmpeg_fallback_checks_every_path_candidate_and_reaps_timeouts() {
+        use std::{
+            sync::atomic::AtomicBool,
+            time::{Duration, Instant},
+        };
+        let f = fixture("ffmpeg-fallback");
+        let exe = f.0.join("Example.app/Contents/MacOS/program");
+        let helper = f.0.join("Example.app/Contents/Helpers/ffmpeg");
+        let brew = f.0.join("homebrew");
+        let brew_ffmpeg = brew.join("bin/ffmpeg");
+        let path1 = f.0.join("first-path");
+        let path2 = f.0.join("second-path");
+        let missing_loader = brew.join("opt/ffmpeg/bin/ffmpeg");
+        let p1 = path1.join("ffmpeg");
+        let p2 = path2.join("ffmpeg");
+        // Wrong executable format or missing interpreter, nonzero status,
+        // and a hung process all yield to a working candidate.
+        helper_placeholder(&helper, 0o755);
+        helper_placeholder(&missing_loader, 0o755);
+        fs::write(&missing_loader, b"#!/nonexistent-ffmpeg-interpreter\n").unwrap();
+        helper_script(&brew_ffmpeg, "exit 77");
+        helper_script(&p1, "while :; do :; done");
+        helper_script(&p2, "exit 0");
+        let path = std::env::join_paths([&path1, &path1, &path2]).unwrap();
+        let candidates = macos_ffmpeg_candidates(Some(&exe), &[&brew], Some(&path));
+        assert_eq!(
+            candidates,
+            vec![helper, missing_loader, brew_ffmpeg, p1, p2.clone()]
+        );
+
+        let cancel = AtomicBool::new(false);
+        let start = Instant::now();
+        let timeout = Duration::from_millis(300);
+        let total = Duration::from_secs(3);
+        let selected = select_ffmpeg(
+            &candidates,
+            &f.0.join("synthetic.wmv"),
+            FfmpegPurpose::Decode,
+            &cancel,
+            timeout,
+            total,
+        )
+        .unwrap();
+        assert_eq!(selected, p2);
+        assert!(start.elapsed() < total);
+        let error = select_ffmpeg(
+            &candidates[..4],
+            &f.0.join("synthetic.wmv"),
+            FfmpegPurpose::Decode,
+            &cancel,
+            timeout,
+            total,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(error.contains("brew install ffmpeg"));
+        assert!(error.contains("77"));
+        assert!(error.contains("超时"));
+        assert!(error.contains("synthetic.wmv"));
+        let error = select_ffmpeg(
+            &[],
+            &f.0.join("synthetic.wmv"),
+            FfmpegPurpose::Decode,
+            &cancel,
+            timeout,
+            total,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(error.contains("未找到可执行工具"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn ffmpeg_fallback_cancellation_and_total_deadline() {
+        use std::{
+            sync::atomic::{AtomicBool, Ordering},
+            time::{Duration, Instant},
+        };
+        let f = fixture("ffmpeg-cancel");
+        let slow = f.0.join("slow/ffmpeg");
+        let later = f.0.join("later/ffmpeg");
+        helper_script(&slow, "while :; do :; done");
+        helper_script(&later, "exit 0");
+        let candidates = vec![slow, later];
+        let cancel = AtomicBool::new(false);
+        std::thread::scope(|scope| {
+            scope.spawn(|| {
+                std::thread::sleep(Duration::from_millis(100));
+                cancel.store(true, Ordering::Relaxed);
+            });
+            let started = Instant::now();
+            let error = select_ffmpeg(
+                &candidates,
+                &f.0.join("synthetic.wmv"),
+                FfmpegPurpose::Decode,
+                &cancel,
+                Duration::from_secs(5),
+                Duration::from_secs(8),
+            )
+            .unwrap_err();
+            assert_eq!(error.kind(), io::ErrorKind::Interrupted);
+            assert!(started.elapsed() < Duration::from_secs(3));
+        });
+        cancel.store(false, Ordering::Relaxed);
+        let error = select_ffmpeg(
+            &candidates,
+            &f.0.join("synthetic.wmv"),
+            FfmpegPurpose::Decode,
+            &cancel,
+            Duration::from_secs(5),
+            Duration::from_millis(200),
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(error.contains("总时限"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    #[ignore = "requires a real FFmpeg on PATH; synthetic audio only"]
+    fn ffmpeg_fallback_real_synthetic_audio() {
+        use std::{process::Command, sync::atomic::AtomicBool, time::Duration};
+        let f = fixture("ffmpeg-real");
+        let ffmpeg = std::env::split_paths(&std::env::var_os("PATH").unwrap())
+            .map(|dir| dir.join("ffmpeg"))
+            .find(|path| path.is_file())
+            .expect("install FFmpeg to run this synthetic test");
+        let wav = f.0.join("silence.wav");
+        let movie = f.0.join("silence.wmv");
+        let broken = f.0.join("broken/ffmpeg");
+        helper_script(&broken, "exit 1");
+        // A short, generated PCM clip; no original files or game assets.
+        let size = 44100u32 * 2 / 2;
+        let mut nwa = vec![0u8; 44 + size as usize];
+        nwa[..2].copy_from_slice(&1u16.to_le_bytes());
+        nwa[2..4].copy_from_slice(&16u16.to_le_bytes());
+        nwa[4..8].copy_from_slice(&44100u32.to_le_bytes());
+        nwa[8..12].copy_from_slice(&(-1i32).to_le_bytes());
+        nwa[20..24].copy_from_slice(&size.to_le_bytes());
+        nwa[28..32].copy_from_slice(&(size / 2).to_le_bytes());
+        fs::write(&wav, decode_nwa(&nwa).unwrap()).unwrap();
+        assert!(
+            Command::new(&ffmpeg)
+                .args(["-nostdin", "-v", "error", "-i"])
+                .arg(&wav)
+                .args(["-c:a", "wmav2", "-f", "asf"])
+                .arg(&movie)
+                .status()
+                .unwrap()
+                .success()
+        );
+        let candidates = vec![broken, ffmpeg.clone()];
+        for purpose in [FfmpegPurpose::Decode, FfmpegPurpose::Import] {
+            let selected = select_ffmpeg(
+                &candidates,
+                &movie,
+                purpose,
+                &AtomicBool::new(false),
+                Duration::from_secs(5),
+                Duration::from_secs(10),
+            )
+            .unwrap();
+            assert_eq!(selected, ffmpeg);
+        }
+        fs::write(&movie, b"not an audio file").unwrap();
+        assert!(select_ffmpeg(
+            &candidates,
+            &movie,
+            FfmpegPurpose::Decode,
+            &AtomicBool::new(false),
+            Duration::from_secs(5),
+            Duration::from_secs(10),
+        )
+        .is_err());
     }
 
     #[test]

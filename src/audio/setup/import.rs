@@ -136,7 +136,11 @@ pub(super) fn copy_files(stage: &Staging, files: &[Input], cancel: &AtomicBool) 
     if let Some(movie) = files.iter().find(|f| f.movie) {
         interrupted(cancel)?;
         let out = folder.join(&movie.name);
-        let mut child = crate::audio::original::ffmpeg()
+        let mut child = crate::audio::original::ffmpeg(
+            &movie.path,
+            cancel,
+            crate::audio::original::FfmpegPurpose::Import,
+        )?
             .args(["-nostdin", "-v", "error", "-i"])
             .arg(&movie.path)
             .args([
