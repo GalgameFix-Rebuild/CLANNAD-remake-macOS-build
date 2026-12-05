@@ -295,19 +295,23 @@ pub(super) fn copy_files(stage: &Staging, files: &[Input], cancel: &AtomicBool) 
         let file = File::open(out)?;
         file.sync_all()?;
     }
-    let remaining: u64 = files
-        .iter()
-        .filter(|f| !f.movie)
-        .map(|f| f.stamp.bytes)
-        .sum();
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     {
+        let remaining: u64 = files
+            .iter()
+            .filter(|f| !f.movie)
+            .map(|f| f.stamp.bytes)
+            .sum();
         let space = rustix::fs::statvfs(&folder)?;
         if space.f_bavail.saturating_mul(space.f_frsize) < remaining {
+            #[cfg(target_os = "macos")]
+            let location = "用户数据";
+            #[cfg(target_os = "linux")]
+            let location = "remake";
             return Err(io::Error::new(
                 io::ErrorKind::StorageFull,
                 format!(
-                    "remake 所在磁盘空间不足，还需要 {} MiB。",
+                    "{location} 所在磁盘空间不足，还需要 {} MiB。",
                     remaining.div_ceil(1 << 20)
                 ),
             ));

@@ -2,8 +2,10 @@
 use super::{
     INDEX_FILE, OriginalAudio, check_movie_path, import,
     index::{Index, Stamp},
-    remember, remembered, sources,
+    sources,
 };
+#[cfg(any(not(target_os = "macos"), test))]
+use super::{remember, remembered};
 use std::{
     io,
     path::{Path, PathBuf},
@@ -22,13 +24,6 @@ pub(super) struct Plan {
     pub files: Vec<import::Input>,
     pub index: Index,
 }
-#[cfg(target_os = "macos")]
-fn request_current(config: &Path, source: &Path) -> bool {
-    remembered(config).is_ok_and(|saved| saved.is_some_and(|saved| {
-        saved.import_requested && saved.original_directory == source
-    }))
-}
-
 impl Plan {
     pub(super) fn copy(self, cancel: &AtomicBool, config: &Path) -> io::Result<sources::Sources> {
         let stage = import::Staging::new(&self.store)?;
@@ -61,10 +56,6 @@ impl Plan {
         // Another open game may already have selected a different source.
         // On macOS, do not replace an existing import when the request
         // record is missing or unreadable either.
-        #[cfg(target_os = "macos")]
-        if !request_current(config, &self.source) {
-            return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
-        }
         #[cfg(not(target_os = "macos"))]
         if let Ok(Some(saved)) = remembered(config)
             && (!saved.import_requested || saved.original_directory != self.source)
@@ -72,24 +63,35 @@ impl Plan {
             return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
         }
         #[cfg(target_os = "macos")]
+        let mut record_lock = None;
+        #[cfg(target_os = "macos")]
         stage.publish_checked(|| {
             import::interrupted(cancel)?;
-            if !request_current(config, &self.source) {
+            // The store is already locked. Acquire the independent record
+            // lock only after the potentially slow stage/parent syncs.
+            let record = super::record::RecordLock::acquire(config)?;
+            if !record.request_current(&self.source) {
                 return Err(io::Error::new(io::ErrorKind::Interrupted, "资源来源已更改"));
             }
-            import::interrupted(cancel)
+            import::interrupted(cancel)?;
+            record_lock = Some(record);
+            Ok(())
         })?;
         #[cfg(not(target_os = "macos"))]
         stage.publish()?;
         #[cfg(not(target_os = "macos"))]
         let provider = OriginalAudio::open(&live)?;
-        // macOS retains the import lock through this update; do not overwrite
-        // a newer source selection observed after publication.
         #[cfg(target_os = "macos")]
-        let should_remember = request_current(config, &self.source);
+        {
+            // The check, atomic directory exchange, and record write all
+            // share the same lock, excluding every application record writer.
+            let record = record_lock.expect("checked import acquired record lock");
+            if let Err(error) = record.remember(&live, false) {
+                eprintln!("后台资源导入完成，来源记录未能保存：{error}");
+            }
+        }
         #[cfg(not(target_os = "macos"))]
-        let should_remember = true;
-        if should_remember && let Err(error) = remember(config, &live, false) {
+        if let Err(error) = remember(config, &live, false) {
             eprintln!("后台资源导入完成，来源记录未能保存：{error}");
         }
         Ok(sources::Sources::verified(
@@ -136,6 +138,16 @@ impl BackgroundImport {
                     let _ = rustix::process::nice(10);
                     let source = plan.source.clone();
                     let result = plan.copy(&cancellation, &config);
+                    #[cfg(target_os = "macos")]
+                    if let Err(error) = &result
+                        && !matches!(
+                            error.kind(),
+                            io::ErrorKind::Interrupted | io::ErrorKind::WouldBlock
+                        )
+                    {
+                        let _ = super::record::clear_import_if_current(&config, &source);
+                    }
+                    #[cfg(not(target_os = "macos"))]
                     if let Err(e) = &result
                         && !matches!(
                             e.kind(),

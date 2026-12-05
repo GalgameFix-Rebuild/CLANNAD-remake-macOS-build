@@ -4,6 +4,8 @@ mod background;
 mod import;
 pub use background::BackgroundImport;
 mod index;
+mod record;
+pub use record::{Saved, remember, remembered};
 use super::{music, original::OriginalAudio, sources};
 use index::{Index, Stamp};
 use sha2::{Digest, Sha256};
@@ -529,29 +531,6 @@ pub fn check_headless(directory: Option<PathBuf>, force: bool) -> anyhow::Result
         }
     }
 }
-#[derive(serde::Serialize, serde::Deserialize)]
-pub struct Saved {
-    version: u32,
-    pub original_directory: PathBuf,
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub import_requested: bool,
-}
-pub fn remembered(path: &Path) -> Result<Option<Saved>, String> {
-    let saved: Option<Saved> = crate::settings::read_json(path).map_err(|e| e.to_string())?;
-    Ok(saved.filter(|s| s.version == 1))
-}
-pub fn remember(path: &Path, root: &Path, import_requested: bool) -> Result<(), String> {
-    index::write_atomic(
-        path,
-        &Saved {
-            version: 1,
-            original_directory: root.to_owned(),
-            import_requested,
-        },
-    )
-    .map_err(|e| e.to_string())
-}
-
 pub fn normalize_path(text: &str) -> Result<PathBuf, String> {
     let text = text.trim();
     let text = if text.len() >= 2
