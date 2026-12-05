@@ -1,4 +1,5 @@
 pub mod asset_data;
+pub mod resource_image;
 pub mod profile;
 pub mod captions;
 pub mod movies;
@@ -12,20 +13,7 @@ pub mod assets {
     /// Decode one payload when it is needed. For external files, enforce
     /// strict dimension limits and the decoder's allocation budget.
     pub fn decode_image(data: crate::asset_data::AssetData) -> anyhow::Result<image::DynamicImage> {
-        use crate::asset_data::AssetData;
-        let bytes = data.load()?;
-        if matches!(data, AssetData::External { .. }) {
-            let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes.as_ref()))
-                .with_guessed_format()?;
-            let mut limits = image::Limits::default();
-            limits.max_image_width = Some(8192);
-            limits.max_image_height = Some(8192);
-            limits.max_alloc = Some(256 * 1024 * 1024);
-            reader.limits(limits);
-            Ok(reader.decode()?)
-        } else {
-            Ok(image::load_from_memory(bytes.as_ref())?)
-        }
+        crate::resource_image::decode(data)
     }
 
     /// Baked lighting belongs to its setting; the script keeps its original sprite ID.

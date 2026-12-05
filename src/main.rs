@@ -37,6 +37,14 @@ enum WindowGrip {
 }
 
 impl WindowGrip {
+    // AppKit provides resize and move hit testing on a normal decorated window.
+    // winit's drag_resize_window() is unsupported on macOS.
+    #[cfg(target_os = "macos")]
+    fn at(_window: &Window, _position: PhysicalPosition<f64>) -> Self {
+        Self::Content
+    }
+
+    #[cfg(not(target_os = "macos"))]
     fn at(window: &Window, position: PhysicalPosition<f64>) -> Self {
         if window.fullscreen().is_some() {
             return Self::Content;
@@ -92,6 +100,8 @@ struct App {
     stage_started: Instant,
     smoke_position: String,
     error: Option<String>,
+    #[cfg(target_os = "macos")]
+    external_resource_error: bool,
     occluded: bool,
     font_ime: Option<[i32; 4]>,
     window_grip: WindowGrip,
@@ -306,7 +316,7 @@ impl ApplicationHandler for App {
         }
         let attributes = Window::default_attributes()
             .with_title("CLANNAD")
-            .with_decorations(false)
+            .with_decorations(cfg!(target_os = "macos"))
             .with_inner_size({
                 let (width, height) = settings::WINDOW_SIZES[self.ui.settings.window_size];
                 LogicalSize::new(width, height)
@@ -369,6 +379,12 @@ impl ApplicationHandler for App {
                 self.renderer = Some(renderer);
             }
             Err(error) => {
+                #[cfg(target_os = "macos")]
+                {
+                    self.external_resource_error = error.downcast_ref::<
+                        clannad_remake::resource_image::ExternalImageFailure
+                    >().is_some();
+                }
                 self.error = Some(format!("{error:#}"));
                 events.exit();
             }
@@ -617,6 +633,19 @@ impl ApplicationHandler for App {
                         Ok(true) => {}
                         Ok(false) => return,
                         Err(error) => {
+                            #[cfg(target_os = "macos")]
+                            {
+                                self.external_resource_error = error.downcast_ref::<
+                                    clannad_remake::resource_image::ExternalImageFailure
+                                >().is_some();
+                                // Match normal close autosave rules; inspection
+                                // does not replace the player's continue slot.
+                                if self.external_resource_error && !self.smoke
+                                    && self.ui.view != View::Title
+                                {
+                                    self.ui.autosave();
+                                }
+                            }
                             self.error = Some(format!("{error:#}"));
                             events.exit();
                             return;
@@ -815,6 +844,8 @@ fn main() -> Result<()> {
         stage_started: Instant::now(),
         smoke_position: String::new(),
         error: None,
+        #[cfg(target_os = "macos")]
+        external_resource_error: false,
         occluded: false,
         font_ime: None,
         window_grip: WindowGrip::Content,
@@ -838,6 +869,10 @@ fn main() -> Result<()> {
         let _ = std::fs::remove_dir_all(save_dir);
     }
     if let Some(error) = app.error {
+        #[cfg(target_os = "macos")]
+        if app.external_resource_error && !smoke {
+            macos_resources::report_runtime_failure(&error);
+        }
         anyhow::bail!(error)
     }
     Ok(())

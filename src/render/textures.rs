@@ -258,7 +258,7 @@ impl TextureCache {
                     index - clannad_remake::credits::texture_start(),
                 )?)
             } else if let Some(bytes) = self.bytes[index] {
-                Cow::Owned(decode_image(bytes)?.to_rgba8())
+                Cow::Owned(decode_image(bytes)?.into_rgba8())
             } else {
                 Cow::Owned(image::RgbaImage::from_pixel(
                     1,

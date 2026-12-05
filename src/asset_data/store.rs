@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 use std::{
+    collections::HashSet,
     fs::{self, File, Metadata},
     io::{self, Read},
     path::{Path, PathBuf},
@@ -153,9 +154,7 @@ impl Store {
         &self.root
     }
 
-    /// Recheck root, forbid symlinks at all descendant path components, and
-    /// require the canonical target to remain under the canonical root.
-    fn resolve(&self, descriptor: &Descriptor) -> Result<(PathBuf, Metadata), Error> {
+    fn verify_root(&self) -> Result<(), Error> {
         let root = &self.root;
         let actual_root = io_at(root, root.canonicalize())?;
         let root_meta = io_at(root, fs::symlink_metadata(root))?;
@@ -165,6 +164,14 @@ impl Store {
         {
             return Err(Error::Changed(root.clone()));
         }
+        Ok(())
+    }
+
+    /// Recheck root, forbid symlinks at all descendant path components, and
+    /// require the canonical target to remain under the canonical root.
+    fn resolve(&self, descriptor: &Descriptor) -> Result<(PathBuf, Metadata), Error> {
+        self.verify_root()?;
+        let root = &self.root;
         let mut path = root.clone();
         let mut components = descriptor.relative.split('/').peekable();
         while let Some(component) = components.next() {
@@ -215,10 +222,53 @@ impl Store {
         Ok((path, before))
     }
 
-    /// Validate a resource descriptor with filesystem metadata only. No file
-    /// body is opened or copied; read() still rechecks it when actually needed.
-    pub(super) fn validate(&self, descriptor: &Descriptor) -> Result<(), Error> {
-        self.resolve_checked(descriptor).map(|_| ())
+    /// Startup-only metadata pass. Cache verified parent-directory paths
+    /// within this pass, never file payloads or results across launches.
+    /// Each leaf is checked independently (including canonical containment),
+    /// and read() continues to recheck every component and file identity.
+    pub(super) fn validate_many<'a>(
+        &self, descriptors: impl IntoIterator<Item = &'a Descriptor>,
+    ) -> Result<(), Error> {
+        self.verify_root()?;
+        let mut directories = HashSet::<PathBuf>::new();
+        for descriptor in descriptors {
+            let path = self.root.join(&descriptor.relative);
+            if descriptor.length > self.max_bytes {
+                return Err(Error::TooLarge {
+                    path, length: descriptor.length, max: self.max_bytes,
+                });
+            }
+            let mut parent = self.root.clone();
+            let mut components = descriptor.relative.split('/').peekable();
+            while let Some(component) = components.next() {
+                parent.push(component);
+                if components.peek().is_none() {
+                    break;
+                }
+                if directories.insert(parent.clone()) {
+                    let metadata = io_at(&parent, fs::symlink_metadata(&parent))?;
+                    if metadata.file_type().is_symlink() {
+                        return Err(Error::Symlink(parent));
+                    }
+                    if !metadata.is_dir() {
+                        return Err(Error::NotDirectory(parent));
+                    }
+                }
+            }
+            let metadata = io_at(&path, fs::symlink_metadata(&path))?;
+            if metadata.file_type().is_symlink() {
+                return Err(Error::Symlink(path));
+            }
+            if !metadata.is_file() {
+                return Err(Error::NotRegular(path));
+            }
+            let canonical = io_at(&path, path.canonicalize())?;
+            if !canonical.starts_with(&self.root) {
+                return Err(Error::OutsideRoot(path));
+            }
+            self.check_length(&path, metadata.len(), descriptor.length)?;
+        }
+        self.verify_root()
     }
 
     /// Read exactly the declared length (plus a one-byte EOF probe), verify
@@ -338,6 +388,44 @@ mod tests {
         assert!(matches!(store.read(&Descriptor::new("small.bin", 2).unwrap()),
                          Err(Error::Length { expected: 2, actual: 3, .. })));
         assert!(store.read(&Descriptor::new("empty.bin", 0).unwrap()).unwrap().is_empty());
+    }
+
+    #[test]
+    fn batch_validation_checks_each_leaf_and_reads_still_recheck() {
+        let fixture = Fixture::new();
+        let shared = fixture.0.join("shared/nested");
+        fs::create_dir_all(&shared).unwrap();
+        let one = shared.join("one.bin");
+        let two = shared.join("two.bin");
+        fs::write(&one, b"a").unwrap();
+        fs::write(&two, b"bb").unwrap();
+        let store = Store::new(&fixture.0, 8).unwrap();
+        let descriptors = [
+            Descriptor::new("shared/nested/one.bin", 1).unwrap(),
+            Descriptor::new("shared/nested/two.bin", 2).unwrap(),
+        ];
+        store.validate_many(&descriptors).unwrap();
+        fs::write(&two, b"wrong").unwrap();
+        assert!(matches!(store.validate_many(&descriptors), Err(Error::Length { .. })));
+        assert!(matches!(store.read(&descriptors[1]), Err(Error::Length { .. })));
+        fs::remove_file(&one).unwrap();
+        assert!(store.validate_many(&descriptors).is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn batch_validation_rejects_symlinks() {
+        use std::os::unix::fs::symlink;
+        let fixture = Fixture::new();
+        fs::create_dir(fixture.0.join("actual")).unwrap();
+        fs::write(fixture.0.join("actual/leaf"), b"x").unwrap();
+        symlink(fixture.0.join("actual"), fixture.0.join("alias")).unwrap();
+        symlink(fixture.0.join("actual/leaf"), fixture.0.join("alias-leaf")).unwrap();
+        let store = Store::new(&fixture.0, 8).unwrap();
+        for path in ["alias/leaf", "alias-leaf"] {
+            let descriptor = Descriptor::new(path, 1).unwrap();
+            assert!(matches!(store.validate_many([&descriptor]), Err(Error::Symlink(_))));
+        }
     }
 
     #[test]

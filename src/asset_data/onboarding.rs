@@ -69,12 +69,11 @@ pub struct ValidatedRoot(Store);
 impl ValidatedRoot {
     pub fn check(root: impl AsRef<Path>, data: impl IntoIterator<Item = AssetData>) -> io::Result<Self> {
         let store = Store::new(root, MAX_RESOURCE_BYTES).map_err(io::Error::other)?;
-        for descriptor in data {
-            if let AssetData::External { relative, length } = descriptor {
-                let descriptor = Descriptor::new(relative, length).map_err(io::Error::other)?;
-                store.validate(&descriptor).map_err(io::Error::other)?;
-            }
-        }
+        let descriptors = data.into_iter().filter_map(|data| match data {
+            AssetData::External { relative, length } => Some(Descriptor::new(relative, length)),
+            AssetData::Embedded(_) => None,
+        }).collect::<Result<Vec<_>, _>>().map_err(io::Error::other)?;
+        store.validate_many(&descriptors).map_err(io::Error::other)?;
         Ok(Self(store))
     }
 
@@ -151,6 +150,51 @@ pub fn write_record(path: &Path, root: &ValidatedRoot) -> io::Result<()> {
     written
 }
 
+// A failure marker is separate from the remembered root. Never delete the
+// user's saved path: next startup can preselect it in the folder picker.
+fn marker_path(record: &Path) -> PathBuf {
+    record.with_file_name("resource-root-reselect")
+}
+
+pub fn reselect_required(record: &Path) -> io::Result<bool> {
+    match fs::symlink_metadata(marker_path(record)) {
+        Ok(meta) if meta.is_file() => Ok(true),
+        Ok(_) => Err(invalid("invalid resource reselect marker")),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error),
+    }
+}
+
+pub fn mark_reselect(record: &Path) -> io::Result<()> {
+    let path = marker_path(record);
+    fs::create_dir_all(path.parent().ok_or_else(|| invalid("invalid resource recovery path"))?)?;
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    match options.open(&path) {
+        Ok(file) => file.sync_all(),
+        Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
+            if reselect_required(record)? { Ok(()) } else { Err(error) }
+        }
+        Err(error) => Err(error),
+    }
+}
+
+pub fn clear_reselect(record: &Path) -> io::Result<()> {
+    if !reselect_required(record)? {
+        return Ok(());
+    }
+    match fs::remove_file(marker_path(record)) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -209,6 +253,35 @@ mod tests {
         fs::create_dir_all(contents).unwrap();
         symlink(&outside, contents.join("Resources")).unwrap();
         assert!(bundle_resources(&exe).is_err());
+    }
+
+    #[test]
+    fn reselect_marker_preserves_remembered_root_and_is_idempotent() {
+        let fixture = Fixture::new();
+        let record = fixture.0.join("data/resource-root.json");
+        assert!(!reselect_required(&record).unwrap());
+        mark_reselect(&record).unwrap();
+        fs::write(&record, b"synthetic previous root record").unwrap();
+        mark_reselect(&record).unwrap();
+        assert!(reselect_required(&record).unwrap());
+        clear_reselect(&record).unwrap();
+        clear_reselect(&record).unwrap();
+        assert!(!reselect_required(&record).unwrap());
+        assert_eq!(fs::read(&record).unwrap(), b"synthetic previous root record");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn recovery_marker_rejects_symlink_without_removing_target() {
+        use std::os::unix::fs::symlink;
+        let fixture = Fixture::new();
+        let record = fixture.0.join("resource-root.json");
+        let target = fixture.0.join("other");
+        fs::write(&target, b"untouched").unwrap();
+        symlink(&target, marker_path(&record)).unwrap();
+        assert!(mark_reselect(&record).is_err());
+        assert!(clear_reselect(&record).is_err());
+        assert_eq!(fs::read(&target).unwrap(), b"untouched");
     }
 
     #[test]

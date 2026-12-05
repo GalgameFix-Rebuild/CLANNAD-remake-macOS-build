@@ -25,6 +25,30 @@ fn notice(title: &str, message: &str, retry: bool) -> Result<bool> {
     Ok(!retry || answer == MessageDialogResult::Ok)
 }
 
+fn record_path() -> Result<PathBuf> {
+    clannad_remake::persistence::save_directory()
+        .map(|path| path.with_file_name("resource-root.json"))
+}
+
+/// Persist a request for the next normal launch to show the native picker.
+/// Keep the old path record for the picker's initial location.
+pub fn report_runtime_failure(error: &str) {
+    let saved = record_path().and_then(|record|
+        onboarding::mark_reselect(&record).context("无法记录资源目录恢复请求"));
+    if let Err(ref failure) = saved {
+        eprintln!("资源恢复请求：{failure:#}");
+    }
+    let guidance = if saved.is_ok() {
+        "请检查本地资源目录或外置卷，下次启动时重新选择。"
+    } else {
+        "请检查本地资源目录或外置卷。若下次仍无法进入，请从终端使用 --reselect-resource-root。"
+    };
+    let message = format!("{error}\n{guidance}\n已尝试按正常退出规则保存可继续的进度。");
+    if let Err(dialog_error) = notice("本地资源加载失败", &message, false) {
+        eprintln!("无法显示资源加载失败提示：{dialog_error:#}");
+    }
+}
+
 /// Returns false when the user cancels, allowing main() to exit cleanly before
 /// loading the application. Explicit paths never silently fall back to a dialog.
 pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
@@ -42,26 +66,41 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
         "--smoke-test requires --resource-root or CLANNAD_RESOURCE_ROOT"
     );
 
+    let record = record_path();
     let mut previous_error = None;
-    match std::env::current_exe().and_then(|exe| onboarding::bundle_resources(&exe)) {
-        Ok(Some(path)) => match validate(&path) {
-            Ok(root) => {
-                root.activate()?;
-                return Ok(true);
+    let mut force_picker = arguments.iter().any(|arg| arg == "--reselect-resource-root");
+    if let Ok(record) = &record {
+        match onboarding::reselect_required(record) {
+            Ok(required) => force_picker |= required,
+            Err(error) => {
+                force_picker = true;
+                previous_error = Some(error.to_string());
             }
-            Err(error) => previous_error = Some(format!("{error:#}")),
-        },
-        Ok(None) => {}
-        Err(error) => previous_error = Some(error.to_string()),
+        }
+    }
+    if force_picker && previous_error.is_none() {
+        previous_error = Some("需要重新选择本地资源目录。".to_owned());
+    }
+    if !force_picker {
+        match std::env::current_exe().and_then(|exe| onboarding::bundle_resources(&exe)) {
+            Ok(Some(path)) => match validate(&path) {
+                Ok(root) => {
+                    root.activate()?;
+                    return Ok(true);
+                }
+                Err(error) => previous_error = Some(format!("{error:#}")),
+            },
+            Ok(None) => {}
+            Err(error) => previous_error = Some(error.to_string()),
+        }
     }
 
     // A selected path is recorded outside the application bundle, separately
     // from save games, and always checked again on the next launch.
-    let record = clannad_remake::persistence::save_directory()
-        .map(|path| path.with_file_name("resource-root.json"));
     let mut initial: Option<PathBuf> = None;
     if let Ok(record) = &record {
         match onboarding::read_record(record) {
+            Ok(Some(path)) if force_picker => initial = Some(path),
             Ok(Some(path)) => match validate(&path) {
                 Ok(root) => {
                     root.activate()?;
@@ -104,7 +143,8 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
             Ok(root) => {
                 let saved = match &record {
                     Ok(record) => onboarding::write_record(record, &root)
-                        .context("无法记住资源目录"),
+                        .and_then(|()| onboarding::clear_reselect(record))
+                        .context("无法记住资源目录或清除恢复请求"),
                     Err(error) => Err(anyhow::anyhow!("{error:#}")),
                 };
                 if let Err(error) = saved {
