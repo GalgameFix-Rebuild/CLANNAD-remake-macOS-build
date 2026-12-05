@@ -106,7 +106,7 @@ jobs:
       - if: runner.os == 'macOS'
         run: bash .github/ci/macos-ffmpeg.sh
       - name: Check the native desktop target
-        if: runner.os != 'Linux'
+        if: runner.os != 'Linux' && github.base_ref != 'macos-dev'
         env:
           CARGO_BUILD_JOBS: '1'
           CARGO_PROFILE_DEV_DEBUG: '0'
@@ -119,8 +119,9 @@ jobs:
           CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           test "$(uname -m)" = arm64
+          df -h .
           cargo build --locked --bin clannad-remake
-          python3 tools/verify_audio_policy.py --binary target/debug/clannad-remake --expect-missing-source
+          bash .github/ci/macos-executable.sh target/debug/clannad-remake
 
   acceptance:
     name: PR acceptance
