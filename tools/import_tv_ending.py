@@ -45,6 +45,38 @@ def soundtrack(stage):
            "-ac", 2, "-ar", 48000, "-c:a", "libvorbis", "-q:a", 6, stage / "soundtrack.ogg")
 
 
+def pack_staged_frames(frames, stage, bank_limit=24 * 1024 * 1024):
+    """Consume generated temporary frames; retain only the current bank.
+
+    Only files created in the private staging directory are accepted. The
+    input order, duplicate markers and bank format are unchanged.
+    """
+    if any(frame.parent != stage or frame.is_symlink() or not frame.is_file()
+           for frame in frames):
+        raise ValueError("frame is not a regular file in private staging")
+    sizes = bytearray()
+    banks = []
+    previous = None
+    bank = bytearray()
+    for frame in frames:
+        data = frame.read_bytes()
+        frame.unlink()
+        if data == previous:
+            sizes.extend(struct.pack("<I", 0))
+            continue
+        if len(bank) + len(data) > bank_limit:
+            banks.append(stage / f"frames-{len(banks):02}.mjpg")
+            banks[-1].write_bytes(bank)
+            bank.clear()
+        bank.extend(data)
+        sizes.extend(struct.pack("<I", len(data)))
+        previous = data
+    banks.append(stage / f"frames-{len(banks):02}.mjpg")
+    banks[-1].write_bytes(bank)
+    (stage / "sizes.le32").write_bytes(sizes)
+    return banks
+
+
 def main():
     dest = Path(sys.argv[1])
     dest.mkdir(parents=True, exist_ok=True)
@@ -72,25 +104,7 @@ def main():
         if abs(len(frames) - DURATION * FPS_NUM / FPS_DEN) > 1:
             raise ValueError(f"Unexpected frame count: {len(frames)}")
         soundtrack(stage)
-        sizes = bytearray()
-        banks = []
-        previous = None
-        bank = bytearray()
-        for frame in frames:
-            data = frame.read_bytes()
-            if data == previous:
-                sizes.extend(struct.pack("<I", 0))
-                continue
-            if len(bank) + len(data) > 24 * 1024 * 1024:
-                banks.append(stage / f"frames-{len(banks):02}.mjpg")
-                banks[-1].write_bytes(bank)
-                bank.clear()
-            bank.extend(data)
-            sizes.extend(struct.pack("<I", len(data)))
-            previous = data
-        banks.append(stage / f"frames-{len(banks):02}.mjpg")
-        banks[-1].write_bytes(bank)
-        (stage / "sizes.le32").write_bytes(sizes)
+        banks = pack_staged_frames(frames, stage)
         files = [*banks, stage / "soundtrack.ogg", stage / "sizes.le32"]
         record = {"hash": signature.hexdigest(), "files": {p.name: p.stat().st_size for p in files}}
         for path in files:
