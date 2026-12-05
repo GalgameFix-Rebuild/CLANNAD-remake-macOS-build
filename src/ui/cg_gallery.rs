@@ -155,9 +155,15 @@ impl State {
                 && q.shape == 0.
                 && q.tint[3] >= 1.
                 && q.bottom_tint[3] >= 1.
-                && q.rect[0] <= 0.
+                && q.original.is_none()
+                && q.rect[0] <= if f.original_pack.is_some() { 160. } else { 0. }
                 && q.rect[1] <= 0.
-                && q.rect[0] + q.rect[2] >= 1280.
+                && q.rect[0] + q.rect[2]
+                    >= if f.original_pack.is_some() {
+                        1120.
+                    } else {
+                        1280.
+                    }
                 && q.rect[1] + q.rect[3] >= 720.
             {
                 break;

@@ -1,11 +1,14 @@
 //! Upload only artwork used by the current frame; keep a small GPU cache.
-use super::{PresentedArtwork, Quad, hd_art};
+use super::{
+    PresentedArtwork, Quad, hd_art,
+    original_art::{Key, Pack},
+};
 use anyhow::{Result, ensure};
 use image::RgbaImage;
 use std::{
     borrow::Cow,
     collections::{HashMap, HashSet},
-    sync::mpsc,
+    sync::{Arc, mpsc},
 };
 use wgpu::util::DeviceExt;
 mod thumbnails;
@@ -75,7 +78,7 @@ impl HdCache {
     }
 
     fn key(&self, quad: &Quad) -> Option<HdKey> {
-        if self.edge == 0 || quad.standard_art || quad.thumbnail {
+        if self.edge == 0 || quad.original.is_some() || quad.standard_art || quad.thumbnail {
             return None;
         }
         Some(HdKey {
@@ -105,6 +108,8 @@ impl HdCache {
 }
 
 pub(super) struct TextureCache {
+    original_pack: Option<Arc<Pack>>,
+    originals: HashMap<Key, (wgpu::BindGroup, usize, u64)>,
     layout: wgpu::BindGroupLayout,
     sampler: wgpu::Sampler,
     bytes: Vec<Option<&'static [u8]>>,
@@ -130,6 +135,8 @@ impl TextureCache {
             bytes,
             hd: hd_art::installed().and_then(|pack| HdCache::new(pack, &sources)),
             artwork_paths: sources,
+            original_pack: None,
+            originals: HashMap::new(),
             groups: (0..count).map(|_| None).collect(),
             last_used: vec![0; count],
             frame: 0,
@@ -141,10 +148,12 @@ impl TextureCache {
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         quads: &[Quad],
+        original_pack: Option<&Arc<Pack>>,
         hd_enabled: bool,
         scale: f32,
     ) -> Result<()> {
         self.frame += 1;
+        self.prepare_originals(device, queue, quads, original_pack);
         self.thumbnails.prepare(device, queue, &self.layout, &self.sampler, quads, &self.bytes, self.frame);
         if let Some(hd) = &mut self.hd {
             // Choose a sampling size for the current viewport. Decode one source
@@ -217,7 +226,13 @@ impl TextureCache {
         }
         let used: HashSet<_> = quads
             .iter()
-            .filter(|quad| !quad.thumbnail && self.hd_texture(quad).is_none())
+            .filter(|quad| {
+                !quad.thumbnail
+                    && self.hd_texture(quad).is_none()
+                    && quad
+                        .original
+                        .is_none_or(|k| !self.originals.contains_key(&k))
+            })
             .map(|quad| quad.texture)
             .collect();
         for &index in &used {
@@ -272,6 +287,63 @@ impl TextureCache {
         }
         Ok(())
     }
+    fn prepare_originals(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        quads: &[Quad],
+        original_pack: Option<&Arc<Pack>>,
+    ) {
+        if let Some(pack) = original_pack {
+            if self
+                .original_pack
+                .as_ref()
+                .is_none_or(|old| !Arc::ptr_eq(old, pack))
+            {
+                self.originals.clear();
+                self.original_pack = Some(pack.clone());
+            }
+            let active: HashSet<_> = quads.iter().filter_map(|q| q.original).collect();
+            for &key in &active {
+                if let Some((_, _, used)) = self.originals.get_mut(&key) {
+                    *used = self.frame;
+                    continue;
+                }
+                match pack.decode(key) {
+                    Ok(image) => {
+                        let group = upload(device, queue, &self.layout, &self.sampler, &image);
+                        self.originals
+                            .insert(key, (group, image.as_raw().len(), self.frame));
+                    }
+                    Err(error) => {
+                        pack.failure
+                            .lock()
+                            .unwrap()
+                            .get_or_insert_with(|| format!("{error:#}"));
+                    }
+                }
+            }
+            let mut bytes: usize = self.originals.values().map(|v| v.1).sum();
+            if bytes > 64 << 20 {
+                let mut old: Vec<_> = self
+                    .originals
+                    .iter()
+                    .filter(|(k, _)| !active.contains(k))
+                    .map(|(&k, v)| (k, v.2))
+                    .collect();
+                old.sort_by_key(|item| item.1);
+                for (key, _) in old {
+                    bytes -= self.originals.remove(&key).unwrap().1;
+                    if bytes <= 64 << 20 {
+                        break;
+                    }
+                }
+            }
+        } else {
+            self.original_pack = None;
+            self.originals.clear();
+        }
+    }
     fn hd_texture(&self, quad: &Quad) -> Option<&HdTexture> {
         let hd = self.hd.as_ref()?;
         hd.textures.get(&hd.key(quad)?)
@@ -282,15 +354,25 @@ impl TextureCache {
             && (!quad.thumbnail || self.thumbnails.ready(quad.texture))
             && let Some(&Some(path)) = self.artwork_paths.get(quad.texture)
         {
-            let variant = match hd {
-                Some(texture) if texture.scale == 4 => "4x",
-                Some(_) => "1x-pack",
-                None => "standard",
+            let variant = if quad
+                .original
+                .is_some_and(|k| self.originals.contains_key(&k))
+            {
+                "original"
+            } else {
+                match hd {
+                    Some(texture) if texture.scale == 4 => "4x",
+                    Some(_) => "1x-pack",
+                    None => "standard",
+                }
             };
             let artwork = PresentedArtwork { path, variant };
             if !presented.contains(&artwork) {
                 presented.push(artwork);
             }
+        }
+        if let Some((group, _, _)) = quad.original.and_then(|k| self.originals.get(&k)) {
+            return group;
         }
         if quad.thumbnail {
             return self.thumbnails.get(quad.texture);

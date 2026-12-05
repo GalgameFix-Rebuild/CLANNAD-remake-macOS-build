@@ -63,13 +63,14 @@ pub(super) fn draw(
             if let Some(art) = clannad_remake::assets::portrait_art(id, resource) {
                 let placement =
                     composition.and_then(|c| c.portraits.iter().find(|p| p.resource == *id));
-                let mut rect = art.sprite_rect;
-                rect[0] += placement.map_or(0., |p| p.x as f32);
-                f.image(
-                    rect,
+                f.story_image(
+                    id,
                     art.texture,
+                    art.sprite_rect,
                     alpha * placement.map_or(1., |p| p.alpha as f32 / 255.),
+                    id.starts_with("CG"),
                 );
+                f.quads.last_mut().unwrap().rect[0] += placement.map_or(0., |p| p.x as f32);
             } else if ["KURO", "SIRO", "AKA"].contains(&id.as_str()) {
                 let placement=composition.and_then(|c|c.portraits.iter().find(|p|p.resource==*id));
                 let start=f.quads.len();
@@ -96,7 +97,13 @@ pub(super) fn draw(
             }
             if let Some(art) = clannad_remake::assets::portrait_art(&change.resource, resource) {
                 changed_start = Some((f.quads.len(), change.resource.as_str()));
-                f.image(art.sprite_rect, art.texture, alpha * t);
+                f.story_image(
+                    &change.resource,
+                    art.texture,
+                    art.sprite_rect,
+                    alpha * t,
+                    change.resource.starts_with("CG"),
+                );
             }
         }
     }
@@ -227,7 +234,9 @@ pub(super) fn draw(
             }
         }
     }
-    if let Some(cover) = album {
+    if let Some(cover) = album
+        && f.original_pack.is_none()
+    {
         draw_album_title(f, resource, cover, alpha);
     }
 }
@@ -301,7 +310,8 @@ pub(super) fn overlays(
             f.rect([0., 0., 1280., 720.], [1., 1., 1., (now.saturating_sub(start) as f32 / duration.max(1) as f32).min(1.)]);
         }
     }
-    super::true_credits::draw(f,effects,now);
+    super::true_credits::draw(f, effects, now);
+    let start_layers = (f.quads.len(), f.text.len());
     if let Some(start) = effects.route_credits {
         let elapsed = now.saturating_sub(start);
         let white = (elapsed as f32 / 20000.).min(1.);
@@ -315,7 +325,12 @@ pub(super) fn overlays(
         let (y, fade) = roll.scroll(elapsed);
         for (i, sheet) in roll.sheets.iter().enumerate() {
             if let Some(art) = clannad_remake::assets::art(sheet) {
-                f.image([160., y + i as f32 * 1500., 960., 1500.], art.texture, 1.);
+                let (x, w) = if f.original_pack.is_some() {
+                    (0., 1280.)
+                } else {
+                    (160., 960.)
+                };
+                f.image([x, y + i as f32 * 1500., w, 1500.], art.texture, 1.);
             }
         }
         f.rect([0., 0., 1280., 720.], [1., 1., 1., fade]);
@@ -516,9 +531,8 @@ pub(super) fn overlays(
         }
     }
     if let Some(art) = combo.slide.as_deref().and_then(clannad_remake::assets::art) {
-        let mut rect = art.sprite_rect;
-        rect[0] += 650. * (1. - (t / 600.).min(1.));
-        f.image(rect, art.texture, 1.);
+        f.story_image(art.resource, art.texture, art.sprite_rect, 1., true);
+        f.quads.last_mut().unwrap().rect[0] += 650. * (1. - (t / 600.).min(1.));
     }
     if let Some((started, duration, reverse)) = effects.additive_white {
         let alpha = (now.saturating_sub(started) as f32 / duration.max(1) as f32).min(1.);
@@ -659,6 +673,9 @@ pub(super) fn overlays(
         };
         f.text.last_mut().unwrap().style.outline = Some(([24, 36, 52, alpha], 1.2));
     }
+    if f.quads.len() != start_layers.0 || f.text.len() != start_layers.1 {
+        f.pillarbox_stage(start_layers);
+    }
 }
 
 /// Source seen9999 #Z02: native widescreen layout of the original result roll.
@@ -778,9 +795,8 @@ fn draw_baseball_credits(f: &mut Frame, elapsed: u64, japanese: bool) {
     let phase = scroll_time.saturating_sub(index as u64 * 11000).min(11000) as f32;
     let opacity = (phase / 1500.).min((11000. - phase) / 1200.).clamp(0., 1.);
     if let Some(art) = clannad_remake::assets::art(resource) {
-        let mut rect = art.sprite_rect;
-        rect[0] -= 280. + 180. * (1. - (phase / 3500.).clamp(0., 1.));
-        f.image(rect, art.texture, opacity);
+        f.story_image(resource, art.texture, art.sprite_rect, opacity, true);
+        f.quads.last_mut().unwrap().rect[0] -= 280. + 180. * (1. - (phase / 3500.).clamp(0., 1.));
     }
     f.rect([610., 78., 630., 185.], [0.02, 0.18, 0.14, 0.93]);
     let score_rows = [

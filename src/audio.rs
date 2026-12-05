@@ -1,7 +1,14 @@
 use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
-use std::io::Cursor;
+use anyhow::Context;
+use std::{borrow::Cow, io::Cursor};
+pub(crate) mod original;
+mod decoder;
 mod music;
+use decoder::decode_audio;
 mod settings;
+pub(crate) mod setup;
+mod sources;
+pub(crate) use sources::take_failure as take_source_failure;
 use music::MusicSource;
 use clannad_remake::movies::TV_ENDING;
 pub use settings::{
@@ -131,9 +138,9 @@ impl Audio {
         };
         if let Some(device) = &result.device {
             let player = Player::connect_new(device.mixer());
-            if let Ok(audio) = Decoder::try_from(Cursor::new(
-                effect_bytes("SIZEN").expect("canonical nature waveform"),
-            )) {
+            if let Ok(audio) = decode_audio(effect_data("SIZEN").unwrap_or_default())
+                .inspect_err(|e| sources::failed("effect", "SIZEN", e))
+            {
                 player.append(audio.repeat_infinite());
                 player.set_volume(0.035 * result.settings.bus_gain(AudioBus::Effects, true));
                 player.pause();
@@ -160,8 +167,10 @@ impl Audio {
             }
         });
         let player = self.device.as_ref().and_then(|device| {
-            let bytes = effect_bytes(resource)?;
-            let decoded = Decoder::try_from(Cursor::new(bytes)).ok()?;
+            let bytes = effect_data(resource)?;
+            let decoded = decode_audio(bytes)
+                .inspect_err(|e| sources::failed("effect", resource, e))
+                .ok()?;
             let player = Player::connect_new(device.mixer());
             player.set_volume(self.settings.bus_gain(AudioBus::Effects, self.focused));
             player.append(decoded);
@@ -214,7 +223,9 @@ impl Audio {
             }
             if !self.ambient.iter().any(|track| track.channel == channel) {
                 let player = self.device.as_ref().and_then(|device| {
-                    let source = Decoder::try_from(Cursor::new(effect_bytes(resource)?)).ok()?;
+                    let source = decode_audio(effect_data(resource)?)
+                        .inspect_err(|e| sources::failed("effect", resource, e))
+                        .ok()?;
                     let duration_ms = source
                         .total_duration()
                         .map(|d| d.as_millis() as u64)
@@ -262,37 +273,37 @@ impl Audio {
             old.stop();
         }
         let Some(device) = &self.device else { return };
-        match Decoder::try_from(Cursor::new(
-            include_bytes!("../assets/audio/title-select.wav").as_slice(),
-        )) {
+        let Some(bytes) = effect_data("TRET") else { return };
+        match decode_audio(bytes) {
             Ok(source) => {
                 let player = Player::connect_new(device.mixer());
                 player.set_volume(self.settings.bus_gain(AudioBus::System, self.focused));
                 player.append(source);
                 self.title_select = Some(player);
             }
-            Err(error) => eprintln!("Title selection sound decode failed: {error}"),
+            Err(error) => {
+                eprintln!("Title selection sound decode failed: {error}");
+                sources::failed("effect", "TRET", &error);
+            }
         }
     }
     pub fn play_choice_hover(&mut self) {
-        self.play_hover(
-            include_bytes!("../assets/audio/choice-hover.wav"),
-            "assets/audio/choice-hover.wav",
-        );
+        if let Some(bytes) = effect_data("S00") {
+            self.play_hover(bytes, "assets/audio/choice-hover.wav");
+        }
     }
     pub fn play_menu_hover(&mut self) {
-        self.play_hover(
-            include_bytes!("../assets/audio/menu-hover.wav"),
-            "assets/audio/menu-hover.wav",
-        );
+        if let Some(bytes) = generated_sound_data() {
+            self.play_hover(bytes, "assets/audio/menu-hover.wav");
+        }
     }
-    fn play_hover(&mut self, bytes: &'static [u8], asset: &'static str) {
+    fn play_hover(&mut self, bytes: impl AsRef<[u8]> + Send + Sync + 'static, asset: &'static str) {
         self.hover_asset = asset;
         if let Some(old) = self.choice_hover.take() {
             old.stop();
         }
         let Some(device) = &self.device else { return };
-        match Decoder::try_from(Cursor::new(bytes)) {
+        match decode_audio(bytes) {
             Ok(source) => {
                 let player = Player::connect_new(device.mixer());
                 player.set_volume(self.choice_hover_gain());
@@ -330,8 +341,9 @@ impl Audio {
         if theme == TV_ENDING {
             // Movie sound is a single seekable stream, including dialogue and music.
             let bytes = music_bytes(theme);
+            let byte_len = bytes.len() as u64;
             let source = Decoder::builder().with_data(Cursor::new(bytes))
-                .with_byte_len(bytes.len() as u64).with_seekable(true).build();
+                .with_byte_len(byte_len).with_seekable(true).build();
             match source {
                 Ok(source) => {
                     let player = Player::connect_new(device.mixer());
@@ -365,7 +377,10 @@ impl Audio {
                 player.append(source);
                 self.music = Some(player);
             }
-            Err(error) => eprintln!("Music decode failed: {error}"),
+            Err(error) => {
+                eprintln!("Music decode failed: {error}");
+                sources::failed("music", theme, &error);
+            }
         }
     }
     pub fn enter_album(&mut self) {
@@ -389,9 +404,10 @@ impl Audio {
             .as_ref()
             .ok_or_else(|| anyhow::anyhow!("音频设备不可用"))?;
         let bytes = music_bytes(theme);
+        let byte_len = bytes.len() as u64;
         let source = Decoder::builder()
             .with_data(Cursor::new(bytes))
-            .with_byte_len(bytes.len() as u64)
+            .with_byte_len(byte_len)
             .with_seekable(true)
             .build()?;
         let player = Player::connect_new(device.mixer());
@@ -438,30 +454,33 @@ impl Audio {
         if let Some(old) = self.voice.take() {
             old.stop()
         }
-        let Some(bytes) = id.and_then(voice_bytes) else {
+        let Some(bytes) = id.and_then(voice_data) else {
             return;
         };
         self.voice_id = id.map(str::to_owned);
         let Some(device) = &self.device else { return };
-        match Decoder::try_from(Cursor::new(bytes)) {
+        match decode_audio(bytes) {
             Ok(audio) => {
                 let player = Player::connect_new(device.mixer());
                 player.append(audio);
                 player.set_volume(self.voice_output_gain());
                 self.voice = Some(player);
             }
-            Err(error) => eprintln!("Voice decode failed: clip={id:?} error={error}"),
+            Err(error) => {
+                eprintln!("Voice decode failed: clip={id:?} error={error}");
+                sources::failed("voice", id.unwrap_or("unknown"), &error);
+            }
         }
     }
 
     /// Spoken ending captions have their own saved clock, independent of the last dialogue.
     pub fn play_caption_voice_at(&mut self, id: &str, position_ms: u64) {
         self.play_voice(None);
-        let Some(bytes)=voice_bytes(id) else { return; };
+        let Some(bytes)=voice_data(id) else { return; };
         self.voice_id=Some(id.to_owned());
         self.voice_offset_ms=position_ms as u128;
         let Some(device)=&self.device else { return; };
-        let Ok(mut audio)=Decoder::try_from(Cursor::new(bytes)) else { return; };
+        let Ok(mut audio)=decode_audio(bytes).inspect_err(|e| sources::failed("voice", id, e)) else { return; };
         let player=Player::connect_new(device.mixer());
         if audio.total_duration().is_none_or(|duration| position_ms < duration.as_millis() as u64) {
             if let Err(error)=audio.try_seek(std::time::Duration::from_millis(position_ms)) {eprintln!("Caption voice seek failed: clip={id} error={error}");return;}
@@ -480,18 +499,21 @@ impl Audio {
     }
 
     pub fn preview_clip(&mut self, id: &str) {
-        let Some(bytes) = voice_bytes(id) else { return };
+        let Some(bytes) = voice_data(id) else { return };
         self.stop_preview();
         self.preview_id = Some(id.into());
         let Some(device) = &self.device else { return };
-        match Decoder::try_from(Cursor::new(bytes)) {
+        match decode_audio(bytes) {
             Ok(source) => {
                 let player = Player::connect_new(device.mixer());
                 player.set_volume(self.preview_output_gain());
                 player.append(source);
                 self.preview = Some(player);
             }
-            Err(error) => eprintln!("Voice preview decode failed: clip={id} error={error}"),
+            Err(error) => {
+                eprintln!("Voice preview decode failed: clip={id} error={error}");
+                sources::failed("voice", id, &error);
+            }
         }
     }
 
@@ -526,7 +548,7 @@ impl Audio {
         }
         if matches!(mode, PreviewMix::Music | PreviewMix::Both) {
             if let Some(device) = &self.device {
-                if let Ok(source) = Decoder::try_from(Cursor::new(music_bytes("nagisa"))) {
+                if let Ok(source) = decode_audio(music_bytes("nagisa")) {
                     let player = Player::connect_new(device.mixer());
                     player.set_volume(self.preview_music_gain());
                     player.append(source.take_duration(std::time::Duration::from_secs(20)));
@@ -673,6 +695,21 @@ impl Audio {
                 self.choice_hover.as_ref(),
                 self.choice_hover_gain(),
             ));
+        }
+        for entry in &mut result {
+            let kind = match entry.channel {
+                "voice" | "preview" => Some("voice"),
+                "bgm" | "album" if entry.id == TV_ENDING => Some("anime"),
+                "bgm" | "album" | "preview_music" => Some("music"),
+                "ambience" => Some("effect"),
+                "sfx" if matches!(entry.id, "TRET" | "S00") => Some("effect"),
+                "sfx" if entry.id == "MENU_HOVER" => Some("generated"),
+                channel if channel.starts_with("pcm") || channel.starts_with("ambient") => Some("effect"),
+                _ => None,
+            };
+            if let Some(location) = kind.and_then(|kind| sources::current().selected(kind, entry.id)) {
+                entry.asset = location;
+            }
         }
         result
     }
@@ -905,35 +942,198 @@ impl Audio {
     }
 }
 
-fn music_bytes(theme: &str) -> &'static [u8] {
-    match theme {
-        "fantasy" => include_bytes!("../assets/audio/fantasy.ogg"),
-        "town" => include_bytes!("../assets/audio/town.ogg"),
-        "title" => include_bytes!("../assets/audio/title.ogg"),
-        "nagisa" => include_bytes!("../assets/audio/nagisa.ogg"),
-        "BGM08A" => include_bytes!("../assets/audio/BGM08A.ogg"),
-        "BGM08C" => include_bytes!("../assets/audio/BGM08C.ogg"),
-        "BGM10" => include_bytes!("../assets/audio/BGM10.ogg"),
-        "BGM10B" => include_bytes!("../assets/audio/BGM10B.ogg"),
-        "BGM14" => include_bytes!("../assets/audio/BGM14.ogg"),
-        "BGM05A" => include_bytes!("../assets/audio/BGM05A.ogg"),
-        "BGM06" => include_bytes!("../assets/audio/BGM06.ogg"),
-        "BGM08B" => include_bytes!("../assets/audio/BGM08B.ogg"),
-        "BGM09A" => include_bytes!("../assets/audio/BGM09A.ogg"),
-        "BGM09B" => include_bytes!("../assets/audio/BGM09B.ogg"),
-        "BGM11" => include_bytes!("../assets/audio/BGM11.ogg"),
-        "BGM15" => include_bytes!("../assets/audio/BGM15.ogg"),
-        _ => clannad_remake::assets::music_bytes(theme).expect("unbound music theme"),
-    }
+fn embedded_music_bytes(theme: &str) -> Option<&'static [u8]> {
+    // Independent TV material stays separate from the player's original-game audio.
+    clannad_remake::assets::music_bytes(theme)
 }
+/// Headless verification uses the same source selection, decoding and seek code as gameplay.
+pub(crate) fn check_original_audio() -> anyhow::Result<()> {
+    anyhow::ensure!(sources::current().original_only(), "原版检查需要强制原版读取模式");
+    let configured = sources::current();
+    let provider = configured
+        .original()?
+        .context("请同时提供 --original-audio 原版目录")?;
+    let mut music_count = 0;
+    for spec in music::specifications() {
+        let bytes = music_bytes(&spec.theme);
+        let loop_sample = if spec.resource != "OP00" {
+            let offset = 44 + spec.loop_frame * usize::from(spec.channels) * 2;
+            let value: [u8; 2] = bytes.get(offset..offset + 2).context("Original BGM loop sample missing")?.try_into()?;
+            Some(f32::from(i16::from_le_bytes(value)) / 32768.)
+        } else { None };
+        let mut decoded = MusicSource::decode(bytes, spec)?;
+        if let Some(expected) = loop_sample {
+            let mut looped = decoded.clone();
+            let ns = ((spec.end_frame - spec.start_frame) as u128 * 1_000_000_000).div_ceil(u128::from(spec.sample_rate));
+            looped.try_seek(std::time::Duration::from_nanos(u64::try_from(ns)?))?;
+            anyhow::ensure!(looped.next().is_some_and(|sample| (sample - expected).abs() < 0.000001), "Original BGM loop boundary differs: {}", spec.resource);
+        }
+        anyhow::ensure!(decoded.next().is_some(), "Empty original music: {}", spec.resource);
+        decoded.try_seek(std::time::Duration::from_secs(20))?;
+        anyhow::ensure!(decoded.next().is_some(), "Original music seek failed: {}", spec.resource);
+        music_count += 1;
+    }
+    println!("original_audio music_tracks={music_count} catalog_frames_channels_rates=verified loop_boundary=verified seek=verified");
+    use sha2::Digest;
+    let provenance: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!("../assets/audio/provenance.json"))?;
+    let hashes: std::collections::HashMap<_, _> = provenance
+        .iter()
+        .filter_map(|v| Some((v["output"].as_str()?, v["sha256"].as_str()?)))
+        .collect();
+    for id in VOICE_IDS {
+        let actual = provider.voice(id)?;
+        let path = format!("assets/audio/voice-{id}.ogg");
+        anyhow::ensure!(
+            format!("{:x}", sha2::Sha256::digest(&actual))
+                == *hashes
+                    .get(path.as_str())
+                    .context("Missing voice hash metadata")?,
+            "Original voice mapping differs: {id}"
+        );
+    }
+    let mut effects_count = 0;
+    for id in EFFECT_IDS {
+        let actual = provider.effect(id)?;
+        let path = format!("assets/audio/effect-{id}.wav");
+        anyhow::ensure!(
+            format!("{:x}", sha2::Sha256::digest(&actual))
+                == *hashes
+                    .get(path.as_str())
+                    .context("Missing effect hash metadata")?,
+            "Original effect mapping differs: {id}"
+        );
+        effects_count += 1;
+    }
+    println!("original_audio voice_bindings={} effect_bindings={effects_count} manifest_hashes=verified", VOICE_IDS.len());
+    let mut ids: Vec<_> = (0..VOICE_CHARACTERS.len()).filter_map(voice_preview_id).collect();
+    ids.extend(VOICE_IDS.iter().step_by((VOICE_IDS.len() / 16).max(1)).copied());
+    ids.extend(["041400260", "680003660", "680303860", "800000760"]);
+    ids.sort_unstable(); ids.dedup();
+    for id in &ids {
+        let data = voice_data(id).ok_or_else(|| anyhow::anyhow!("Original voice missing: {id}"))?;
+        let mut source = decode_audio(data)?;
+        anyhow::ensure!(source.next().is_some(), "Empty original voice: {id}");
+        source.try_seek(std::time::Duration::ZERO)?;
+        anyhow::ensure!(source.next().is_some(), "Original voice rewind failed: {id}");
+    }
+    for id in ["TRET", "S00", "SIZEN", "FOOTSTEP", "SWING"] {
+        let data = effect_data(id).ok_or_else(|| anyhow::anyhow!("Original effect missing: {id}"))?;
+        let mut source = decode_audio(data)?;
+        anyhow::ensure!(source.next().is_some(), "Empty original effect: {id}");
+    }
+    println!("original_audio voice_samples={} effects=5 decoding=verified rewind=verified", ids.len());
+    check_audio_playback()?;
+    println!("original_audio result=passed embedded_original_fallback=disabled");
+    Ok(())
+}
+
+pub(crate) fn configure_sources(original: Option<std::path::PathBuf>, force_original: bool) -> anyhow::Result<()> {
+    sources::configure(original, force_original)?;
+    Ok(())
+}
+
+/// Short, bounded player check; it exercises the normal source priority by default.
+pub(crate) fn check_audio_playback() -> anyhow::Result<()> {
+    let mut audio = Audio::new();
+    anyhow::ensure!(audio.available(), "音频输出设备不可用，无法完成播放验证");
+    audio.restore_music("title", 0, true);
+    audio.play_effect("S00", 0);
+    audio.play_voice(Some("041400260"));
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    anyhow::ensure!(audio.music.as_ref().is_some_and(|p| p.get_pos().as_millis() > 0), "BGM player did not advance");
+    anyhow::ensure!(audio.voice.as_ref().is_some_and(|p| p.get_pos().as_millis() > 0), "Voice player did not advance");
+    anyhow::ensure!(audio.effects.iter().find(|track| track.channel == 0).and_then(|track| track.player.as_ref()).is_some_and(|p| p.get_pos().as_millis() > 0), "Effect player did not advance");
+    anyhow::ensure!(audio.nature.is_some(), "Ambience source did not load");
+    for track in audio.diagnostics().iter().filter(|t| matches!(t.channel, "bgm" | "voice" | "pcm0" | "ambience")) {
+        println!("audio_check channel={} id={} source={} state={} position_ms={}", track.channel, track.id, track.asset, track.state, track.position_ms);
+    }
+    println!("audio_check result=passed");
+    Ok(())
+}
+
+// Normal play prefers real local files; original archives are opened only on demand.
+// Verification can force original-only reads.
+fn music_bytes(theme: &str) -> Cow<'static, [u8]> {
+    let (kind, id, local) = if theme == TV_ENDING {
+        ("anime", TV_ENDING, "assets/cinematics/tv-ending/soundtrack.ogg")
+    } else {
+        let spec = music::specification(theme);
+        ("music", spec.resource.as_str(), spec.asset.as_str())
+    };
+    sources::current().load(kind, id, &[local.into()], embedded_music_bytes(theme), |provider| {
+        if theme == "OP00" { provider.opening_soundtrack() } else { provider.music(id) }
+    }).unwrap_or_else(|error| {
+        eprintln!("Music load failed: resource={theme} error={error}");
+        sources::failed(kind, id, &error);
+        Cow::Borrowed(&[])
+    })
+}
+
+pub(crate) fn voice_available(id: &str) -> std::io::Result<bool> {
+    sources::current().contains(
+        "voice",
+        &[format!("assets/audio/voice-{id}.ogg")],
+        false,
+        |provider| provider.contains_voice(id),
+    )
+}
+
+fn generated_sound_data() -> Option<Cow<'static, [u8]>> {
+    sources::current().load("generated", "MENU_HOVER", &["assets/audio/menu-hover.wav".into()],
+        Some(include_bytes!("../assets/audio/menu-hover.wav")),
+        |_| Err(std::io::Error::other("Self-authored menu sound is not an original-game resource")))
+        .map_err(|error| eprintln!("Menu hover load failed: {error}")).ok()
+}
+
+fn voice_data(id: &str) -> Option<Cow<'static, [u8]>> {
+    sources::current()
+        .load(
+            "voice",
+            id,
+            &[format!("assets/audio/voice-{id}.ogg")],
+            None,
+            |provider| provider.voice(id),
+        )
+        .map_err(|error| {
+            eprintln!("Voice load failed: clip={id} error={error}");
+            sources::failed("voice", id, &error);
+        })
+        .ok()
+}
+
+fn effect_paths(id: &str) -> Vec<String> {
+    let mut paths = Vec::new();
+    match id {
+        "TRET" => paths.push("assets/audio/title-select.wav".into()),
+        "S00" => paths.push("assets/audio/choice-hover.wav".into()),
+        "SIZEN" => paths.push("assets/audio/nature.wav".into()),
+        "FOOTSTEP" => paths.push("assets/audio/footstep.wav".into()),
+        _ => {}
+    }
+    paths.push(format!("assets/audio/effect-{id}.wav"));
+    paths
+}
+
+fn effect_data(id: &str) -> Option<Cow<'static, [u8]>> {
+    sources::current()
+        .load("effect", id, &effect_paths(id), None, |provider| provider.effect(id))
+        .map_err(|error| {
+            eprintln!("Effect load failed: resource={id} error={error}");
+            sources::failed("effect", id, &error);
+        })
+        .ok()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
+    #[ignore = "requires local original-audio fixtures"]
     fn hover_clip_is_short_and_obeys_system_master_and_focus_mutes() {
         let source = Decoder::try_from(Cursor::new(
-            include_bytes!("../assets/audio/choice-hover.wav").as_slice(),
+            std::fs::read("assets/audio/choice-hover.wav").expect("local original effect fixture"),
         ))
         .unwrap();
         let duration = source.total_duration().unwrap().as_millis();
@@ -1071,6 +1271,7 @@ mod tests {
         assert_eq!(audio.music_output_gain(), 0.1);
     }
     #[test]
+    #[ignore = "requires local original-audio fixtures"]
     fn april27_added_voice_clips_decode_to_audio_samples() {
         let score: serde_json::Value =
             serde_json::from_str(include_str!("../assets/direction/opening.json")).unwrap();
@@ -1090,13 +1291,15 @@ mod tests {
             .collect();
         assert_eq!(clips.len(), 1135);
         for id in clips {
-            let bytes = voice_bytes(id).expect("required April 27 original voice");
+            let bytes = std::fs::read(format!("assets/audio/voice-{id}.ogg"))
+                .expect("local original voice fixture");
             let mut decoder = Decoder::try_from(Cursor::new(bytes)).unwrap();
             assert!(decoder.next().is_some(), "empty voice {id}");
         }
     }
 
     #[test]
+    #[ignore = "requires a complete local original-audio fixture"]
     fn every_retained_voice_clip_decodes_to_audio_samples() {
         let story =
             clannad_remake::story::Engine::parse(include_str!("../assets/story/opening.json"))
@@ -1119,20 +1322,22 @@ mod tests {
                 .filter(|s| s["kind"] == "voice")
                 .map(|s| s["clip_id"].as_str().unwrap()),
         );
-        assert_eq!(clips.len(), VOICE_ASSETS.len());
+        assert_eq!(clips.len(), VOICE_IDS.len());
         for id in clips {
-            let data = voice_bytes(id).expect("required original voice asset");
+            let data = std::fs::read(format!("assets/audio/voice-{id}.ogg"))
+                .expect("local original voice fixture");
             let mut decoder = Decoder::try_from(Cursor::new(data)).unwrap();
             assert!(decoder.next().is_some(), "empty voice {id}");
         }
     }
 
     #[test]
+    #[ignore = "requires a complete local original-audio fixture"]
     fn every_opening_music_track_decodes_to_audio_samples() {
         for data in [
-            include_bytes!("../assets/audio/fantasy.ogg").as_slice(),
-            include_bytes!("../assets/audio/town.ogg").as_slice(),
-            include_bytes!("../assets/audio/nagisa.ogg").as_slice(),
+            std::fs::read("assets/audio/fantasy.ogg").expect("local original music fixture"),
+            std::fs::read("assets/audio/town.ogg").expect("local original music fixture"),
+            std::fs::read("assets/audio/nagisa.ogg").expect("local original music fixture"),
         ] {
             assert!(
                 Decoder::try_from(Cursor::new(data))
@@ -1144,6 +1349,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires a complete local original-audio fixture"]
     fn every_retained_music_track_keeps_the_original_pcm_timebase_and_loop_point() {
         assert!(!music::specifications().is_empty());
         for spec in music::specifications() {

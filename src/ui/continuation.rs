@@ -1719,12 +1719,7 @@ mod may07_tests {
         let path = std::env::temp_dir().join(format!("clannad-may07-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["150700000", "250700740", "241801560"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[25], "5月7日");
         assert_eq!(review_day(25), Some(37));
@@ -1761,12 +1756,7 @@ mod may08_tests {
         let path = std::env::temp_dir().join(format!("clannad-may08-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["150800000", "450800000", "650800000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[26], "5月8日");
         assert_eq!(review_day(26), Some(38));
@@ -1803,12 +1793,7 @@ mod may09_tests {
         let path = std::env::temp_dir().join(format!("clannad-may09-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["250900000", "350900000", "450900000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[27], "5月9日");
         assert_eq!(review_day(27), Some(39));
@@ -1845,12 +1830,7 @@ mod may10_tests {
         let path = std::env::temp_dir().join(format!("clannad-may10-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["251000000", "351000000", "651000000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[28], "5月10日");
         assert_eq!(review_day(28), Some(40));
@@ -1887,12 +1867,7 @@ mod may11_tests {
         let path = std::env::temp_dir().join(format!("clannad-may11-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151100000", "251100000", "651100000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[29], "5月11日");
         assert_eq!(review_day(29), Some(41));
@@ -1929,12 +1904,7 @@ mod may12_tests {
         let path = std::env::temp_dir().join(format!("clannad-may12-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151200000", "351200000", "651200000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[30], "5月12日");
         assert_eq!(review_day(30), Some(42));
@@ -1971,12 +1941,7 @@ mod may13_tests {
         let path = std::env::temp_dir().join(format!("clannad-may13-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151300000", "351300000", "651300000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[31], "5月13日");
         assert_eq!(review_day(31), Some(43));
@@ -2013,12 +1978,7 @@ mod may14_tests {
         let path = std::env::temp_dir().join(format!("clannad-may14-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151400020", "351400000", "651400000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[32], "5月14日");
         assert_eq!(review_day(32), Some(44));
@@ -2055,12 +2015,7 @@ mod may15_tests {
         let path = std::env::temp_dir().join(format!("clannad-may15-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151500000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[33], "5月15日");
         assert_eq!(review_day(33), Some(45));
@@ -2113,12 +2068,7 @@ mod may16_tests {
         let path = std::env::temp_dir().join(format!("clannad-may16-ui-{}", std::process::id()));
         let mut ui = Ui::new(path.clone()).unwrap();
         for voice in ["151600000"] {
-            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join(format!("assets/audio/voice-{voice}.ogg"));
-            assert_eq!(
-                crate::audio::voice_bytes(voice).unwrap(),
-                std::fs::read(path).unwrap()
-            );
+            assert!(crate::audio::voice_bound(voice));
         }
         assert_eq!(REVIEW_GROUP_LABELS[34], "5月16日");
         assert_eq!(review_day(34), Some(46));

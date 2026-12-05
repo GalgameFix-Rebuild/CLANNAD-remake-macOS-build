@@ -244,7 +244,7 @@ fn voice_metadata() -> &'static VoiceMetadata {
                 continue;
             };
             let group = actor_group(actor);
-            if metadata.samples[group].is_none() && super::voice_bytes(&clip).is_some() {
+            if metadata.samples[group].is_none() && super::voice_bound(&clip) {
                 metadata.samples[group] = Some(clip.clone());
             }
             metadata.actors.insert(clip, actor);
@@ -259,7 +259,8 @@ pub fn voice_actor(id: &str) -> u8 {
 
 /// First retained sample for a group; never substitute a different character's clip.
 pub fn voice_preview_id(group: usize) -> Option<&'static str> {
-    voice_metadata().samples.get(group)?.as_deref()
+    let id = voice_metadata().samples.get(group)?.as_deref()?;
+    super::voice_available(id).unwrap_or(false).then_some(id)
 }
 
 #[cfg(test)]

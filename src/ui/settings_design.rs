@@ -489,6 +489,7 @@ pub(super) struct State {
     pub font_selection: ValueMotion,
     pub font_picker: ValueMotion,
     pub display_mode_selection: ValueMotion,
+    pub art_selection: ValueMotion,
     pub transition_selection: ValueMotion,
     pub reading_wait_selection: ValueMotion,
     pub character: usize,
@@ -509,6 +510,7 @@ impl Default for State {
             font_selection: ValueMotion::default(),
             font_picker: ValueMotion::default(),
             display_mode_selection: ValueMotion::default(),
+            art_selection: ValueMotion::default(),
             transition_selection: ValueMotion::default(),
             reading_wait_selection: ValueMotion::default(),
             character: 0,
@@ -553,6 +555,7 @@ impl State {
         self.font_selection.tick(delta, animated);
         self.font_picker.tick_duration(delta, animated, 280);
         self.display_mode_selection.tick(delta, animated);
+        self.art_selection.tick(delta, animated);
         self.transition_selection.tick(delta, animated);
         self.reading_wait_selection.tick(delta, animated);
         self.tabs.tick(delta, animated);

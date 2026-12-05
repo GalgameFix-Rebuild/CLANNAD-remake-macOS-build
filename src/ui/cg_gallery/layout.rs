@@ -99,19 +99,17 @@ impl State {
     fn image(&self, f: &mut Frame, bounds: Rect) -> Rect {
         let id = self.current().frames[self.shown()];
         let pic = &ALBUM.pictures[id];
-        let r = fit(bounds, pic.size);
         let fade = self.fade as f32 / DISSOLVE as f32;
         if let Some(old) = self
             .previous
             .filter(|_| !self.compare_key && !self.compare_mouse)
         {
             let prev = &ALBUM.pictures[old];
-            f.image(fit(bounds, prev.size), prev.texture, 1.);
-            f.image(r, pic.texture, fade);
+            f.picture_in(old, prev.texture, bounds, prev.size, 1.);
+            f.picture_in(id, pic.texture, bounds, pic.size, fade)
         } else {
-            f.image(r, pic.texture, 1.);
+            f.picture_in(id, pic.texture, bounds, pic.size, 1.)
         }
-        r
     }
     fn backdrop(&self, f: &mut Frame, p: &Palette) {
         let shown = self.current().frames[self.shown()];
@@ -283,7 +281,12 @@ impl State {
         self.rail(f, buttons, p, mouse);
         let bounds = [300., 87., 948., 526.];
         let pic = &ALBUM.pictures[self.id()];
-        let r = fit(bounds, pic.size);
+        let size = f
+            .original_pack
+            .as_ref()
+            .and_then(|p| p.key(self.id()).and_then(|k| p.size(k)))
+            .unwrap_or(pic.size);
+        let r = fit(bounds, size);
         f.rect(
             [r[0] - 5., r[1] - 5., r[2] + 10., r[3] + 10.],
             color(p.paper, 0.9),

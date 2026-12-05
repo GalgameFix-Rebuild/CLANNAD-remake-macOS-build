@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,os,platform,shutil,subprocess,plistlib,tarfile,zipfile
 from release_metadata import metadata, signing_identity, sign_archive
+from verify_audio_policy import check_binary, check_package
 
 base=Path(__file__).resolve().parents[1]
 FONT_NOTICES = [
@@ -23,6 +24,7 @@ output.mkdir(parents=True,exist_ok=True)
 package_files=[]
 source=base/'target'/args.profile/('clannad-remake.exe' if system=='windows' else 'clannad-remake')
 if not source.exists():raise SystemExit(f'Build the executable first: {source}')
+check_binary(source)
 if system=='darwin':
     app=output/'CLANNAD.app/Contents'
     (app/'MacOS').mkdir(parents=True,exist_ok=True)
@@ -35,15 +37,26 @@ shutil.copy2(source,binary)
 package_files.append(binary)
 if system!='windows':binary.chmod(0o755)
 if system=='linux':
-    for relative in ['tools/install_linux_desktop.py',
+    recipe = base / 'packaging/linux/build-audio-helper.sh'
+    helper = base / 'target/linux-audio-helper'
+    subprocess.run(['bash', str(recipe), str(helper)], check=True)
+    archive_name = (helper / 'source.name').read_text().strip()
+    linux_files = [
+        (helper / 'ffmpeg', 'tools/ffmpeg'),
+        (helper / 'COPYING.LGPLv2.1', 'licenses/ffmpeg/COPYING.LGPLv2.1'),
+        (helper / archive_name, 'licenses/ffmpeg/' + archive_name),
+        (recipe, 'licenses/ffmpeg/build-audio-helper.sh'),
+        (base / 'packaging/linux/README.txt', 'README-Linux.txt'),
+    ]
+    for relative in ('tools/install_linux_desktop.py',
                      'packaging/linux/org.springhill.clannad-remake.desktop.in',
-                     'assets/branding/app-icon.png']:
-        destination=output/relative
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(base/relative,destination)
+                     'assets/branding/app-icon.png'):
+        linux_files.append((base / relative, relative))
+    for origin, relative in linux_files:
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(origin, destination)
         package_files.append(destination)
-    shutil.copy2(base/'packaging/linux/README.txt',output/'README-Linux.txt')
-    package_files.append(output/'README-Linux.txt')
 if args.profile=='debug' and system=='linux' and shutil.which('strip'):
     subprocess.run(['strip',str(binary)],check=True)
 # Ship player-facing runtime files and notices; development records stay in Git.
@@ -53,12 +66,14 @@ for relative, name_ in FONT_NOTICES:
     shutil.copy2(base/relative,destination)
     package_files.append(destination)
 if system=='linux':
+    check_package(output)
     archive=output.with_name(output.name+'.tar.gz')
     # Most of the embedded PNG/OGG data is already compressed.
     with tarfile.open(archive,'w:gz',compresslevel=1) as f:
         for p in package_files:
             f.add(p,arcname=p.relative_to(output.parent),recursive=False)
 else:
+    check_package(output)
     archive=output.with_name(output.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
         for p in package_files:

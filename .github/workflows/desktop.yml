@@ -56,6 +56,8 @@ jobs:
             /assets/direction/opening-after89-complete-v5.json
             /assets/story/opening-school-ending-complete-v5.json
       - uses: dtolnay/rust-toolchain@stable
+      - name: Verify public audio distribution policy
+        run: python tools/verify_audio_policy.py --source .
       - run: python tools/export_timeline.py --check
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg libasound2-dev libxkbcommon-dev libwayland-dev
@@ -71,10 +73,20 @@ jobs:
         run: bash tools/build.sh build --locked
       - if: runner.os != 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)
         run: cargo build --locked
+      - name: Verify default Linux binary requires external original audio
+        if: runner.os == 'Linux' && !(github.event_name == 'workflow_dispatch' && inputs.build_release)
+        run: |
+          python3 tools/verify_audio_policy.py --binary target/debug/clannad-remake --expect-missing-source
+          bash tools/build.sh test --locked --bin clannad-remake audio_setup -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake audio::setup -- --test-threads=1
       - if: runner.os == 'Linux' && github.event_name == 'workflow_dispatch' && inputs.build_release
         run: bash tools/build.sh build --locked --release
       - if: runner.os != 'Linux' && github.event_name == 'workflow_dispatch' && inputs.build_release
         run: cargo build --locked --release
+      - if: github.event_name == 'workflow_dispatch' && inputs.build_release
+        name: Verify default release audio policy
+        shell: bash
+        run: python tools/verify_audio_policy.py --binary "target/release/clannad-remake${{ runner.os == 'Windows' && '.exe' || '' }}" --expect-missing-source
       - if: github.event_name == 'workflow_dispatch' && inputs.build_release
         run: python tools/package.py --profile release
       - if: github.event_name == 'workflow_dispatch' && inputs.build_release

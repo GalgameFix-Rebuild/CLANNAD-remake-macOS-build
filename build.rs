@@ -25,6 +25,13 @@ impl EmbeddedBytes {
         }
     }
     fn slice(&mut self, path: &Path) -> String {
+        if path.parent().is_some_and(|p| p.ends_with("assets/audio")) {
+            assert_eq!(
+                path.file_name().unwrap(),
+                "menu-hover.wav",
+                "original-game audio must remain external"
+            );
+        }
         if !self.native {
             return format!("include_bytes!({path:?})");
         }
@@ -107,40 +114,49 @@ fn main() {
         .current_dir(&base).status().expect("Node.js 18+ is required to build the timeline layout");
     assert!(status.success(), "timeline layout generation failed");
     let mut embedded = EmbeddedBytes::new();
-    let mut source = String::from("static VOICE_ASSETS: &[(&str, &[u8])] = &[\n");
-    println!("cargo:rerun-if-changed=assets/audio");
-    let mut audio: Vec<_> = fs::read_dir(base.join("assets/audio"))
-        .unwrap()
-        .map(|e| e.unwrap().path())
-        .collect();
-    audio.sort();
-    for file in &audio {
-        let name = file.file_name().unwrap().to_str().unwrap();
-        let Some(entry) = name
-            .strip_prefix("voice-")
-            .and_then(|n| n.strip_suffix(".ogg"))
+    // Public builds embed resource identifiers only, never original-game audio bytes.
+    println!("cargo:rerun-if-changed=assets/audio/provenance.json");
+    let entries: Vec<serde_json::Value> = serde_json::from_str(
+        &fs::read_to_string(base.join("assets/audio/provenance.json")).unwrap(),
+    )
+    .unwrap();
+    let mut voices = std::collections::BTreeSet::new();
+    let mut effects = std::collections::BTreeSet::new();
+    for entry in &entries {
+        let Some(name) = entry["output"]
+            .as_str()
+            .and_then(|p| p.strip_prefix("assets/audio/"))
         else {
             continue;
         };
-        println!("cargo:rerun-if-changed={}", file.display());
-        if file.exists() {
-            let bytes = embedded.slice(file);
-            source.push_str(&format!("(\"{entry}\", {bytes}),\n"));
+        if let Some(id) = name
+            .strip_prefix("voice-")
+            .and_then(|p| p.strip_suffix(".ogg"))
+        {
+            voices.insert(id);
         }
-    }
-    source.push_str("];\npub fn voice_bytes(id: &str) -> Option<&'static [u8]> { VOICE_ASSETS.binary_search_by(|(key, _)| key.cmp(&id)).ok().map(|index| VOICE_ASSETS[index].1) }\n");
-    source.push_str("pub fn effect_bytes(id: &str)->Option<&'static [u8]>{match id {\n");
-    for file in &audio {
-        let name = file.file_name().unwrap().to_str().unwrap();
         if let Some(id) = name
             .strip_prefix("effect-")
-            .and_then(|n| n.strip_suffix(".wav"))
+            .and_then(|p| p.strip_suffix(".wav"))
         {
-            let bytes = embedded.slice(file);
-            source.push_str(&format!("{id:?}=>Some({bytes}),\n"));
+            effects.insert(id);
         }
     }
-    source.push_str("_=>None}}\n");
+    assert!(
+        !voices.is_empty() && !effects.is_empty(),
+        "missing audio binding metadata"
+    );
+    let mut source = String::from("pub static VOICE_IDS: &[&str] = &[\n");
+    for id in voices {
+        source.push_str(&format!("{id:?},\n"));
+    }
+    source.push_str("];\npub static EFFECT_IDS: &[&str] = &[\n");
+    for id in effects {
+        source.push_str(&format!("{id:?},\n"));
+    }
+    source.push_str(
+        "];\npub fn voice_bound(id: &str) -> bool { VOICE_IDS.binary_search(&id).is_ok() }\n",
+    );
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("voice_assets.rs"),
         source,
@@ -362,27 +378,26 @@ pub fn art(resource:&str)->Option<&'static Art>{
     source.push_str("];\n");
     let sizes = embedded.slice(&tv_folder.join("sizes.le32"));
     source.push_str(&format!("pub static TV_ENDING_SIZES: &[u8] = {sizes};\n"));
-    source.push_str("pub static MUSIC_ASSETS: &[(&str,&[u8])] = &[\n");
     let soundtrack = embedded.slice(&tv_folder.join("soundtrack.ogg"));
-    source.push_str(&format!("(\"TV_ENDING\",{soundtrack}),\n"));
-    for (resource, filename) in [
-        ("BGM26A", "fantasy.ogg"),
-        ("BGM01", "town.ogg"),
-        ("BGM02A", "nagisa.ogg"),
-    ] {
-        let file = base.join("assets/audio").join(filename);
-        let bytes = embedded.slice(&file);
-        source.push_str(&format!("({resource:?},{bytes}),\n"));
+    source.push_str(&format!(
+        "pub static TV_ENDING_AUDIO: &[u8] = {soundtrack};\n"
+    ));
+    let catalog: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(base.join("assets/audio/music-loops.json")).unwrap(),
+    )
+    .unwrap();
+    println!("cargo:rerun-if-changed=assets/audio/music-loops.json");
+    let ids: std::collections::BTreeSet<_> = catalog["tracks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s["resource"].as_str().unwrap())
+        .collect();
+    source.push_str("pub static MUSIC_IDS: &[&str] = &[\n");
+    for id in ids {
+        source.push_str(&format!("{id:?},\n"));
     }
-    for file in &audio {
-        let name = file.file_name().unwrap().to_str().unwrap();
-        if (name.starts_with("BGM") || name == "OP00.ogg") && name.ends_with(".ogg") {
-            let resource = name.strip_suffix(".ogg").unwrap();
-            let bytes = embedded.slice(file);
-            source.push_str(&format!("({resource:?},{bytes}),\n"));
-        }
-    }
-    source.push_str("];\npub fn music_bytes(resource:&str)->Option<&'static [u8]>{MUSIC_ASSETS.iter().find(|(id,_)|*id==resource).map(|(_,bytes)|*bytes)}\n");
+    source.push_str("];\npub fn has_music(resource: &str) -> bool { resource == \"TV_ENDING\" || MUSIC_IDS.contains(&resource) }\npub fn music_bytes(resource: &str) -> Option<&'static [u8]> { (resource == \"TV_ENDING\").then_some(TV_ENDING_AUDIO) }\n");
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("chapter_assets.rs"),
         source,

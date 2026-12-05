@@ -1,5 +1,6 @@
 mod frost;
 pub(crate) mod hd_art;
+pub(crate) mod original_art;
 mod textures;
 use crate::fonts::{self, FontPreferences, FontTarget, TextMode};
 use anyhow::{Context, Result};
@@ -59,6 +60,7 @@ pub fn scene_texture(scene: Scene) -> usize {
 }
 #[derive(Clone)]
 pub struct Quad {
+    pub original: Option<original_art::Key>,
     pub rect: Rect,
     pub texture: usize,
     /// Save and chapter previews use the bundled artwork.
@@ -210,6 +212,7 @@ impl Default for TextStyle {
 }
 #[derive(Clone, Default)]
 pub struct Frame {
+    pub original_pack: Option<std::sync::Arc<original_art::Pack>>,
     pub quads: Vec<Quad>,
     pub hd_art: bool,
     pub text: Vec<Text>,
@@ -236,6 +239,7 @@ impl Frame {
     }
     pub fn rect(&mut self, rect: Rect, tint: [f32; 4]) {
         self.quads.push(Quad {
+            original: None,
             standard_art: false,
             thumbnail: false,
             fixed_in_menu: false,
@@ -256,6 +260,7 @@ impl Frame {
     }
     pub fn image(&mut self, rect: Rect, texture: usize, alpha: f32) {
         self.quads.push(Quad {
+            original: None,
             standard_art: false,
             thumbnail: false,
             fixed_in_menu: false,
@@ -284,6 +289,7 @@ impl Frame {
     }
     pub fn vertical_gradient(&mut self, rect: Rect, top: [f32; 4], bottom: [f32; 4]) {
         self.quads.push(Quad {
+            original: None,
             standard_art: false,
             thumbnail: false,
             fixed_in_menu: false,
@@ -304,6 +310,7 @@ impl Frame {
     }
     pub fn horizontal_gradient(&mut self, rect: Rect, left: [f32; 4], right: [f32; 4]) {
         self.quads.push(Quad {
+            original: None,
             standard_art: false,
             thumbnail: false,
             fixed_in_menu: false,
@@ -324,6 +331,7 @@ impl Frame {
     }
     pub fn glow(&mut self, rect: Rect, tint: [f32; 4], ring: bool) {
         self.quads.push(Quad {
+            original: None,
             standard_art: false,
             thumbnail: false,
             fixed_in_menu: false,
@@ -686,12 +694,14 @@ impl Renderer {
             (self.config.height as f32 - H * scale) * 0.5,
         )
     }
-    pub fn draw(&mut self, frame: &Frame) -> Result<()> {
+    /// Returns true only when the frame has been submitted for presentation.
+    pub fn draw(&mut self, frame: &Frame) -> Result<bool> {
         let (scale, ox, oy) = self.geometry();
         self.textures.prepare(
             &self.device,
             &self.queue,
             &frame.quads,
+            frame.original_pack.as_ref(),
             frame.hd_art,
             scale,
         )?;
@@ -996,16 +1006,16 @@ impl Renderer {
             wgpu::CurrentSurfaceTexture::Success(frame) => (frame, false),
             wgpu::CurrentSurfaceTexture::Suboptimal(frame) => (frame, true),
             wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Outdated => {
                 self.surface.configure(&self.device, &self.config);
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Lost => {
                 self.surface = self.instance.create_surface(self.window.clone())?;
                 self.surface.configure(&self.device, &self.config);
-                return Ok(());
+                return Ok(false);
             }
             wgpu::CurrentSurfaceTexture::Validation => anyhow::bail!("图形表面校验失败"),
         };
@@ -1137,7 +1147,7 @@ impl Renderer {
             self.surface.configure(&self.device, &self.config);
         }
         self.atlas.trim();
-        Ok(())
+        Ok(true)
     }
 }
 
