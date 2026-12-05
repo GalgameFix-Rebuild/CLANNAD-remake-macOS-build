@@ -52,6 +52,7 @@ pub fn report_runtime_failure(error: &str) {
 /// Returns false when the user cancels, allowing main() to exit cleanly before
 /// loading the application. Explicit paths never silently fall back to a dialog.
 pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
+    let reselect = arguments.iter().any(|arg| arg == "--reselect-resource-root");
     let explicit = onboarding::explicit_root(
         arguments, std::env::var_os("CLANNAD_RESOURCE_ROOT"),
     )?;
@@ -68,7 +69,7 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
 
     let record = record_path();
     let mut previous_error = None;
-    let mut force_picker = arguments.iter().any(|arg| arg == "--reselect-resource-root");
+    let mut force_picker = reselect;
     if let Ok(record) = &record {
         match onboarding::reselect_required(record) {
             Ok(required) => force_picker |= required,
@@ -80,6 +81,34 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
     }
     if force_picker && previous_error.is_none() {
         previous_error = Some("需要重新选择本地资源目录。".to_owned());
+    }
+    // New user-selected roots are deliberately preferred over a bundle
+    // whose metadata may be sound but payload may have failed to decode.
+    let mut initial: Option<PathBuf> = None;
+    let mut remembered = None;
+    if let Ok(record) = &record {
+        match onboarding::read_record(record) {
+            Ok(Some(preference)) => {
+                initial = Some(preference.root.clone());
+                remembered = Some(preference);
+            }
+            Ok(None) => {}
+            Err(error) => previous_error = Some(error.to_string()),
+        }
+    }
+    if !force_picker {
+        if let Some(preference) = remembered.as_ref().filter(|p| p.preferred_over_bundle) {
+            match validate(&preference.root) {
+                Ok(root) => {
+                    root.activate()?;
+                    return Ok(true);
+                }
+                Err(error) => {
+                    previous_error = Some(format!("{error:#}"));
+                    force_picker = true;
+                }
+            }
+        }
     }
     if !force_picker {
         match std::env::current_exe().and_then(|exe| onboarding::bundle_resources(&exe)) {
@@ -93,26 +122,14 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
             Ok(None) => {}
             Err(error) => previous_error = Some(error.to_string()),
         }
-    }
-
-    // A selected path is recorded outside the application bundle, separately
-    // from save games, and always checked again on the next launch.
-    let mut initial: Option<PathBuf> = None;
-    if let Ok(record) = &record {
-        match onboarding::read_record(record) {
-            Ok(Some(path)) if force_picker => initial = Some(path),
-            Ok(Some(path)) => match validate(&path) {
+        if let Some(preference) = remembered {
+            match validate(&preference.root) {
                 Ok(root) => {
                     root.activate()?;
                     return Ok(true);
                 }
-                Err(error) => {
-                    previous_error = Some(format!("{error:#}"));
-                    initial = Some(path);
-                }
-            },
-            Ok(None) => {}
-            Err(error) => previous_error = Some(error.to_string()),
+                Err(error) => previous_error = Some(format!("{error:#}")),
+            }
         }
     }
     const EXPLANATION: &str = "请选择与当前程序版本匹配、且获准使用的本地资源根目录（包含 assets 子目录）。这与原版音频目录不同。程序只检查文件路径和大小，不复制素材。";

@@ -29,6 +29,9 @@ pub fn explicit_root(args: &[OsString], environment: Option<OsString>) -> io::Re
         }).ok_or_else(|| invalid("--resource-root requires a directory"))?;
         return Ok(Some(PathBuf::from(path)));
     }
+    if args.iter().any(|arg| arg == "--reselect-resource-root") {
+        return Ok(None);
+    }
     match environment {
         Some(path) if path.is_empty() => Err(invalid("CLANNAD_RESOURCE_ROOT is empty")),
         Some(path) => Ok(Some(PathBuf::from(path))),
@@ -90,11 +93,18 @@ impl ValidatedRoot {
 struct RootRecord {
     version: u32,
     root: PathBuf,
+    #[serde(default)]
+    preferred_over_bundle: bool,
+}
+
+pub struct RootPreference {
+    pub root: PathBuf,
+    pub preferred_over_bundle: bool,
 }
 
 /// Read a bounded, versioned path record, not a resource payload. The caller
 /// must revalidate the returned root on each launch before using it.
-pub fn read_record(path: &Path) -> io::Result<Option<PathBuf>> {
+pub fn read_record(path: &Path) -> io::Result<Option<RootPreference>> {
     let metadata = match fs::symlink_metadata(path) {
         Ok(meta) => meta,
         Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
@@ -113,13 +123,22 @@ pub fn read_record(path: &Path) -> io::Result<Option<PathBuf>> {
     if record.version != 1 || !record.root.is_absolute() {
         return Err(invalid("invalid resource root settings version/path"));
     }
-    Ok(Some(record.root))
+    Ok(Some(RootPreference {
+        root: record.root,
+        preferred_over_bundle: record.preferred_over_bundle,
+    }))
 }
 
 /// Atomically persist only the selected canonical path in user data. The
 /// caller supplies a previously validated root; no asset copy is involved.
 pub fn write_record(path: &Path, root: &ValidatedRoot) -> io::Result<()> {
-    let record = RootRecord { version: 1, root: root.path().to_owned() };
+    // A deliberate user selection persists even when an application-bundle
+    // resource path still passes metadata checks after a decode failure.
+    let record = RootRecord {
+        version: 1,
+        root: root.path().to_owned(),
+        preferred_over_bundle: true,
+    };
     let bytes = serde_json::to_vec(&record).map_err(|error| invalid(error.to_string()))?;
     if bytes.len() as u64 > MAX_RECORD_BYTES {
         return Err(invalid("resource root settings file too large"));
@@ -224,6 +243,12 @@ mod tests {
                    Some(PathBuf::from("/path with spaces")));
         assert_eq!(explicit_root(&[], Some("/env".into())).unwrap(), Some(PathBuf::from("/env")));
         assert!(explicit_root(&[], None).unwrap().is_none());
+        assert!(explicit_root(&["app".into(), "--reselect-resource-root".into()],
+                              Some("/stale-env".into())).unwrap().is_none());
+        assert_eq!(explicit_root(&["app".into(), "--reselect-resource-root".into(),
+                                    "--resource-root".into(), "/explicit".into()],
+                                 Some("/stale-env".into())).unwrap(),
+                   Some(PathBuf::from("/explicit")));
         assert!(explicit_root(&[], Some("".into())).is_err());
         assert!(explicit_root(&["app".into(), "--resource-root".into()], Some("/env".into())).is_err());
         assert!(explicit_root(&["app".into(), "--resource-root".into(), "/a".into(),
@@ -299,16 +324,25 @@ mod tests {
         let record = fixture.0.join("per-user/resource-root.json");
         assert!(read_record(&record).unwrap().is_none());
         write_record(&record, &validated).unwrap();
-        assert_eq!(read_record(&record).unwrap(), Some(root.canonicalize().unwrap()));
+        let preference = read_record(&record).unwrap().unwrap();
+        assert_eq!(preference.root, root.canonicalize().unwrap());
+        assert!(preference.preferred_over_bundle);
         // The record may be stale; it must not bypass the validation gate.
         fs::remove_file(file).unwrap();
-        assert!(ValidatedRoot::check(read_record(&record).unwrap().unwrap(), DATA).is_err());
+        assert!(ValidatedRoot::check(read_record(&record).unwrap().unwrap().root, DATA).is_err());
         let replacement = fixture.0.join("replacement");
         fs::create_dir_all(replacement.join("assets")).unwrap();
         File::create(replacement.join("assets/fixture.bin")).unwrap().set_len(3).unwrap();
         let replacement = ValidatedRoot::check(&replacement, DATA).unwrap();
         write_record(&record, &replacement).unwrap();
-        assert_eq!(read_record(&record).unwrap().as_deref(), Some(replacement.path()));
+        let preference = read_record(&record).unwrap().unwrap();
+        assert_eq!(preference.root, replacement.path());
+        assert!(preference.preferred_over_bundle);
+        // Older version-1 records without the optional field still parse.
+        fs::write(&record, serde_json::to_vec(&serde_json::json!({
+            "version": 1, "root": replacement.path()
+        })).unwrap()).unwrap();
+        assert!(!read_record(&record).unwrap().unwrap().preferred_over_bundle);
         assert_eq!(fs::read_dir(record.parent().unwrap()).unwrap().count(), 1);
         fs::write(&record, br#"{"version":2,"root":"/test"}"#).unwrap();
         assert!(read_record(&record).is_err());
