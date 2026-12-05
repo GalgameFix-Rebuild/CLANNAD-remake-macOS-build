@@ -47,6 +47,9 @@ jobs:
           prs=$(gh api -X GET "$repo/pulls" -f state=all -f base="$BASE" -f head="$GITHUB_REPOSITORY_OWNER:$branch")
           if [[ $(jq 'length' <<<"$prs") -gt 0 ]]; then
             jq -r '.[0] | "Already proposed: " + .html_url + " (" + .state + ")"' <<<"$prs" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && $(jq -r '.[0].state' <<<"$prs") == open ]]; then
+              echo "pr=$(jq -r '.[0].number' <<<"$prs")" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           refs=$(gh api "$repo/git/matching-refs/heads/$branch")
@@ -58,7 +61,16 @@ jobs:
             exit 1
           fi
           body=$(printf 'Upstream release: https://github.com/%s/releases/tag/%s\n\nUpstream commit: %s\n\nReview the combined changes and the macOS build before merging.' "$UPSTREAM" "$tag" "$sha")
-          result=$(gh api "$repo/pulls" -f base="$BASE" -f head="$branch" -f title="Update macOS baseline to $tag" -f body="$body")
+          if ! result=$(gh api "$repo/pulls" -f base="$BASE" -f head="$branch" -f title="Update macOS baseline to $tag" -f body="$body" 2>"$RUNNER_TEMP/pr-error"); then
+            if grep -Eiq '(not permitted|not allowed|does not allow).*create.*pull request' "$RUNNER_TEMP/pr-error"; then
+              link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1"
+              echo "::notice::The upgrade branch is ready. Open the PR manually: $link"
+              echo "[$tag is ready. Open the baseline PR]($link), then run this workflow manually to build its merge on macOS." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/pr-error" >&2
+            exit 1
+          fi
           jq -r '.html_url' <<<"$result" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "pr=$(jq -r '.number' <<<"$result")" >> "$GITHUB_OUTPUT"
 
