@@ -591,11 +591,26 @@ impl State {
             self.scroll = (self.scroll - delta * 30.).clamp(0., self.max_scroll());
         }
     }
-    fn extra_height(&self) -> f32 {
-        let feedback = if self.busy || !self.progress.message.is_empty() {
+    fn directory_check_total(&self) -> usize {
+        if self.path.is_empty() {
+            return 0;
+        }
+        self.progress.total.iter().sum()
+    }
+    fn feedback_height(&self) -> f32 {
+        if self.directory_check_total() > 0 {
             174.
+        } else if !self.progress.message.is_empty() {
+            48.
         } else {
             0.
+        }
+    }
+    fn extra_height(&self) -> f32 {
+        let details_button = if self.progress.errors.is_empty() {
+            0.
+        } else {
+            34.
         };
         let candidates = self.candidates.len().min(4) as f32 * 34.;
         let help = if self.busy {
@@ -608,7 +623,7 @@ impl State {
         } else {
             0.
         };
-        feedback + candidates + help + details
+        self.feedback_height() + details_button + candidates + help + details
     }
     fn max_scroll(&self) -> f32 {
         (64. + CARD_HEIGHT + self.extra_height() - 690.).max(0.)
@@ -746,7 +761,7 @@ impl State {
             MUTED,
         );
         let mut section_y = y + 324.;
-        if self.busy || !self.progress.message.is_empty() {
+        if !self.progress.message.is_empty() {
             frame.text(
                 "audio-setup-status",
                 &self.progress.message,
@@ -758,15 +773,15 @@ impl State {
                     [128, 85, 46, 255]
                 },
             );
-            let total: usize = self.progress.total.iter().sum();
+        }
+        let total = self.directory_check_total();
+        if total > 0 {
             let done: usize = self.progress.done.iter().sum();
             frame.rect([298., section_y + 49., 714., 3.], [0.88, 0.92, 0.87, 1.]);
-            if total > 0 {
-                frame.rect(
-                    [298., section_y + 49., 714. * done as f32 / total as f32, 3.],
-                    [0.25, 0.47, 0.34, 1.],
-                );
-            }
+            frame.rect(
+                [298., section_y + 49., 714. * done as f32 / total as f32, 3.],
+                [0.25, 0.47, 0.34, 1.],
+            );
             for (index, label) in LABELS.iter().enumerate() {
                 let row = section_y + 60. + index as f32 * 22.;
                 frame.text(
@@ -804,22 +819,22 @@ impl State {
                 );
                 frame.text.last_mut().unwrap().style.right_aligned = true;
             }
-            section_y += 158.;
-            if !self.progress.errors.is_empty() {
-                self.button(
-                    &mut frame,
-                    Control::Details,
-                    [298., section_y, 180., 28.],
-                    if self.details {
-                        "收起检测详情"
-                    } else {
-                        "查看检测详情"
-                    },
-                    false,
-                    true,
-                );
-            }
-            section_y += 16.;
+        }
+        section_y += self.feedback_height();
+        if !self.progress.errors.is_empty() {
+            self.button(
+                &mut frame,
+                Control::Details,
+                [298., section_y, 180., 28.],
+                if self.details {
+                    "收起检测详情"
+                } else {
+                    "查看检测详情"
+                },
+                false,
+                true,
+            );
+            section_y += 34.;
         }
         for index in self.candidate_scroll..(self.candidate_scroll + 4).min(self.candidates.len()) {
             let path = self.candidates[index].to_string_lossy().into_owned();
@@ -1120,6 +1135,51 @@ fn text(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn checklist_only_shows_results_for_a_selected_directory() {
+        let mut state = State::new(
+            PathBuf::from("/nonexistent/audio-setup-test.json"),
+            None,
+            false,
+            true,
+        );
+        state.set_input(String::new());
+        let progress = Progress {
+            total: [50, 42705, 44, 1],
+            message: "请选择原版游戏安装目录。".into(),
+            ..Default::default()
+        };
+        let count_rows = |state: &mut State| {
+            state
+                .frame(false, None)
+                .text
+                .iter()
+                .filter(|text| text.id.starts_with("audio-setup-group-"))
+                .count()
+        };
+        state.progress = progress.clone();
+        state.busy = true;
+        assert_eq!(count_rows(&mut state), 0);
+        state.busy = false;
+        assert_eq!(count_rows(&mut state), 0);
+        let prompt_height = state.extra_height();
+
+        state.set_input("C:/Games/CLANNAD".into());
+        assert_eq!(count_rows(&mut state), 0);
+        state.progress = Progress {
+            message: "正在核验原版音频…".into(),
+            ..progress
+        };
+        state.busy = true;
+        assert_eq!(count_rows(&mut state), LABELS.len());
+        assert!(state.extra_height() > prompt_height);
+        state.busy = false;
+        let frame = state.frame(false, None);
+        assert!(frame.text.iter().any(|text| text.value == "尚缺 50 项"));
+
+        state.set_input("C:/Games/Other".into());
+        assert_eq!(count_rows(&mut state), 0);
+    }
     #[test]
     fn editing_utf8_invalidates_validation_and_handles_selection() {
         let mut state = State::new(

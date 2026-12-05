@@ -14,35 +14,29 @@
 
 ## 开始游玩
 
-**[下载 v2.0.0 游戏安装包][game-release]**。已提供 Linux、Windows 和 Android 版本。标准版自带剧情、字体和音画，可以离线游玩；高清美术扩展包可选装。
+先准备好《CLANNAD》原版游戏。重制版从你的原版游戏目录读取必要的游戏资源。4× 高清美术包可按需安装。
 
-游戏包使用 **7z 分卷**。只需下载自己平台对应的全部分卷，放在同一个文件夹并保留文件名，再用支持 7z 分卷的解压工具打开 `.7z.001`。解压会还原出原始安装包，随后按下表安装或启动。
+在[游戏发行页][game-release]下载自己平台的全部 7z 分卷，放在同一文件夹，用 7-Zip 打开 `.7z.001` 并解压。如果已拿到完整的游戏包，直接按下表操作。
 
-| 平台 | 分卷文件名中的平台标识 / 卷数 | 还原原包后如何使用 |
-| --- | --- | --- |
-| **Linux · x86_64** | `linux-x86_64`：`.001` 至 `.009`，共 9 卷 | 完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake`。执行权限丢失时，先运行 `chmod +x clannad-remake`。 |
-| **Windows · x64** | `windows-x64`：`.001` 至 `.009`，共 9 卷 | 在 Windows 10 / 11 x64 上完整解压 ZIP，双击 `clannad-remake.exe`，保留同目录的 `standard.pak` 和其余文件。 |
-| **Android · ARM64** | `android-arm64`：`.001` 至 `.007`，共 7 卷 | 在 Android 7.0 及以上的 64 位 ARM 设备上点开还原出的 APK，按系统提示安装。 |
-| **macOS** | 暂未提供发行包 | 见下方源码构建说明。 |
+| 平台 | 安装与启动 |
+| --- | --- |
+| Linux x86_64 | 安装 FFmpeg，完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake`。若提示没有执行权限，先运行 `chmod +x clannad-remake`。[Linux 使用说明](packaging/linux/README.txt) |
+| Windows 10 / 11 x64 | 完整解压 ZIP，保留文件夹结构，双击 `clannad-remake.exe`。[Windows 使用说明][windows-guide] |
+| Android 7.0 及以上 · ARM64 | 在手机上打开 APK，按系统提示安装。 |
+| macOS | 可从源码构建。见[从源码构建](#从源码构建)。 |
 
-下载后可用 `SHA256SUMS.txt` 校验分卷，用 `ORIGINAL-SHA256SUMS.txt` 校验还原后的 APK、ZIP 或 TAR.GZ。发行页还提供离线说明 `INSTALL-zh-CN.txt`。GitHub 自动提供的 **Source code** 用于源码构建。
+如需校验下载，`SHA256SUMS.txt` 对应分卷，`ORIGINAL-SHA256SUMS.txt` 对应还原后的完整游戏包。
 
-Windows 的 `standard.pak` 超过 4 GiB，请解压到 NTFS 或 exFAT 磁盘，更新时一起替换同一版本的 EXE 和 PAK。[Windows 使用说明][windows-guide]
+### 首次启动
 
-<details>
-<summary><strong>Windows 11 提示「智能应用控制已阻止」怎么办？</strong></summary>
+如果通过 Steam 安装，可在电脑的 Steam 库中右键《CLANNAD》，选择「管理」→「浏览本地文件」，打开的就是原版安装目录。
 
-**Windows 11 会阻止游戏运行，提示「智能应用控制已阻止」**
+- **Linux / Windows**　启动重制版，在标题画面的引导中点击「选择文件夹」，指定原版游戏的位置。也可以直接输入或粘贴原版目录路径，再点「检查目录」。
+- **Android**　把电脑上的整个原版游戏文件夹复制到手机上容易找到的位置。启动重制版，按引导点「选择文件夹」，选中刚复制的目录，并允许访问。
 
-Windows 11 的智能应用控制（Smart App Control，简称 SAC）默认不信任任何第三方开发者，被阻止启动是正常的。
+选中目录后，游戏会自动查找所需资源。核验通过即进入游戏，下次启动会记住这个位置。若提示缺少资源，请确认选中的是完整的原版游戏文件夹。
 
-可以关闭 SAC，就能正常启动游戏，如果不信任我的打包，可以自己编译一份；
-
-打开「Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置」，选择「关闭」，然后应该就能启动游戏。
-
-如果你确定自己不需要 Windows Defender 的安全防护，你还可以把 windows Defender 关闭； 
-
-</details>
+默认直接读取原版目录。想把资源复制到重制版，可以在选择目录前勾选「游戏资源加速」。进入游戏后会在后台复制所需资源，期间可以正常游玩。磁盘空间有限时，保持默认即可。
 
 ## 阅读与鉴赏
 
@@ -119,19 +113,7 @@ bash tools/build.sh build --release --locked
 python3 tools/package.py --profile release
 ```
 
-[Linux 便携版与桌面图标说明](packaging/linux/README.txt)
-
-当前 Linux `main` 开发版优先读取程序同级或启动目录下的 `assets/audio/` 文件。本地缺少对应音频时，可从玩家自己的原版安装目录读取：
-
-```bash
-./launch.sh --original-audio "/path/to/CLANNAD"
-```
-
-本地音频不全且没有可用的原版位置时，游戏会显示目录引导。支持手动输入、粘贴路径、系统文件夹选择和从 Steam 安装记录自动查找；后台核验通过后自动记住位置并进入标题，无需再次确认。位置保存在当前用户的游戏配置目录中，不写入项目或原版目录。
-
-只需指定安装根目录，程序会按资源编号递归查找音乐、语音、音效和片头音轨，不要求固定的子目录名称。目前支持官方中文版的 NWA／OVK；原版片头音轨读取需要 FFmpeg。本地文件齐全时不会访问原版目录；不齐时由原版补齐。默认直接读取原版资源。勾选「游戏资源加速」后，核验通过即可游玩。游戏在后台将所需资源导入 remake 目录下的 `assets/audio/imported/current/`，片头只复制音轨。复制期间继续从原版读取。中途退出会保留原版位置和导入选择，下次启动清理残留并在进入游戏后重新复制。全部成功后自动切换，当前播放继续。再次启动按文件大小、修改时间和资源绑定复用核验记录。默认构建不嵌入原版游戏音频，公开源码和默认发行包也不包含这些音频。本地完整工程中已有的音频可继续作为外部文件使用。
-
-需要验证原版来源时，加上 `--force-original-audio`；`--check-original-audio` 会自动强制使用原版并执行完整音频检查。`--check-audio-setup` 仅执行无窗口的启动资源核验；`--setup-original-audio` 忽略本地音频并显示目录引导，便于实测，不必移动现有音频文件。游戏过程中来源失效会暂停推进，重新选择并核验后恢复当前节点。这些参数和窗口适用于当前 Linux `main` 构建，旧发行包和其他平台分支尚未更新。
+开发目录已有的 `assets/audio/` 音频优先使用。也可用 `./launch.sh --original-audio "/path/to/CLANNAD"` 指定原版目录。
 
 </details>
 
@@ -195,7 +177,7 @@ python3 tools/package.py --profile release
 - **分支与回溯**　两条路线汇入同一段剧情时，时间线上只画一个场景，却会分别记住你从哪条路来到这里。回到先前的选择，试试另一个回答，原先走过的路线仍会留在图上。
 - **标题与收藏**　故事里收集到的光玉会在标题画面的树下逐颗亮起。音乐室可以只列出旅途中听过的曲子，CG 鉴赏也会记住同一场景中你看过的不同画面。
 
-[game-release]: https://github.com/MuRongxin/CLANNAD-remake/releases/tag/v2.0.0
+[game-release]: https://github.com/MuRongxin/CLANNAD-remake/releases
 [hd-release]: https://github.com/MuRongxin/CLANNAD-remake/releases/tag/art-4x-20261126
 [linux]: https://github.com/MuRongxin/CLANNAD-remake/tree/main
 [windows]: https://github.com/MuRongxin/CLANNAD-remake/tree/windows_platform

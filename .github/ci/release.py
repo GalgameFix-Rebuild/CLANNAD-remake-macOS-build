@@ -140,6 +140,10 @@ def release_body(tag, sources):
              "用 7-Zip 打开 `.7z.001`，再解压其中的原始游戏包或安装 APK。",
              f"每卷最多 {VOLUME_MIB}MiB；可选高清素材需另行下载。", "",
              "`SHA256SUMS.txt` 校验分卷，`ORIGINAL-SHA256SUMS.txt` 校验还原后的原始包。", "",
+             "先准备好《CLANNAD》原版游戏。Linux 请先安装 FFmpeg。", "",
+             "- **Linux / Windows**　在标题画面点击「选择文件夹」，指定原版游戏的位置。也可粘贴路径后点「检查目录」。",
+             "- **Android**　把电脑上的整个原版游戏目录复制到手机，再点「选择文件夹」选中它，并允许访问。", "",
+             "核验通过后自动进入游戏。默认直接读取原版目录。想在游玩时后台复制所需资源，可在选择目录前勾选「游戏资源加速」。", "",
              "Windows 和 Android 沿用 Murongxin 自签名证书。",
              "macOS 如有提供，为实验性 Apple Silicon 版，未使用 Apple Developer 签名或公证。", "",
              "### 构建源码", "", "| 平台 | 分支 | 提交 |", "| --- | --- | --- |"]
