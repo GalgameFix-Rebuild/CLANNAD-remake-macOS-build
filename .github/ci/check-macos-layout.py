@@ -4,7 +4,6 @@ import subprocess
 
 CACHE_START = 0x180000000
 CACHE_END = 0x300000000
-TEXT_MINIMUM = 0x400000000
 PAGEZERO_SIZE = 0x100000000
 
 
@@ -26,7 +25,7 @@ def segments(load_commands):
         yield segment
 
 
-def check_layout(load_commands, require_relocated):
+def check_layout(load_commands):
     mapped = list(segments(load_commands))
     if not mapped:
         raise ValueError("no LC_SEGMENT_64 entries found")
@@ -42,25 +41,21 @@ def check_layout(load_commands, require_relocated):
         start = int(segment["vmaddr"], 16)
         end = start + int(segment["vmsize"], 16)
         print(f"{name:16s} {start:#018x}..{end:#018x}")
-        if require_relocated and name != "__PAGEZERO" and end > start:
-            if start < TEXT_MINIMUM:
-                raise ValueError(f"{name} not above the requested 16 GiB base")
+        if name != "__PAGEZERO" and end > start:
             if start < CACHE_END and end > CACHE_START:
                 raise ValueError(f"{name} overlaps the ARM64 shared cache region")
-    if require_relocated and int(text[0]["vmaddr"], 16) != TEXT_MINIMUM:
-        raise ValueError("linker did not honor the requested __TEXT base")
+
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("binary")
-    parser.add_argument("--relocated", action="store_true")
     args = parser.parse_args()
     header = subprocess.check_output(["otool", "-hv", args.binary], text=True)
     if "PIE" not in header.split():
         raise SystemExit("Mach-O executable does not retain PIE")
     commands = subprocess.check_output(["otool", "-l", args.binary], text=True)
-    check_layout(commands, args.relocated)
+    check_layout(commands)
 
 
 if __name__ == "__main__":

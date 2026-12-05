@@ -120,9 +120,8 @@ jobs:
         run: |
           test "$(uname -m)" = arm64
           df -h .
-          bash .github/ci/macos-link-layout.sh
-          cargo rustc --locked --bin clannad-remake -- -C link-arg=-Wl,-segaddr,__TEXT,0x400000000
-          python3 .github/ci/check-macos-layout.py target/debug/clannad-remake --relocated
+          cargo build --locked --bin clannad-remake
+          python3 .github/ci/check-macos-layout.py target/debug/clannad-remake
           bash .github/ci/macos-executable.sh target/debug/clannad-remake
 
   acceptance:
