@@ -143,7 +143,7 @@ impl Cache {
             {
                 continue;
             }
-            let Some(Some(bytes)) = bytes.get(index) else {
+            let Some(Some(bytes)) = bytes.get(index).copied() else {
                 continue;
             };
             match self.requests.try_send(Request { index, bytes }) {
