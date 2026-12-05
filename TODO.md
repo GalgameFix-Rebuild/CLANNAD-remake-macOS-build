@@ -1,6 +1,6 @@
 # CLANNAD remake 功能与发布待办
 
-更新至 2026-12-04。记录共用功能、各平台适配与验收，以及发布和下载服务的后续工作。Linux、Windows、Android 已发布 v2.0.0；macOS 保持实验性。已有安装包与实机验收分别记录，不把发布包存在视为所有验收已完成。
+更新至 2026-12-05。记录共用功能、各平台适配与验收，以及发布和下载服务的后续工作。macOS 保持实验性。
 
 ## 优先修复
 
@@ -58,13 +58,14 @@ v2.0.0 已提供 Windows 10/11 x64 便携 ZIP。完整解压后必须保留同�
 
 ## Android 平台适配
 
-v2.0.0 已提供 ARM64 单 APK，最低 Android 7.0（API 24），标准音画随包交付。模拟器验证与真机性能验收分别记录，旧机验收目标保留小米 MIX 2。
+Android 使用单个 ARM64 APK，最低支持 Android 7.0（API 24）。标准重绘美术随包提供，玩家在首次启动时授权读取自己的原版游戏目录。
 
 - [x] **原生入口与生命周期。** 已复用 Rust 剧情、分支、绘制、音频和存档，接入 Android 渲染、音频与应用私有目录；已有 Android 11 模拟器后台恢复和跨进程读档记录。[运行入口](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/src/runtime.rs)
 - [x] **横屏与触控。** 已接入触摸、时间线双指缩放、系统返回与安全区处理；Android 保留高清切换，使用移动端设置和操作布局。[屏幕布局](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/src/render/layout.rs)
-- [x] **单 APK 打包与安装。** 完整标准资源去重后随 APK 交付，已有 Android 7.1.1 安装与原生库加载、Android 11 模拟器运行记录，并已发布安装包。[APK 构建](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/packaging/android/build.py)
+- [x] **单 APK 打包与安装。** 标准重绘美术去重后随 APK 交付。已有 Android 7.1.1 安装与原生库加载、Android 11 模拟器运行记录。[APK 构建](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/packaging/android/build.py)
 - [x] **高清 ZIP 导入与恢复。** 通过系统文件选择器选择多个同版本 ZIP，保留访问权限并按需读取，不复制或整包解压；支持重启恢复、补充缺包、更换资源包和标准图回退，存读档缩略图使用标准版。[安卓导入](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/packaging/android/HdArtwork.java) · [高清读取](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/src/render/hd_art/android.rs)
 - [ ] **高清加载性能验收与优化。** 在真机测量连续快进和多图转场的帧耗时、内存峰值；核对按显示尺寸解码、预取、过期请求取消、每帧纹理上传量和缓存上限。高清图尚未准备好时继续使用标准图。[纹理缓存](https://github.com/MuRongxin/CLANNAD-remake/blob/android_platform/src/render/textures.rs)
+- [x] **原版美术切换。** 小米 MIX 2（Android 9）已覆盖安装并读取手机上的原版资源。在序章与渚相遇的同一句台词处，实测「重绘 → 原版 → 重绘」双向切换，原版 CG 按 4:3 居中显示。[使用说明](README.md#游戏美术)
 - [ ] **Android 真机验收。** 检查离线启动、剧情推进、分支、转场、音画同步、触控、安全区、切后台恢复、跨重启存读档，以及高清导入、切换、补包与回退。
 
 ## macOS 平台适配

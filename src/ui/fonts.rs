@@ -800,7 +800,7 @@ impl Ui {
             MUTED,
         );
         let scene = [684., y + 26., 480., 544. - y - 26.];
-        self.settings_scene_image(f, scene);
+        self.settings_scene_image(f, scene, false);
         let ui_sample = target == FontTarget::Ui;
         let sample_height = 21. * self.font_preferences.size_scale(target) * 1.5;
         let band_height = sample_height + 24.;

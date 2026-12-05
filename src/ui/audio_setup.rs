@@ -169,6 +169,10 @@ impl State {
         self.details = false;
         self.candidates.clear();
     }
+    pub(crate) fn selected_directory(&self) -> Option<&std::path::Path> {
+        (!self.path.is_empty()).then(|| std::path::Path::new(&self.path))
+    }
+
     pub fn check_path(&mut self) {
         match setup::normalize_path(&self.path) {
             Ok(root) => {

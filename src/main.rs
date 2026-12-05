@@ -555,6 +555,13 @@ impl ApplicationHandler for App {
                         self.setup_smoke = None;
                     }
                     let warning = setup.warning.take();
+                    self.ui.artwork_directory(
+                        verified
+                            .root
+                            .as_deref()
+                            .or_else(|| setup.selected_directory()),
+                    );
+                    self.ui.resume_artwork();
                     self.background_import = audio::setup::install(verified);
                     self.audio_setup = None;
                     self.awaiting_startup_title = false;
@@ -729,6 +736,15 @@ fn main() -> Result<()> {
     } else {
         None
     };
+    let remembered_art_root = audio::setup::remembered(&audio_config)
+        .ok()
+        .flatten()
+        .map(|s| s.original_directory);
+    ui.artwork_directory(
+        original_directory
+            .as_deref()
+            .or(remembered_art_root.as_deref()),
+    );
     let audio_setup = Some(ui::audio_setup::State::new(
         audio_config.clone(),
         original_directory,

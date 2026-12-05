@@ -23,6 +23,7 @@ pub enum SettingChange {
     ClickSkipTransitions,
     ReduceCpu,
     HdArt,
+    OriginalArt(bool),
     Fullscreen(bool),
     NoWindowAnimation,
     AudioVolume(AudioBus, f32),
@@ -109,13 +110,18 @@ impl Ui {
         rect: Rect,
         label: &str,
         value: bool,
-        action: Action,
+        action: impl Into<Option<Action>>,
     ) {
         use super::settings_design::color;
+        let action = action.into();
 
         let x = rect[0] + rect[2] - 108.;
         let y = rect[1];
-        let (ink, scale, lift) = self.settings_hover_style(rect);
+        let (ink, scale, lift) = if action.is_some() {
+            self.settings_hover_style(rect)
+        } else {
+            (MUTED, 1., 0.)
+        };
         let track_center = [x + 21., y + 20. - lift];
         f.rect(
             [
@@ -130,7 +136,13 @@ impl Ui {
                 } else {
                     [119, 160, 139]
                 },
-                if value { 1. } else { 0.5 },
+                if action.is_none() {
+                    0.28
+                } else if value {
+                    1.
+                } else {
+                    0.5
+                },
             ),
         );
         let q = f.quads.last_mut().unwrap();
@@ -163,7 +175,9 @@ impl Ui {
             ink,
         );
         f.text.last_mut().unwrap().style.scale = scale;
-        self.buttons.push(Button { rect, action });
+        if let Some(action) = action {
+            self.buttons.push(Button { rect, action });
+        }
     }
 
     fn settings_label(f: &mut Frame, id: &str, label: &str, y: f32) {
@@ -182,7 +196,7 @@ impl Ui {
         self.settings_slider_presented(f, id, rect, target, enabled, value);
     }
     fn draw_display_settings(&mut self, f: &mut Frame) {
-        let row_y = |row: u8| 236. + 54. * f32::from(row);
+        let row_y = |row: u8| 236. + 48. * f32::from(row);
         Self::settings_label(f, "display_mode_label", "画面模式", row_y(0));
         let animated = !self.settings.no_window_animation;
         let selected = usize::from(self.settings.fullscreen);
@@ -201,7 +215,73 @@ impl Ui {
             selected,
             motion,
         );
-        Self::settings_label(f, "transition_speed_label", "场景转场", row_y(1));
+        let original = self.settings.original_art;
+        Self::settings_label(f, "art_style_label", "游戏美术", row_y(1));
+        let selected = usize::from(original);
+        let motion = self
+            .settings_design
+            .art_selection
+            .selection_sample(selected, animated);
+        self.draw_segmented_choices(
+            f,
+            "art_style",
+            [375., row_y(1), 216., 40.],
+            [
+                ("重绘", Action::Setting(SettingChange::OriginalArt(false))),
+                ("原版", Action::Setting(SettingChange::OriginalArt(true))),
+            ],
+            selected,
+            motion,
+        );
+        if self.artwork.busy() {
+            f.text(
+                "original_art_status",
+                "正在读取原版目录…",
+                [605., row_y(1) + 9., 210., 30.],
+                16.,
+                MUTED,
+            );
+        }
+        Self::settings_label(f, "hd_art_label", "高清素材", row_y(2));
+        if original {
+            f.text.last_mut().unwrap().color = MUTED;
+            let enabled = crate::render::hd_art::available() && self.settings.hd_art;
+            self.labeled_settings_toggle(
+                f,
+                "hd_art",
+                [375., row_y(2), 108., 40.],
+                if enabled { "开启" } else { "关闭" },
+                enabled,
+                None,
+            );
+            f.text(
+                "hd_art_inactive",
+                "仅用于重绘美术",
+                [505., row_y(2) + 9., 260., 30.],
+                16.,
+                MUTED,
+            );
+        } else {
+            let available = crate::render::hd_art::available();
+            self.settings_toggle(
+                f,
+                "hd_art",
+                375.,
+                row_y(2),
+                available && self.settings.hd_art,
+                SettingChange::HdArt,
+            );
+            if !available {
+                f.text(
+                    "hd_art_missing",
+                    "未安装高清包",
+                    [505., row_y(2) + 9., 225., 30.],
+                    16.,
+                    MUTED,
+                );
+            }
+        }
+        Self::settings_label(f, "transition_speed_label", "场景转场", row_y(3));
         let selected = if self.settings.no_transition_animation {
             2
         } else {
@@ -214,7 +294,7 @@ impl Ui {
         self.draw_segmented_choices(
             f,
             "transition_speed",
-            [375., row_y(1), 320., 40.],
+            [375., row_y(3), 320., 40.],
             [("正常", 0), ("加快", 1), ("无动画", 2)].map(|(label, speed)| {
                 (
                     label,
@@ -224,50 +304,41 @@ impl Ui {
             selected,
             motion,
         );
-        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", row_y(2));
+        Self::settings_label(f, "window_animation_label", "文本窗与菜单动画", row_y(4));
         self.settings_toggle(
             f,
             "window_animation",
             375.,
-            row_y(2),
+            row_y(4),
             !self.settings.no_window_animation,
             SettingChange::NoWindowAnimation,
         );
-        Self::settings_label(f, "click_skip_label", "单击跳过转场", row_y(3));
+        Self::settings_label(f, "click_skip_label", "单击跳过转场", row_y(5));
         self.settings_toggle(
             f,
             "click_skip",
             375.,
-            row_y(3),
+            row_y(5),
             self.settings.click_skip_transitions,
             SettingChange::ClickSkipTransitions,
         );
-        Self::settings_label(f, "window_opacity_label", "对话框不透明度", row_y(4));
+        Self::settings_label(f, "window_opacity_label", "对话框不透明度", row_y(6));
         self.settings_slider(
             f,
             "window_opacity",
-            [375., row_y(4), 420., 40.],
+            [375., row_y(6), 420., 40.],
             SliderTarget::Opacity,
             true,
         );
-        Self::settings_label(f, "reduce_cpu_label", "限制帧率（30 FPS）", row_y(5));
+        Self::settings_label(f, "reduce_cpu_label", "限制帧率（30 FPS）", row_y(7));
         self.settings_toggle(
             f,
             "reduce_cpu",
             375.,
-            row_y(5),
+            row_y(7),
             self.settings.reduce_cpu,
             SettingChange::ReduceCpu,
         );
-        let available = crate::render::hd_art::available();
-        Self::settings_label(f, "hd_art_label", "高清素材", row_y(6));
-        self.settings_toggle(
-            f, "hd_art", 375., row_y(6), available && self.settings.hd_art,
-            SettingChange::HdArt,
-        );
-        if !available {
-            f.text("hd_art_missing", "未安装高清包", [505., row_y(6) + 9., 225., 30.], 16., MUTED);
-        }
         let preview = [835., 236., 310., 310. * 9. / 16.];
         self.settings_preview(f, "display", preview, false);
         if !self.settings.fullscreen {
@@ -406,7 +477,7 @@ impl Ui {
             MUTED,
         );
     }
-    pub(super) fn settings_scene_image(&self, f: &mut Frame, rect: Rect) {
+    pub(super) fn settings_scene_image(&self, f: &mut Frame, rect: Rect, preview_art: bool) {
         let [x, y, w, h] = rect;
         let scene = if self.title_background() {
             clannad_remake::story::Scene::Hill
@@ -423,6 +494,15 @@ impl Ui {
         match scene {
             clannad_remake::story::Scene::Black => f.rect([x, y, w, h], [0., 0., 0., 1.]),
             clannad_remake::story::Scene::White => f.rect([x, y, w, h], [1., 1., 1., 1.]),
+            _ if preview_art && f.original_pack.is_some() => {
+                let resource = if self.title_background() {
+                    "BG011"
+                } else {
+                    &self.director.state.resource
+                };
+                f.rect(rect, [0., 0., 0., 1.]);
+                f.picture_in(resource, texture, rect, [16., 9.], 1.);
+            }
             _ => {
                 f.image(rect, texture, 1.);
                 let visible = (h / (w * 9. / 16.)).min(1.);
@@ -435,7 +515,7 @@ impl Ui {
         let h = w * 9. / 16.;
         // Preserve the scene's aspect ratio; the lower reading band uses the
         // same colors, opacity and soft edge as the actual story window.
-        self.settings_scene_image(f, [x, y, w, h]);
+        self.settings_scene_image(f, [x, y, w, h], id == "display");
         let blocks = super::text::language_blocks(
             SAMPLE,
             "この長い坂道を、\n一緒に登っていこう。",

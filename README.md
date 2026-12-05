@@ -7,7 +7,7 @@
 <p align="center"><strong>学园篇 · After Story</strong><br>从樱花坡道上的相遇开始</p>
 
 <p align="center">
-  <a href="#开始游玩">开始游玩</a>　·　<a href="#阅读与鉴赏">阅读与鉴赏</a>　·　<a href="#高清素材">4× 高清素材</a>　·　<a href="#从源码构建">从源码构建</a>
+  <a href="#开始游玩">开始游玩</a>　·　<a href="#阅读与鉴赏">阅读与鉴赏</a>　·　<a href="#游戏美术">游戏美术</a>　·　<a href="#高清素材">4× 高清素材</a>　·　<a href="#从源码构建">从源码构建</a>
 </p>
 
 《CLANNAD》是一部从校园延伸到家庭的视觉小说。本项目用 Rust 重写剧情引擎和游戏界面，以重绘的背景、立绘和事件 CG 呈现原作的故事、选择与配音。
@@ -20,7 +20,7 @@
 
 | 平台 | 安装与启动 |
 | --- | --- |
-| Linux x86_64 | 安装 FFmpeg，完整解压 `.tar.gz`，在解压目录运行 `./clannad-remake`。若提示没有执行权限，先运行 `chmod +x clannad-remake`。[Linux 使用说明](packaging/linux/README.txt) |
+| Linux x86_64 | 完整解压 `.tar.gz`，保留目录结构，在解压目录运行 `./clannad-remake`。片头音轨读取工具已随包提供。若提示没有执行权限，运行 `chmod +x clannad-remake tools/ffmpeg`。[Linux 使用说明](packaging/linux/README.txt) |
 | Windows 10 / 11 x64 | 完整解压 ZIP，保留文件夹结构，双击 `clannad-remake.exe`。[Windows 使用说明][windows-guide] |
 | Android 7.0 及以上 · ARM64 | 在手机上打开 APK，按系统提示安装。 |
 | macOS | 可从源码构建。见[从源码构建](#从源码构建)。 |
@@ -32,7 +32,7 @@
 如果通过 Steam 安装，可在电脑的 Steam 库中右键《CLANNAD》，选择「管理」→「浏览本地文件」，打开的就是原版安装目录。
 
 - **Linux / Windows**　启动重制版，在标题画面的引导中点击「选择文件夹」，指定原版游戏的位置。也可以直接输入或粘贴原版目录路径，再点「检查目录」。
-- **Android**　把电脑上的整个原版游戏文件夹复制到手机上容易找到的位置。启动重制版，按引导点「选择文件夹」，选中刚复制的目录，并允许访问。
+- **Android**　把电脑上的整个原版游戏文件夹复制到手机上容易找到的位置，例如内部存储的 `Documents/CLANNAD`。启动重制版，点击「选择文件夹」，在系统文件选择器中选中刚复制的游戏目录，并允许访问。
 
 选中目录后，游戏会自动查找所需资源。核验通过即进入游戏，下次启动会记住这个位置。若提示缺少资源，请确认选中的是完整的原版游戏文件夹。
 
@@ -73,9 +73,17 @@ Android 可轻点台词推进，点选分支，用系统返回键打开菜单或
 
 </details>
 
-## 高清素材
+## 游戏美术
 
-在 **[高清美术扩展包发行页][hd-release]** 下载 4× 高清素材。同版本共 **11 个独立 ZIP**，可以分别使用；下载全部 11 个可安装完整素材。
+Linux、Windows 和 Android 默认使用「重绘」。要看原画，在标题菜单打开 **Config → 显示与画面 → 游戏美术**，选择「原版」。阅读中也可以从底部工具条进入「设置」，切换后从当前台词继续。两种模式共用存档。
+
+「原版」从玩家的原版游戏目录读取背景、立绘和事件 CG。游戏界面沿用 16:9 布局，4:3 原画完整居中显示，两侧留黑。开启「游戏资源加速」后，美术仍从原版目录按需读取，请保留其中的 `g00` 文件夹。
+
+Android 会沿用首次启动时授予的目录访问权限。如果移动了文件夹或授权失效，再次选择「原版」，按系统提示选中完整的原版游戏目录并允许访问。
+
+### 高清素材
+
+4× 高清扩展包用于「重绘」模式。扩展包分为 **11 个独立 ZIP**，可按需下载或全部安装。[高清美术扩展包发行页][hd-release]
 
 桌面版把下载的高清 ZIP 逐个解压到下表的目录，合并同名文件夹；如果 `assets/` 不存在，先创建这个文件夹。完成后应能在该目录中找到 `art-upscaled/4x/manifest.json`。
 
@@ -146,11 +154,10 @@ python tools/package.py --target x86_64-pc-windows-msvc
 ```bash
 git switch android_platform
 rustup target add aarch64-linux-android
-python3 packaging/android/build.py
-adb install --wait -r dist/clannad-remake-android-arm64-debug.apk
+python3 packaging/android/build.py --debug-key
 ```
 
-最后一行使用 ADB 安装到已连接的设备。正式签名时，设置 `ANDROID_KEYSTORE` 和需要的 `ANDROID_KEY_ALIAS`，运行 `python3 packaging/android/build.py --release-key`。[APK 构建脚本][android-build]
+构建完成后，脚本会打印 APK 路径。连接设备后，用 `adb install -r "APK路径"` 安装，将引号里的内容换成实际路径。覆盖安装并保留存档需要与已安装版本使用同一签名。使用发布者签名时，运行 `python3 packaging/android/build.py --release-key`，可用 `--signing-config` 指定签名配置文件。[APK 构建脚本][android-build]
 
 </details>
 

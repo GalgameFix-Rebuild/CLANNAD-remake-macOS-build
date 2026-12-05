@@ -37,7 +37,15 @@ impl Ui {
                 self.settings.click_skip_transitions = !self.settings.click_skip_transitions
             }
             ReduceCpu => self.settings.reduce_cpu = !self.settings.reduce_cpu,
+            OriginalArt(true) => {
+                self.select_original_art(true);
+                return Signal::None;
+            }
+            OriginalArt(false) => self.cancel_artwork_selection(),
             HdArt => {
+                if self.settings.original_art {
+                    return Signal::None;
+                }
                 if !crate::render::hd_art::available() {
                     self.notify("请到游戏发布页下载高清素材包，解压到 assets 后重启游戏");
                     return Signal::None;
