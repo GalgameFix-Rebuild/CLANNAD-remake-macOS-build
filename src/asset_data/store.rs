@@ -202,9 +202,7 @@ impl Store {
         Ok(())
     }
 
-    /// Read exactly the declared length (plus a one-byte EOF probe), verify
-    /// identity/metadata before and after, and return an owned byte buffer.
-    pub fn read(&self, descriptor: &Descriptor) -> Result<Vec<u8>, Error> {
+    fn resolve_checked(&self, descriptor: &Descriptor) -> Result<(PathBuf, Metadata), Error> {
         let expected = descriptor.length;
         if expected > self.max_bytes {
             return Err(Error::TooLarge {
@@ -214,7 +212,20 @@ impl Store {
         }
         let (path, before) = self.resolve(descriptor)?;
         self.check_length(&path, before.len(), expected)?;
+        Ok((path, before))
+    }
 
+    /// Validate a resource descriptor with filesystem metadata only. No file
+    /// body is opened or copied; read() still rechecks it when actually needed.
+    pub(super) fn validate(&self, descriptor: &Descriptor) -> Result<(), Error> {
+        self.resolve_checked(descriptor).map(|_| ())
+    }
+
+    /// Read exactly the declared length (plus a one-byte EOF probe), verify
+    /// identity/metadata before and after, and return an owned byte buffer.
+    pub fn read(&self, descriptor: &Descriptor) -> Result<Vec<u8>, Error> {
+        let expected = descriptor.length;
+        let (path, before) = self.resolve_checked(descriptor)?;
         let mut file = io_at(&path, File::open(&path))?;
         let opened = io_at(&path, file.metadata())?;
         if !opened.is_file() || !same_snapshot(&before, &opened) {
