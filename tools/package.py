@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,os,platform,shutil,subprocess,tarfile,zipfile
 from release_metadata import metadata, signing_identity, sign_archive
 from verify_audio_policy import check_binary, check_package
-from macos_bundle import build_app, write_zip
+from macos_bundle import inspect_macho, native_macos_arch, package_macos
 
 base=Path(__file__).resolve().parents[1]
 FONT_NOTICES = [
@@ -18,24 +18,32 @@ args=parser.parse_args()
 release=metadata()
 identity=signing_identity(args.signing_config) if args.profile=='release' else None
 system=platform.system().lower()
-arch=platform.machine().lower()
+arch=native_macos_arch() if system=='darwin' else platform.machine().lower()
 name=f'clannad-remake-v{release.version}-{system}-{arch}'
 output=base/'dist'/name
 if system!='darwin':output.mkdir(parents=True,exist_ok=True)
 package_files=[]
 source=base/'target'/args.profile/('clannad-remake.exe' if system=='windows' else 'clannad-remake')
 if not source.exists():raise SystemExit(f'Build the executable first: {source}')
-check_binary(source)
 if system=='darwin':
-    output.mkdir(parents=True,exist_ok=False)
-    binary, app_files=build_app(output/'CLANNAD.app', source,
-        dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString=release.version,CFBundleVersion=str(release.build),NSHumanReadableCopyright=release.publisher,NSHighResolutionCapable=True))
-    package_files.extend(app_files)
-else:
-    binary=output/source.name
-    shutil.copy2(source,binary)
-    package_files.append(binary)
-    if system!='windows':binary.chmod(0o755)
+    system_version=platform.mac_ver()[0]
+    expected=inspect_macho(source, arch, system_version)
+    check_binary(source)
+    archive=package_macos(output, source, 'CLANNAD.app',
+        dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString=release.version,CFBundleVersion=str(release.build),NSHumanReadableCopyright=release.publisher,NSHighResolutionCapable=True),
+        [(base/relative, name_) for relative, name_ in FONT_NOTICES],
+        expected, system_version, check_package,
+        (lambda archive: sign_archive(archive, identity)) if identity is not None else None)
+    print('Verified Mach-O:',expected.arch,'minimum macOS',expected.minimum)
+    print('Linked system dependencies:',', '.join(expected.dependencies))
+    print('Native package:',output)
+    print('Archive:',archive)
+    raise SystemExit(0)
+check_binary(source)
+binary=output/source.name
+shutil.copy2(source,binary)
+package_files.append(binary)
+if system!='windows':binary.chmod(0o755)
 if system=='linux':
     recipe = base / 'packaging/linux/build-audio-helper.sh'
     helper = base / 'target/linux-audio-helper'
@@ -75,12 +83,9 @@ if system=='linux':
 else:
     check_package(output)
     archive=output.with_name(output.name+'.zip')
-    if system=='darwin':
-        write_zip(archive, output, package_files, binary)
-    else:
-        with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
-            for p in package_files:
-                f.write(p,p.relative_to(output.parent))
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as f:
+        for p in package_files:
+            f.write(p,p.relative_to(output.parent))
 print('Native package:',output)
 print('Archive:',archive)
 if identity is not None:
