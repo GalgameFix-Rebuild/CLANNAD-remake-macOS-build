@@ -12,3 +12,16 @@ workflows:
       - name: Verify native macOS, Metal and local audio capabilities
         script: bash ci/probe.sh
     # Manual builds only. No triggering, artifacts, publishing or signing secrets.
+  reviewed-native-check:
+    name: Reviewed native arm64 build and private archive
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 26.6
+      vars:
+        CM_CLONE_DEPTH: "1"
+        CM_RECURSIVE_SUBMODULE_INIT: "false"
+    scripts:
+      - name: Build and validate fixed native source (no upload)
+        script: bash ci/native-check.sh
+    # Manual only; no artifacts, publishing or signing secrets.
