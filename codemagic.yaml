@@ -39,3 +39,18 @@ workflows:
       - name: Build fixed source and observe native startup windows
         script: bash ci/native-check.sh
     # Manual only; temporary app, no artifacts/publishing or remote wait.
+  interactive-local-window-check:
+    name: Manual native window acceptance (tester present)
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: 26.6
+      vars:
+        CM_CLONE_DEPTH: "1"
+        CM_RECURSIVE_SUBMODULE_INIT: "false"
+        NATIVE_MANUAL_SESSION: "1"
+    scripts:
+      - name: Prepare a private signed app for a present tester
+        script: bash ci/native-check.sh
+    # Manual only. No artifacts/publishing; official temporary SSH/VNC must
+    # be enabled by an authorized present tester, not a scheduled idle job.

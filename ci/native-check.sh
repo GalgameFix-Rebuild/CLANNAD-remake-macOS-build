@@ -5,6 +5,11 @@ set -euo pipefail
 umask 077
 test "$(uname -s)" = Darwin
 test "$(uname -m)" = arm64
+# A manual session and unattended window probe have different lifecycles.
+if [[ "${NATIVE_RUNTIME_SMOKE:-0}" == 1 && "${NATIVE_MANUAL_SESSION:-0}" == 1 ]]; then
+    echo 'Choose exactly one native workflow mode' >&2
+    exit 2
+fi
 source_sha=41203fb1f52b17603adc4c4da0c78ae84014b34e
 workflow_root="$(cd "$(dirname "$0")/.." && pwd -P)"
 scratch=$(mktemp -d)
@@ -106,7 +111,7 @@ unset GITHUB_PATH
 command -v ffmpeg ffprobe
 ffmpeg -version | sed -n '1p'
 ffprobe -version | sed -n '1p'
-if [[ "${NATIVE_RUNTIME_SMOKE:-0}" != 1 ]]; then
+if [[ "${NATIVE_RUNTIME_SMOKE:-0}" != 1 && "${NATIVE_MANUAL_SESSION:-0}" != 1 ]]; then
     python3 -B -m unittest discover -s tools -p test_macos_bundle.py -v
 fi
 export CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
@@ -125,4 +130,18 @@ echo 'NATIVE_BUILD_CHECK=PASS (Darwin primitives passed separately; full interac
 if [[ "${NATIVE_RUNTIME_SMOKE:-0}" == 1 ]]; then
     app="$scratch/source/dist/clannad-remake-v2.1.1-darwin-arm64/CLANNAD.app"
     bash "$workflow_root/ci/native-launch-smoke.sh" "$scratch/source" "$app"
+fi
+
+if [[ "${NATIVE_MANUAL_SESSION:-0}" == 1 ]]; then
+    # Keep verified outputs ONLY in this disposable private VM for a human
+    # tester using Codemagic's official temporary remote session. No artifact
+    # configuration or sleeping loop. Automatic VM teardown removes files.
+    app="$scratch/source/dist/clannad-remake-v2.1.1-darwin-arm64/CLANNAD.app"
+    test -d "$app"
+    codesign --verify --strict --deep --verbose=2 "$app"
+    printf 'MANUAL_SESSION_SOURCE_ROOT=%s\n' "$scratch/source"
+    printf 'MANUAL_SESSION_APP=%s\n' "$app"
+    echo 'MANUAL_SESSION_READY: connect via official temporary access only; no player assets or package uploads; stop after tests.'
+    # Only a successful manual-session workflow retains the private scratch.
+    trap - EXIT
 fi
