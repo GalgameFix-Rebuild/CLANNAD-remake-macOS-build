@@ -6,6 +6,7 @@ umask 077
 test "$(uname -s)" = Darwin
 test "$(uname -m)" = arm64
 source_sha=83900fcce59354caba196428e84f5d0da5e99acc
+workflow_root="$(cd "$(dirname "$0")/.." && pwd -P)"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export GIT_TERMINAL_PROMPT=0
@@ -13,6 +14,34 @@ printf 'Workflow revision: %s\nSource revision: %s\n' "$(git rev-parse HEAD)" "$
 sw_vers
 xcrun clang --version
 df -h .
+if [[ "${NATIVE_RUNTIME_SMOKE:-0}" == 1 ]]; then
+    # Validate native test helper before the costly source checkout/build.
+    xcrun clang -arch arm64 -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics \
+        "$workflow_root/ci/launch-window.m" -o "$scratch/launch-window"
+    export NATIVE_WINDOW_HELPER="$scratch/launch-window"
+    export NATIVE_SMOKE_HOME="$scratch/window-home"
+    mkdir -p "$NATIVE_SMOKE_HOME/tmp"
+    # Fail cheaply if this VM has no usable LaunchServices/WindowServer
+    # session. Never modify accessibility, recording or security settings.
+    fixture="$scratch/WindowFixture.app"
+    mkdir -p "$fixture/Contents/MacOS"
+    cat > "$fixture/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>window-fixture</string>
+<key>CFBundleIdentifier</key><string>org.example.native-window-probe</string>
+<key>CFBundleName</key><string>WindowFixture</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+</dict></plist>
+PLIST
+    xcrun clang -arch arm64 -fobjc-arc -Wall -Wextra -framework Cocoa \
+        "$workflow_root/ci/window-fixture.m" -o "$fixture/Contents/MacOS/window-fixture"
+    codesign --force --sign - "$fixture"
+    "$NATIVE_WINDOW_HELPER" "$fixture" "$NATIVE_SMOKE_HOME"
+    echo 'SYNTHETIC_WINDOW_PREFLIGHT=PASS'
+fi
 # Fetch exactly the reviewed source from this same public fork; materialize
 # only the paths approved in its desktop.yml sparse checkout.
 git init -q "$scratch/source"
@@ -61,7 +90,9 @@ unset GITHUB_PATH
 command -v ffmpeg ffprobe
 ffmpeg -version | sed -n '1p'
 ffprobe -version | sed -n '1p'
-python3 -B -m unittest discover -s tools -p test_macos_bundle.py -v
+if [[ "${NATIVE_RUNTIME_SMOKE:-0}" != 1 ]]; then
+    python3 -B -m unittest discover -s tools -p test_macos_bundle.py -v
+fi
 export CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0
 export CARGO_INCREMENTAL=0
 cargo build --locked --bin clannad-remake
@@ -74,3 +105,8 @@ find dist -type f -name '*.zip' -print -exec ls -lh {} \; -exec shasum -a 256 {}
 echo 'NATIVE_DEBUG_PACKAGE=PASS (private ephemeral ZIP, no upload or release)'
 df -h .
 echo 'NATIVE_BUILD_CHECK=PASS (Darwin primitives passed separately; full interactive tests pending)'
+
+if [[ "${NATIVE_RUNTIME_SMOKE:-0}" == 1 ]]; then
+    app="$scratch/source/dist/clannad-remake-v2.1.1-darwin-arm64/CLANNAD.app"
+    bash "$workflow_root/ci/native-launch-smoke.sh" "$scratch/source" "$app"
+fi
