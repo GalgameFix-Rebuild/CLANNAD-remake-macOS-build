@@ -20,10 +20,13 @@
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         const char *home = getenv("HOME");
-        if (argc != 2 || !home || strcmp(home, argv[1]) != 0 || getenv("CLANNAD_RESOURCE_ROOT")) return 2;
+        const char *tmp = getenv("TMPDIR");
+        if (argc != 2 || !home || !tmp || strcmp(home, argv[1]) != 0 || getenv("CLANNAD_RESOURCE_ROOT")) return 2;
+        NSString *expectedTmp = [[NSString stringWithUTF8String:home] stringByAppendingPathComponent:@"tmp"];
+        if (![expectedTmp isEqualToString:[NSString stringWithUTF8String:tmp]]) return 2;
         NSApplication *app = [NSApplication sharedApplication];
         [app setActivationPolicy:NSApplicationActivationPolicyRegular];
-        ProbeDelegate *delegate = [ProbeDelegate new];
+        __attribute__((objc_precise_lifetime)) ProbeDelegate *delegate = [ProbeDelegate new];
         app.delegate = delegate;
         [app run];
     }

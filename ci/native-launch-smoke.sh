@@ -48,7 +48,11 @@ echo 'STARTUP_WITHOUT_RESOURCE_ROOT'
 if NATIVE_PROCESS_ONLY=1 "$helper" "$app" --reselect-resource-root; then
     echo 'RESELECT_PROCESS_LIVENESS=PASS (dialog interaction not observed)'
 else
+    result=$?
     echo 'RESELECT_PROCESS_LIVENESS=UNCONFIRMED (dialog interaction not observed)'
+    # Only observational failures with a confirmed owned process exit may be
+    # diagnostic. Never swallow a launch-identity/timeout/cleanup failure.
+    case "$result" in 5|6) ;; *) exit "$result";; esac
 fi
 codesign --verify --strict --deep --verbose=2 "$app"
 echo 'POST_LAUNCH_APP_SIGNATURE=PASS'

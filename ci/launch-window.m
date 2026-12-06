@@ -83,7 +83,15 @@ int main(int argc, const char *argv[]) {
                     [candidate terminate];
                     NSDate *cleanup = [NSDate dateWithTimeIntervalSinceNow:3.0];
                     while (!candidate.terminated && [cleanup timeIntervalSinceNow] > 0) tick();
-                    if (!candidate.terminated) [candidate forceTerminate];
+                    if (!candidate.terminated) {
+                        [candidate forceTerminate];
+                        cleanup = [NSDate dateWithTimeIntervalSinceNow:5.0];
+                        while (!candidate.terminated && [cleanup timeIntervalSinceNow] > 0) tick();
+                    }
+                    if (!candidate.terminated) {
+                        fprintf(stderr, "OWNED_PROCESS_EXIT=FAIL\n");
+                        return 7;
+                    }
                 }
             }
             fprintf(stderr, "LAUNCHSERVICES=FAIL (completed=%d error=%ld)\n",
@@ -132,6 +140,7 @@ int main(int argc, const char *argv[]) {
             while (!app.terminated && [deadline timeIntervalSinceNow] > 0) tick();
         }
         printf("OWNED_PROCESS_EXIT=%s\n", app.terminated ? "PASS" : "FAIL");
-        return observed && app.terminated ? 0 : 6;
+        if (!app.terminated) return 7;
+        return observed ? 0 : 6;
     }
 }
