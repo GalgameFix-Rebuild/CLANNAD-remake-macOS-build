@@ -40,12 +40,14 @@ helper="${NATIVE_WINDOW_HELPER:?precompiled native window helper required}"
 test -x "$helper"
 # Use only the fixed fork checkout as the resource directory; no original audio.
 # This observes two WindowServer metadata samples, not the rendered contents.
+echo 'DIRECT_STARTUP_WITH_FIXED_ROOT'
+NATIVE_DIRECT_CHILD=1 NATIVE_PROCESS_ONLY=0 "$helper" "$app" --resource-root "$repo" --setup-original-audio
 echo 'STARTUP_WITH_FIXED_ROOT'
-NATIVE_PROCESS_ONLY=0 "$helper" "$app" --resource-root "$repo" --setup-original-audio
+NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=0 "$helper" "$app" --resource-root "$repo" --setup-original-audio
 # Re-selection first shows a system-owned notification; PID window attribution
 # is not reliable. Observe only process liveness, not the chooser or content.
 echo 'STARTUP_WITHOUT_RESOURCE_ROOT'
-if NATIVE_PROCESS_ONLY=1 "$helper" "$app" --reselect-resource-root; then
+if NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=1 "$helper" "$app" --reselect-resource-root; then
     echo 'RESELECT_PROCESS_LIVENESS=PASS (dialog interaction not observed)'
 else
     result=$?

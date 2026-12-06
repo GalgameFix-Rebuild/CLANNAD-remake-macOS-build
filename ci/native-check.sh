@@ -39,7 +39,16 @@ PLIST
     xcrun clang -arch arm64 -fobjc-arc -Wall -Wextra -framework Cocoa \
         "$workflow_root/ci/window-fixture.m" -o "$fixture/Contents/MacOS/window-fixture"
     codesign --force --sign - "$fixture"
-    NATIVE_PROCESS_ONLY=0 "$NATIVE_WINDOW_HELPER" "$fixture" "$NATIVE_SMOKE_HOME"
+    NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=0 "$NATIVE_WINDOW_HELPER" "$fixture" "$NATIVE_SMOKE_HOME"
+    # Simulate staging-to-final move on a signed synthetic bundle; test
+    # exact-child diagnostics and LaunchServices before expensive build.
+    mkdir -p "$scratch/final with spaces"
+    moved="$scratch/final with spaces/WindowFixture.app"
+    mv "$fixture" "$moved"
+    codesign --verify --strict --deep --verbose=2 "$moved"
+    NATIVE_DIRECT_CHILD=1 NATIVE_PROCESS_ONLY=0 "$NATIVE_WINDOW_HELPER" "$moved" "$NATIVE_SMOKE_HOME"
+    NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=0 "$NATIVE_WINDOW_HELPER" "$moved" "$NATIVE_SMOKE_HOME"
+    echo 'SYNTHETIC_MOVED_BUNDLE=PASS'
     echo 'SYNTHETIC_WINDOW_PREFLIGHT=PASS'
 fi
 # Fetch exactly the reviewed source from this same public fork; materialize
