@@ -5,7 +5,7 @@ set -euo pipefail
 umask 077
 test "$(uname -s)" = Darwin
 test "$(uname -m)" = arm64
-source_sha=83900fcce59354caba196428e84f5d0da5e99acc
+source_sha=41203fb1f52b17603adc4c4da0c78ae84014b34e
 workflow_root="$(cd "$(dirname "$0")/.." && pwd -P)"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -86,6 +86,13 @@ rustc -Vv
 cargo -V
 rustup show active-toolchain
 test "$(rustc -Vv | sed -n 's/^host: //p')" = aarch64-apple-darwin
+# The previous native launch caught a source-alias/runtime-store mismatch.
+# Reproduce the exact metadata-only check cheaply on the native filesystem,
+# before installing FFmpeg and performing any substantial compile.
+rustc --edition 2024 --test build_support/resource_descriptor.rs -o "$scratch/resource-descriptor-tests"
+"$scratch/resource-descriptor-tests"
+python3 "$workflow_root/ci/descriptor-metadata.py" "$scratch/source" "$scratch"
+
 # Reuse the exact fork's real libvorbis encode/decode check. It writes the
 # fallback ffmpeg-full path to a private file; apply that to this same shell.
 export GITHUB_PATH="$scratch/helper-path"

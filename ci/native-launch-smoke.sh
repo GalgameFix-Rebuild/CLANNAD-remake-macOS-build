@@ -9,8 +9,8 @@ app=$(cd "${2:?app bundle required}" && pwd -P)
 test "$app" = "$repo/dist/clannad-remake-v2.1.1-darwin-arm64/CLANNAD.app"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-test "$(git -C "$repo" rev-parse HEAD)" = 83900fcce59354caba196428e84f5d0da5e99acc
-test "$(git -C "$repo" rev-parse HEAD^{tree})" = 8210238e80b35471e0211fc1aa9729e63de063fa
+test "$(git -C "$repo" rev-parse HEAD)" = 41203fb1f52b17603adc4c4da0c78ae84014b34e
+test "$(git -C "$repo" rev-parse HEAD^{tree})" = 0370d1ee6a239fee28223a48a4c407d40c6773a5
 test -d "$app/Contents/MacOS"
 exe="$app/Contents/MacOS/clannad-remake"
 test -x "$exe"
