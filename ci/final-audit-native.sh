@@ -6,8 +6,8 @@ set -euo pipefail
 umask 077
 test "$(uname -s)" = Darwin
 test "$(uname -m)" = arm64
-source_sha=6c640cda260cdca60b2ec2d6db7d5ba5d7512ade
-source_tree=e1e053e37610fc6316ecab06548ee2f99db7780c
+source_sha=767009cbfae3e958baeb01edaf7c47b33efe7472
+source_tree=68f41b9f4305bfc9a3f62aa7cfad1bcf34969d82
 workflow_root="$(cd "$(dirname "$0")/.." && pwd -P)"
 scratch=$(mktemp -d)
 delivery_stage=""
