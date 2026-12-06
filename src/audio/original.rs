@@ -12,9 +12,64 @@ use std::{
 
 type Result<T> = io::Result<T>;
 const MAX_AUDIO_BYTES: usize = 256 * 1024 * 1024;
+const OPENING_DECODE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
 
 fn invalid(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
+}
+
+/// Drain stdout concurrently with the child so neither a full pipe nor a
+/// decoder that stops producing output can block a normal read indefinitely.
+fn read_audio_child(
+    mut child: std::process::Child,
+    limit: usize,
+    timeout: std::time::Duration,
+) -> Result<Vec<u8>> {
+    use std::{sync::mpsc, time::{Duration, Instant}};
+    let result = (|| {
+        let stdout = child.stdout.take().ok_or_else(|| invalid("Missing FFmpeg stdout"))?;
+        let (tx, rx) = mpsc::sync_channel(1);
+        std::thread::Builder::new().name("opening-audio-reader".into()).spawn(move || {
+            let mut data = Vec::new();
+            let result = stdout.take(limit as u64 + 1).read_to_end(&mut data).map(|_| data);
+            let _ = tx.send(result);
+        })?;
+        let started = Instant::now();
+        let mut output = None;
+        loop {
+            if started.elapsed() >= timeout {
+                return Err(io::Error::new(io::ErrorKind::TimedOut, "Original movie audio decode timed out"));
+            }
+            if output.is_none() {
+                match rx.recv_timeout(Duration::from_millis(15).min(timeout.saturating_sub(started.elapsed()))) {
+                    Ok(result) => {
+                        let data = result?;
+                        if data.len() > limit {
+                            return Err(invalid("Original movie audio exceeds limit"));
+                        }
+                        output = Some(data);
+                    }
+                    Err(mpsc::RecvTimeoutError::Timeout) => {}
+                    Err(mpsc::RecvTimeoutError::Disconnected) => return Err(invalid("FFmpeg audio reader stopped")),
+                }
+            } else {
+                std::thread::sleep(Duration::from_millis(15).min(timeout.saturating_sub(started.elapsed())));
+            }
+            if let Some(status) = child.try_wait()? {
+                if !status.success() {
+                    return Err(invalid("FFmpeg could not decode original OP00 audio"));
+                }
+                if let Some(data) = output.take() {
+                    return Ok(data);
+                }
+            }
+        }
+    })();
+    if result.is_err() {
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+    result
 }
 
 #[derive(Clone, Copy)]
@@ -508,7 +563,7 @@ impl OriginalAudio {
     pub fn opening_soundtrack(&self) -> Result<Vec<u8>> {
         use std::process::Stdio;
         let path = lookup(&self.movies, "OP00_HIGH")?;
-        let mut child = ffmpeg(path, &AtomicBool::new(false), FfmpegPurpose::Decode)?
+        let child = ffmpeg(path, &AtomicBool::new(false), FfmpegPurpose::Decode)?
             .args(["-nostdin", "-v", "error", "-threads", "1", "-i"])
             .arg(path)
             .args([
@@ -529,20 +584,8 @@ impl OriginalAudio {
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()?;
-        let mut data = Vec::new();
-        let result = child
-            .stdout
-            .take()
-            .unwrap()
-            .take(MAX_AUDIO_BYTES as u64 + 1)
-            .read_to_end(&mut data);
-        if result.is_err() || data.len() > MAX_AUDIO_BYTES {
-            let _ = child.kill();
-            let _ = child.wait();
-            result?;
-            return Err(invalid("Original movie audio exceeds limit"));
-        }
-        if !child.wait()?.success() || data.len() < 44 {
+        let mut data = read_audio_child(child, MAX_AUDIO_BYTES, OPENING_DECODE_TIMEOUT)?;
+        if data.len() < 44 {
             return Err(invalid("FFmpeg could not decode original OP00 audio"));
         }
         // Streaming WAV headers use unknown lengths. Rewrite lengths to permit exact seeking.
@@ -910,6 +953,32 @@ fn fix_streaming_wav(data: &mut [u8]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn opening_audio_child_enforces_size_exit_and_total_deadline() {
+        use std::{process::{Command, Stdio}, time::{Duration, Instant}};
+        let spawn = |script: &str| Command::new("sh")
+            .args(["-c", script])
+            .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null())
+            .spawn().unwrap();
+        assert_eq!(
+            read_audio_child(spawn("printf wave"), 16, Duration::from_secs(2)).unwrap(),
+            b"wave"
+        );
+        assert_eq!(
+            read_audio_child(spawn("printf wave"), 2, Duration::from_secs(2)).unwrap_err().kind(),
+            io::ErrorKind::InvalidData
+        );
+        assert!(read_audio_child(spawn("exit 3"), 16, Duration::from_secs(2)).is_err());
+        let start = Instant::now();
+        assert_eq!(
+            read_audio_child(spawn("printf wave; exec sleep 30"), 16, Duration::from_millis(200))
+                .unwrap_err().kind(),
+            io::ErrorKind::TimedOut
+        );
+        assert!(start.elapsed() < Duration::from_secs(5));
+    }
 
     #[cfg(unix)]
     fn helper_placeholder(path: &Path, mode: u32) {

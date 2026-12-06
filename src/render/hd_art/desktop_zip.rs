@@ -106,6 +106,16 @@ pub(super) struct Mount {
 }
 
 impl Mount {
+    #[cfg(any(target_os = "macos", test))]
+    pub(super) fn empty() -> Self {
+        Self {
+            selection: Selection::default(),
+            pack: None,
+            accessible: 0,
+            record_error: false,
+        }
+    }
+
     pub fn initial() -> Self {
         #[cfg(target_os = "macos")]
         {

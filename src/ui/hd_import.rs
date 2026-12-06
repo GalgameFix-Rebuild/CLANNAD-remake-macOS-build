@@ -72,10 +72,11 @@ impl Ui {
         let status = hd_art::zip_status();
         let available = hd_art::available();
         let busy = self.hd_import.job.is_some();
+        let restoring = hd_art::restoring();
         let enabled = available && self.settings.hd_art;
         self.labeled_settings_toggle(f, "hd_art", [375., y, 108., 40.],
             if enabled { "开启" } else { "关闭" }, enabled,
-            (!original && !busy).then_some(Action::Setting(SettingChange::HdArt)));
+            (!original && !busy && !restoring).then_some(Action::Setting(SettingChange::HdArt)));
         let has_zips = !status.selected.is_empty();
         self.settings_button(f, "hd_choose_zip", if has_zips { "更换资源包" } else { "选择资源包" },
             [505., y, 145., 40.], Action::HdChoose(false), !busy, false);
@@ -86,11 +87,12 @@ impl Ui {
         }
         // A damaged record has no usable selected paths, but must remain
         // clearable without forcing the player to mount another ZIP first.
-        if has_zips || status.incomplete {
+        if has_zips || status.incomplete || restoring {
             self.settings_button(f, "hd_remove_zip", "移除", [784., y, 72., 40.],
                 Action::HdRemove, !busy, false);
         }
         let summary = if busy { "正在校验…".into() }
+            else if restoring { "正在恢复高清包…".into() }
             else if original { "仅用于重绘美术".into() }
             else if has_zips {
                 format!("{}/{} 个 ZIP · {}", status.accessible, status.selected.len(),
@@ -156,18 +158,22 @@ impl Ui {
             #[cfg(target_os = "macos")]
             Outcome::Cancelled => {}
             Outcome::Selected(Ok(())) => {
-                self.settings.hd_art = true;
-                self.save_settings();
-                self.notify("高清素材已就绪");
+                self.finish_hd_selection(true, "高清素材已就绪");
             }
             Outcome::Removed(Ok(())) => {
-                self.settings.hd_art = false;
-                self.save_settings();
-                self.notify("已取消 ZIP 选择（原文件保留）");
+                self.finish_hd_selection(false, "已取消 ZIP 选择（原文件保留）");
             }
             Outcome::Selected(Err(error)) | Outcome::Removed(Err(error)) => {
                 self.notify(format!("高清素材操作失败：{error}"));
             }
+        }
+    }
+
+    fn finish_hd_selection(&mut self, enabled: bool, message: &str) {
+        self.settings.hd_art = enabled;
+        match self.settings.save(&self.settings_path) {
+            Ok(()) => self.notify(message),
+            Err(error) => self.notify(format!("{message}；本次开关已应用，但设置保存失败：{error}")),
         }
     }
 }
@@ -176,6 +182,20 @@ impl Ui {
 mod tests {
     use super::*;
     use winit::{event::MouseButton, keyboard::{Key, NamedKey}};
+
+    #[test]
+    fn hd_selection_reports_settings_write_failure() {
+        let (mut ui, path) = super::super::tests::temporary_ui("hd-save-failure");
+        // A directory at the intended file path makes replacement fail even
+        // when tests run as a user with elevated filesystem permissions.
+        let blocked = path.join("blocked-settings");
+        std::fs::create_dir_all(&blocked).unwrap();
+        ui.settings_path = blocked;
+        ui.finish_hd_selection(true, "高清素材已就绪");
+        assert!(ui.settings.hd_art);
+        assert!(ui.toast.as_ref().unwrap().0.contains("设置保存失败"));
+        let _ = std::fs::remove_dir_all(path);
+    }
 
     #[test]
     fn hd_help_modal_dismissal_and_input_isolation() {

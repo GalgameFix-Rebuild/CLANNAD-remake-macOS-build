@@ -4,7 +4,7 @@
 
 ## 准备工具与源码
 
-安装 Xcode Command Line Tools、Homebrew、Rust 1.94 或更新版本、Python 3 和 Node.js 18 或更新版本。在已有 fork 检出中切换到待验收的固定提交。以下命令在仓库根目录运行。
+安装 Xcode Command Line Tools、Homebrew、Rust 1.94 或更新版本、Python 3.11 或更新版本（打包使用 tomllib）和 Node.js 18 或更新版本。在已有 fork 检出中切换到待验收的固定提交。以下命令在仓库根目录运行。
 
 ```bash
 test "$(uname -m)" = arm64
@@ -15,6 +15,7 @@ rustc -Vv
 cargo -V
 node -v
 python3 -V
+python3 -c 'import tomllib'
 bash .github/ci/macos-ffmpeg.sh
 ```
 

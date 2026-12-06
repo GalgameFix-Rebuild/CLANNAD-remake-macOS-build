@@ -24,10 +24,54 @@ const PACK_SCALE: u32 = 4;
 const MAX_FILE_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_IMAGE_EDGE: u32 = 8192;
 const MAX_MANIFEST_BYTES: usize = 16 * 1024 * 1024;
-static INSTALLED: LazyLock<RwLock<desktop_zip::Mount>> =
-    LazyLock::new(|| RwLock::new(desktop_zip::Mount::initial()));
+static INSTALLED: LazyLock<RwLock<desktop_zip::Mount>> = LazyLock::new(|| {
+    #[cfg(target_os = "macos")]
+    let mount = desktop_zip::Mount::empty();
+    #[cfg(not(target_os = "macos"))]
+    let mount = desktop_zip::Mount::initial();
+    RwLock::new(mount)
+});
 // Serializes selection changes without blocking render threads during archive reads.
 static SELECTION_CHANGE: Mutex<()> = Mutex::new(());
+#[cfg(target_os = "macos")]
+static RESTORING: AtomicBool = AtomicBool::new(false);
+#[cfg(target_os = "macos")]
+static USER_SELECTION_PUBLISHED: AtomicBool = AtomicBool::new(false);
+
+#[cfg(any(target_os = "macos", test))]
+fn publish_restored(
+    installed: &RwLock<desktop_zip::Mount>,
+    published: &AtomicBool,
+    restored: desktop_zip::Mount,
+) {
+    // Caller holds the selection transaction lock. A successful user action
+    // must take precedence over a slow startup restore.
+    if !published.load(Ordering::Acquire) {
+        *installed.write().unwrap_or_else(|error| error.into_inner()) = restored;
+    }
+}
+
+#[cfg(target_os = "macos")]
+pub(crate) fn start_restore() {
+    RESTORING.store(true, Ordering::Release);
+    if let Err(error) = std::thread::Builder::new().name("hd-startup-restore".into()).spawn(|| {
+        let restored = desktop_zip::Mount::initial();
+        if let Ok(_transaction) = SELECTION_CHANGE.lock() {
+            publish_restored(&INSTALLED, &USER_SELECTION_PUBLISHED, restored);
+        }
+        RESTORING.store(false, Ordering::Release);
+    }) {
+        RESTORING.store(false, Ordering::Release);
+        eprintln!("HD startup restore could not start: {error}");
+    }
+}
+
+pub(crate) fn restoring() -> bool {
+    #[cfg(target_os = "macos")]
+    { RESTORING.load(Ordering::Acquire) }
+    #[cfg(not(target_os = "macos"))]
+    { false }
+}
 
 #[derive(Deserialize)]
 struct Manifest {
@@ -108,6 +152,11 @@ fn publish_selection(next: desktop_zip::Mount) -> Result<()> {
     next.save(&desktop_zip::selection_path()?)?;
     // Only publication takes the render-facing lock, not file reads or fsync.
     *INSTALLED.write().unwrap_or_else(|error| error.into_inner()) = next;
+    #[cfg(target_os = "macos")]
+    {
+        USER_SELECTION_PUBLISHED.store(true, Ordering::Release);
+        RESTORING.store(false, Ordering::Release);
+    }
     Ok(())
 }
 
@@ -416,6 +465,25 @@ mod tests {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn late_startup_restore_cannot_replace_user_selection() {
+        let fixture = Fixture::new();
+        let restored_root = fixture.pack("restored");
+        let chosen_root = fixture.pack("chosen");
+        let installed = RwLock::new(desktop_zip::Mount::empty());
+        let published = AtomicBool::new(false);
+        let mut restored = desktop_zip::Mount::empty();
+        restored.pack = Some(Arc::new(Pack::read(restored_root.clone()).unwrap()));
+        publish_restored(&installed, &published, restored);
+        assert_eq!(installed.read().unwrap().pack.as_ref().unwrap().directory(), restored_root);
+        let mut chosen = desktop_zip::Mount::empty();
+        chosen.pack = Some(Arc::new(Pack::read(chosen_root.clone()).unwrap()));
+        *installed.write().unwrap() = chosen;
+        published.store(true, Ordering::Release);
+        publish_restored(&installed, &published, desktop_zip::Mount::empty());
+        assert_eq!(installed.read().unwrap().pack.as_ref().unwrap().directory(), chosen_root);
     }
 
     #[test]

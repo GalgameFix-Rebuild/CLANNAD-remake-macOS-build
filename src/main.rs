@@ -398,9 +398,6 @@ impl ApplicationHandler for App {
             WindowEvent::CloseRequested => {
                 drop(self.audio_setup.take());
                 self.background_import = Default::default();
-                if !self.smoke && self.ui.view != View::Title {
-                    self.ui.autosave();
-                }
                 events.exit();
             }
             WindowEvent::Resized(size) => {
@@ -640,10 +637,8 @@ impl ApplicationHandler for App {
                                 >().is_some();
                                 // Match normal close autosave rules; inspection
                                 // does not replace the player's continue slot.
-                                if self.external_resource_error && !self.smoke
-                                    && self.ui.view != View::Title
-                                {
-                                    self.ui.autosave();
+                                if self.external_resource_error && !self.smoke {
+                                    self.ui.autosave_on_exit();
                                 }
                             }
                             self.error = Some(format!("{error:#}"));
@@ -712,6 +707,15 @@ impl ApplicationHandler for App {
         }
         events.set_control_flow(ControlFlow::WaitUntil(self.next_frame));
     }
+
+    fn exiting(&mut self, _events: &ActiveEventLoop) {
+        // AppKit's Quit / Cmd+Q can end the event loop without a
+        // CloseRequested event. All ordinary exit paths save here once.
+        // Renderer failures retain their separate recovery policy above.
+        if !self.smoke && self.error.is_none() {
+            self.ui.autosave_on_exit();
+        }
+    }
 }
 impl App {
     fn frame_interval(&self) -> Duration {
@@ -761,6 +765,8 @@ fn main() -> Result<()> {
     if !macos_resources::select_and_configure(&arguments)? {
         return Ok(());
     }
+    #[cfg(target_os = "macos")]
+    render::hd_art::start_restore();
     let smoke = std::env::args().any(|a| a == "--smoke-test");
     anyhow::ensure!(
         !(std::env::args().any(|a| a == "--x11") && std::env::args().any(|a| a == "--wayland")),

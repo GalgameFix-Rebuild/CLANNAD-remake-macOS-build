@@ -87,6 +87,9 @@ jobs:
           bash tools/build.sh test --locked --lib persistence::atomic:: -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake render::hd_art:: -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake hd_help_modal_dismissal_and_input_isolation -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake hd_selection_reports_settings_write_failure -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake exit_autosave_restores_progress_and_preserves_title_and_inspection -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake opening_audio_child_enforces_size_exit_and_total_deadline -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake macos_helper_discovery -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback_real_synthetic_audio -- --ignored --test-threads=1

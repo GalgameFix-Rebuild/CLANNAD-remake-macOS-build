@@ -217,6 +217,13 @@ fn centered(
 }
 
 impl Ui {
+    /// Do not replace progress when leaving the title screen.
+    pub fn autosave_on_exit(&mut self) {
+        if self.view != View::Title {
+            self.autosave();
+        }
+    }
+
     /// Inspection entries must not replace the player's normal continue slot.
     pub fn autosave(&mut self) {
         self.record_read();
@@ -1088,6 +1095,31 @@ mod tests {
         let p =
             std::env::temp_dir().join(format!("clannad-continue-{name}-{}", std::process::id()));
         (Ui::new(p.clone()).unwrap(), p)
+    }
+
+    #[test]
+    fn exit_autosave_restores_progress_and_preserves_title_and_inspection() {
+        let (mut game, path) = ui("exit-autosave");
+        game.autosave_on_exit();
+        assert!(!game.slot(0).exists());
+        game.perform(Action::Start(false));
+        let cues = game.director.tick(10000);
+        game.apply_cues(cues);
+        let expected = game.director.snapshot();
+        game.autosave_on_exit();
+        let normal = std::fs::read(game.slot(0)).unwrap();
+        game.perform(Action::Jump("chapter1.02520".into()));
+        assert!(game.review_mode);
+        game.autosave_on_exit();
+        assert_eq!(normal, std::fs::read(game.slot(0)).unwrap());
+        drop(game);
+        let mut reopened = Ui::new(path.clone()).unwrap();
+        reopened.autosave_on_exit();
+        assert_eq!(normal, std::fs::read(reopened.slot(0)).unwrap());
+        reopened.perform(Action::Continue);
+        assert_eq!(reopened.director.snapshot(), expected);
+        assert!(!reopened.review_mode);
+        std::fs::remove_dir_all(path).unwrap();
     }
 
     #[test]
