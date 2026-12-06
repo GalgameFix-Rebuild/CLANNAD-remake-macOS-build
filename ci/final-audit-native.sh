@@ -23,7 +23,7 @@ sw_vers
 xcrun clang --version
 df -h .
 # Acquire the actual explicitly authorized private input before expensive work.
-python3 "$workflow_root/ci/private-qa-input.py" "$scratch"
+python3 "$workflow_root/ci/private-qa-input.py" "$scratch" | tee "$scratch/private-input-summary.txt"
 unset CLANNAD_PRIVATE_QA_INPUT
 # Compile the already-reviewed WindowServer observation probe without privileged
 # or synthetic input events. The real app must pass the observed native window.
@@ -129,7 +129,7 @@ NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=0 "$scratch/launch-window" "$app" --se
 codesign --verify --strict --deep --verbose=2 "$app"
 echo 'BUNDLE_AUTOMATIC_ROOT_WINDOW_SIGNATURE=PASS'
 # Test the real extracted signed app against the player's own media, not a bundled copy.
-python3 "$workflow_root/ci/private-qa-native.py" "$exe" "$scratch"
+python3 "$workflow_root/ci/private-qa-native.py" "$exe" "$scratch" | tee "$scratch/private-native-summary.txt"
 codesign --verify --strict --deep --verbose=2 "$app"
 
 # No exported files exist before all checks above. No publish configuration.
@@ -148,6 +148,7 @@ mv "$archive" "$delivery_stage/$test_archive"
     printf 'source_sha=%s\nsource_tree=%s\nmode=private-app-only-test\nprivate_native_qa=passed\nphysical_mac_acceptance=pending\n' "$source_sha" "$source_tree" > BUILD-SHA.txt
 )
 cp "$workflow_root/ci/volunteer-test-readme.txt" "$delivery_stage/TEST-README.txt"
+cat "$scratch/private-input-summary.txt" "$scratch/private-native-summary.txt" > "$delivery_stage/QA-RESULT.txt"
 mv "$delivery_stage" "$export_dir"
 delivery_stage=""
 echo 'PERSONAL_TEST_APP_ARTIFACT_READY (original data absent; physical interaction pending)'

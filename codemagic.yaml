@@ -16,6 +16,7 @@ workflows:
       - volunteer-delivery/SHA256SUMS.txt
       - volunteer-delivery/BUILD-SHA.txt
       - volunteer-delivery/TEST-README.txt
+      - volunteer-delivery/QA-RESULT.txt
     # Manual only; authenticated app-only artifacts, no original player data,
     # no external publishing, signing secrets or remote access.
     # A private app-scoped secret group is supplied only by the one-shot API launch.
