@@ -7,7 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-#include <signal.h>
 #include <libproc.h>
 
 static void tick(void) {
@@ -57,7 +56,11 @@ static void summarizeLog(NSString *path, NSString *home) {
     [handle seekToFileOffset:size > 16384 ? size - 16384 : 0];
     NSData *tail = [handle readDataOfLength:16384];
     [handle closeFile];
-    NSString *text = [[NSString alloc] initWithData:tail encoding:NSUTF8StringEncoding];
+    const unsigned char *bytes = tail.bytes;
+    NSUInteger offset = 0;
+    while (offset < tail.length && (bytes[offset] & 0xc0) == 0x80) ++offset;
+    NSData *aligned = [tail subdataWithRange:NSMakeRange(offset, tail.length - offset)];
+    NSString *text = [[NSString alloc] initWithData:aligned encoding:NSUTF8StringEncoding];
     if (!text) return;
     unsigned count = 0;
     for (NSString *line in [text componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
@@ -99,6 +102,10 @@ static int directLaunch(NSURL *executable, NSArray<NSString *> *arguments,
     NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:60.0];
     BOOL observed = NO;
     while (task.running && [deadline timeIntervalSinceNow] > 0) {
+        NSDictionary *attributes = [NSFileManager.defaultManager attributesOfItemAtPath:log error:NULL];
+        if ([attributes[NSFileSize] unsignedLongLongValue] > 1024 * 1024) {
+            fprintf(stderr, "DIRECT_LOG_LIMIT=REACHED\n"); break;
+        }
         if (hasOnscreenWindow(pid)) { observed = YES; break; }
         tick();
     }
@@ -112,14 +119,6 @@ static int directLaunch(NSURL *executable, NSArray<NSString *> *arguments,
     if (wasRunning) {
         [task terminate];
         deadline = [NSDate dateWithTimeIntervalSinceNow:10.0];
-        while (task.running && [deadline timeIntervalSinceNow] > 0) tick();
-    }
-    if (task.running) {
-        // Never signal an unrelated process; exact child handle, PID and executable
-        // have to remain identifiable. A failure is not a successful cleanup.
-        if (!sameExecutable(pid, executable)) return 7;
-        kill(pid, SIGKILL);
-        deadline = [NSDate dateWithTimeIntervalSinceNow:5.0];
         while (task.running && [deadline timeIntervalSinceNow] > 0) tick();
     }
     if (task.running) {
