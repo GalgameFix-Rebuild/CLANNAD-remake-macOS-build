@@ -780,15 +780,12 @@ fn main() -> Result<()> {
     let mut ui = Ui::new(save_dir.clone())?;
     let audio_config = save_dir.join("audio-sources.json");
     let show_audio_setup = arguments.iter().any(|a| a == "--setup-original-audio");
-    // Explicit arguments, existing choices and imports take precedence.
-    // Only first-time portable testing discovers adjacent original data.
+    // A manually supplied option always wins. For a personal portable test
+    // folder, automatically check the adjacent, user-provided original data.
     // Do not change the signed .app or skip any audio availability checks.
     #[cfg(target_os = "macos")]
     let original_directory = original_directory.or_else(|| {
-        if smoke || show_audio_setup
-            || !matches!(audio::setup::remembered(&audio_config), Ok(None))
-            || audio::setup::startup_directory(None).is_some()
-        {
+        if smoke || show_audio_setup {
             return None;
         }
         std::env::current_exe().ok().as_deref()
