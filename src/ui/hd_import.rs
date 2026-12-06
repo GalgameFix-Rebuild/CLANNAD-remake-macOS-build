@@ -83,6 +83,10 @@ impl Ui {
         if has_zips {
             self.settings_button(f, "hd_append_zip", "补充", [705., y, 72., 40.],
                 Action::HdChoose(true), !busy, false);
+        }
+        // A damaged record has no usable selected paths, but must remain
+        // clearable without forcing the player to mount another ZIP first.
+        if has_zips || status.incomplete {
             self.settings_button(f, "hd_remove_zip", "移除", [784., y, 72., 40.],
                 Action::HdRemove, !busy, false);
         }
