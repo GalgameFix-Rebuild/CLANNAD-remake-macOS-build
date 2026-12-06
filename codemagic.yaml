@@ -1,19 +1,6 @@
 workflows:
-  apple-silicon-environment-probe:
-    name: Apple Silicon environment probe (synthetic only)
-    instance_type: mac_mini_m2
-    max_build_duration: 30
-    environment:
-      xcode: 26.6
-      vars:
-        CM_CLONE_DEPTH: "1"
-        CM_RECURSIVE_SUBMODULE_INIT: "false"
-    scripts:
-      - name: Verify native macOS, Metal and local audio capabilities
-        script: bash ci/probe.sh
-    # Manual builds only. No triggering, artifacts, publishing or signing secrets.
-  reviewed-native-check:
-    name: Reviewed native arm64 build and private archive
+  final-native-audit:
+    name: Final Apple Silicon build and private app check
     instance_type: mac_mini_m2
     max_build_duration: 40
     environment:
@@ -22,53 +9,12 @@ workflows:
         CM_CLONE_DEPTH: "1"
         CM_RECURSIVE_SUBMODULE_INIT: "false"
     scripts:
-      - name: Build and validate fixed native source (no upload)
-        script: bash ci/native-check.sh
-    # Manual only; no artifacts, publishing or signing secrets.
-  reviewed-native-window-smoke:
-    name: Native launch and window smoke (no player assets)
-    instance_type: mac_mini_m2
-    max_build_duration: 40
-    environment:
-      xcode: 26.6
-      vars:
-        CM_CLONE_DEPTH: "1"
-        CM_RECURSIVE_SUBMODULE_INIT: "false"
-        NATIVE_RUNTIME_SMOKE: "1"
-    scripts:
-      - name: Build fixed source and observe native startup windows
-        script: bash ci/native-check.sh
-    # Manual only; temporary app, no artifacts/publishing or remote wait.
-  interactive-local-window-check:
-    name: Manual native window acceptance (tester present)
-    instance_type: mac_mini_m2
-    max_build_duration: 40
-    environment:
-      xcode: 26.6
-      vars:
-        CM_CLONE_DEPTH: "1"
-        CM_RECURSIVE_SUBMODULE_INIT: "false"
-        NATIVE_MANUAL_SESSION: "1"
-    scripts:
-      - name: Prepare a private signed app for a present tester
-        script: bash ci/native-check.sh
-    # Manual only. No artifacts/publishing; official temporary SSH/VNC must
-    # be enabled by an authorized present tester, not a scheduled idle job.
-  volunteer-native-test-delivery:
-    name: Controlled Apple Silicon volunteer test archive
-    instance_type: mac_mini_m2
-    max_build_duration: 40
-    environment:
-      xcode: 26.6
-      vars:
-        CM_CLONE_DEPTH: "1"
-        CM_RECURSIVE_SUBMODULE_INIT: "false"
-    scripts:
-      - name: Native bundle resources, helper, and extracted application acceptance
-        script: bash ci/volunteer-native.sh
+      - name: Native build, bundle and extracted app acceptance
+        script: bash ci/final-audit-native.sh
     artifacts:
       - volunteer-delivery/*.zip
       - volunteer-delivery/SHA256SUMS.txt
       - volunteer-delivery/BUILD-SHA.txt
       - volunteer-delivery/TEST-README.txt
-    # Manual only; authenticated build artifacts, no external publishing.
+    # Manual only; authenticated app-only artifacts, no original player data,
+    # no external publishing, signing secrets or remote access.
