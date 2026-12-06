@@ -14,12 +14,29 @@ FONT_NOTICES = [
 parser=argparse.ArgumentParser()
 parser.add_argument('--profile',choices=['release','debug'],default='release')
 parser.add_argument('--signing-config', type=Path, help='local publisher signing.json (never packaged)')
+parser.add_argument('--bundle-resource-root', type=Path,
+                    help='macOS only: explicitly authorized local resources, for personal testing (no publisher signing)')
+parser.add_argument('--bundle-audio-helper', type=Path,
+                    help='macOS arm64 only: prebuilt helper output from packaging/macos/build-audio-helper.sh (local testing)')
 args=parser.parse_args()
-release=metadata()
-identity=signing_identity(args.signing_config) if args.profile=='release' else None
 system=platform.system().lower()
+local_bundle = args.bundle_resource_root is not None or args.bundle_audio_helper is not None
+if local_bundle:
+    if system != 'darwin':
+        parser.error('optional resource/helper bundles are supported on native macOS only')
+    if args.signing_config is not None:
+        parser.error('local resource/helper bundles cannot use publisher signing')
+
+release=metadata()
+identity=signing_identity(args.signing_config) if args.profile=='release' and not local_bundle else None
 arch=native_macos_arch() if system=='darwin' else platform.machine().lower()
 name=f'clannad-remake-v{release.version}-{system}-{arch}'
+if local_bundle:
+    name += '-local'
+    if args.bundle_resource_root is not None:
+        name += '-resources'
+    if args.bundle_audio_helper is not None:
+        name += '-helper'
 output=base/'dist'/name
 if system!='darwin':output.mkdir(parents=True,exist_ok=True)
 package_files=[]
@@ -33,7 +50,15 @@ if system=='darwin':
         dict(CFBundleName='CLANNAD',CFBundleDisplayName='CLANNAD 春日坂道',CFBundleExecutable='clannad-remake',CFBundleIdentifier='org.springhill.clannad-remake',CFBundlePackageType='APPL',CFBundleShortVersionString=release.version,CFBundleVersion=str(release.build),NSHumanReadableCopyright=release.publisher,NSHighResolutionCapable=True),
         [(base/relative, name_) for relative, name_ in FONT_NOTICES],
         expected, system_version, check_package,
-        (lambda archive: sign_archive(archive, identity)) if identity is not None else None)
+        (lambda archive: sign_archive(archive, identity)) if identity is not None else None,
+        resource_root=args.bundle_resource_root,
+        helper_output=args.bundle_audio_helper,
+        helper_recipe=(base/'packaging/macos/build-audio-helper.sh')
+                      if args.bundle_audio_helper is not None else None)
+    if args.bundle_audio_helper is not None:
+        print('Local-only audio helper: nested ad-hoc signature and matching source/license/recipe; no publisher signature')
+    if args.bundle_resource_root is not None:
+        print('Local-only resource bundle: exact external descriptors; no publisher signature')
     print('Verified Mach-O:',expected.arch,'minimum macOS',expected.minimum)
     print('Linked system dependencies:',', '.join(expected.dependencies))
     print('Native package:',output)

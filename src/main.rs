@@ -719,6 +719,14 @@ impl App {
     }
 }
 fn main() -> Result<()> {
+    #[cfg(target_os = "macos")]
+    if std::env::args_os().any(|arg| arg == "--resource-descriptors") {
+        clannad_remake::asset_data::manifest::write_external_inventory(
+            std::io::stdout().lock(),
+            clannad_remake::assets::CHAPTER_ART.iter().map(|art| art.bytes),
+        )?;
+        return Ok(());
+    }
     if std::env::args().any(|arg| arg == "--audio-policy") {
         println!(
             "{{\"schema\":1,\"policy\":\"CLANNAD_AUDIO_POLICY_EXTERNAL_ORIGINAL_V1\",\"original_audio_embedded\":false,\"local_audio_directory\":\"assets/audio\"}}"

@@ -28,6 +28,7 @@ mod music_room;
 mod diagnostics;
 mod fonts;
 mod history;
+mod hd_import;
 mod menu;
 mod original_art;
 mod preferences;
@@ -102,6 +103,9 @@ pub enum Action {
     FontColorPreset([u8; 3]),
     Ignore,
     SettingsTab(usize),
+    HdHelp,
+    HdChoose(bool),
+    HdRemove,
     Setting(settings::SettingChange),
     SelectVoice(usize),
     ScrollVoice(f32),
@@ -206,6 +210,7 @@ pub struct Ui {
     pub settings: Settings,
     settings_path: PathBuf,
     artwork: original_art::Selection,
+    hd_import: hd_import::State,
     settings_tab: usize,
     settings_design: settings_design::State,
     settings_preview_started: Instant,
@@ -322,6 +327,7 @@ impl Ui {
             settings,
             settings_path,
             artwork: Default::default(),
+            hd_import: Default::default(),
             settings_tab: 0,
             settings_design: settings_design::State::default(),
             settings_preview_started: Instant::now(),
@@ -641,6 +647,10 @@ impl Ui {
         }
     }
     pub fn perform(&mut self, action: Action) -> Signal {
+        if self.hd_import.help {
+            if matches!(action, Action::Back) { self.close_hd_help(); }
+            return Signal::None;
+        }
         if !matches!(action, Action::FontSizeInput) { self.finish_font_size_edit(); }
         if self.menu.closing()
             && matches!(
@@ -1005,6 +1015,9 @@ impl Ui {
                 }
             }
             Action::Ignore => {}
+            Action::HdHelp => self.open_hd_help(),
+            Action::HdChoose(append) => self.choose_hd_zips(append),
+            Action::HdRemove => self.remove_hd_zips(),
             Action::SettingsTab(tab) => {
                 self.inputs.edit = None;
                 let tab = tab.min(5);
@@ -1158,6 +1171,7 @@ impl Ui {
         }
     }
     pub fn escape(&mut self) {
+        if self.hd_import.help { self.close_hd_help(); return; }
         if self.view == View::Play {
             self.perform(Action::Open(View::Pause));
         } else if self.view != View::Title {
@@ -1166,6 +1180,7 @@ impl Ui {
     }
     pub fn update(&mut self) {
         self.poll_artwork();
+        self.poll_hd_import();
         let now = Instant::now();
         let micros = now
             .duration_since(self.last_tick)
@@ -1990,6 +2005,7 @@ impl Ui {
         }
         self.draw_settings_overlay(&mut f);
         self.menu_finish_frame(&mut f, menu_start);
+        self.draw_hd_help(&mut f);
         if let Some((message, started)) = &self.toast {
             // System feedback stays above all UI text and outside scene shake.
             toast::draw(&mut f, message, started.elapsed());

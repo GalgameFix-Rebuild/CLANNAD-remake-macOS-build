@@ -1,7 +1,8 @@
 """Build and archive a minimal locally signed macOS application bundle.
 
-The caller supplies its already built executable and plist; this module never
-locates or packages a resource root, signing credentials, or other assets.
+The caller supplies its already built executable and plist. The default app
+contains no external resources. A separately authorized local resource plan
+can be staged before signing; no tree scanning or credential discovery.
 """
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -12,12 +13,23 @@ import re
 import shutil
 import stat
 import subprocess
+import tarfile
 import tempfile
 import zipfile
 
+from bundle_resources import file_digest, read_resource_plan, stage_resources
 
-def build_app(app, source, plist):
-    """Create a fresh, minimal app and seal its contents with ad-hoc signing."""
+
+def _sign(path):
+    subprocess.run(["codesign", "--force", "--sign", "-", str(path)], check=True)
+
+
+def _verify_signature(path):
+    subprocess.run(["codesign", "--verify", "--strict", "--verbose=2", str(path)], check=True)
+
+
+def build_app(app, source, plist, resource_root=None, helper=None):
+    """Create a fresh app and seal its explicit contents with ad-hoc signing."""
     app, source = Path(app), Path(source)
     if plist.get("CFBundlePackageType") != "APPL" or plist.get("CFBundleExecutable") != source.name:
         raise ValueError("Info.plist does not identify the supplied app executable")
@@ -32,18 +44,37 @@ def build_app(app, source, plist):
     info = contents / "Info.plist"
     with info.open("wb") as stream:
         plistlib.dump(plist, stream)
-    # Seal the bundle only after its executable, plist and modes are final.
+    # Query the staged executable itself, not a mutable source path or a
+    # potentially stale sidecar from another Cargo build.
+    resources = (stage_resources(read_resource_plan(binary, resource_root), contents / "Resources")
+                 if resource_root is not None else {})
+    helper_files = []
+    if helper is not None:
+        nested = contents / "Helpers" / "ffmpeg"
+        nested.parent.mkdir()
+        shutil.copyfile(helper.binary, nested)
+        nested.chmod(0o755)
+        if file_digest(nested) != helper.binary_digest:
+            raise ValueError("Staged helper differs from the prebuilt helper")
+        # Sign nested executable code before signing the outer application.
+        _sign(nested)
+        _verify_signature(nested)
+        helper_files.append(nested)
+    # Seal the bundle only after its executable, plist, resources and modes are final.
     # This is local ad-hoc signing, independent of the publisher archive signature.
-    subprocess.run(["codesign", "--force", "--sign", "-", str(app)], check=True)
-    subprocess.run(["codesign", "--verify", "--strict", "--verbose=2", str(app)], check=True)
+    _sign(app)
+    _verify_signature(app)
     seal = contents / "_CodeSignature" / "CodeResources"
-    files = [info, binary, seal]
+    files = [info, binary, seal, *resources, *helper_files]
     if any(p.is_symlink() or not p.is_file() for p in files):
         raise ValueError("Signed app is missing a regular bundle entry or resource seal")
     # Refuse unlisted or stale bundle payloads rather than archive a partially
-    # signed package. Nested helpers will require a separate explicit design.
+    # signed package. The nested helper, if requested, is explicitly enumerated.
     if {p for p in app.rglob("*") if not p.is_dir() or p.is_symlink()} != set(files):
-        raise ValueError("Unexpected file or link in minimal signed app")
+        raise ValueError("Unexpected file or link in signed app")
+    for path, digest in resources.items():
+        if stat.S_IMODE(path.stat().st_mode) != 0o644 or file_digest(path) != digest:
+            raise ValueError("Signed app resource differs from staged source")
     return binary, files
 
 
@@ -166,7 +197,91 @@ def inspect_macho(binary, expected_arch, system_version):
     return MachO(expected_arch, minimum, tuple(dependencies))
 
 
-def verify_extracted_app(archive, app, binary, plist, expected, system_version, files, root):
+# Keep these pins synchronized with the standalone macOS recipe. Its official
+# source archive is also included alongside the helper's LGPL license.
+FFMPEG_ARCHIVE = "ffmpeg-8.1.4.tar.xz"
+FFMPEG_SOURCE_SHA256 = "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac"
+
+
+@dataclass(frozen=True)
+class AudioHelper:
+    binary: Path
+    binary_digest: str  # before local ad-hoc signing
+    expected: MachO
+    notices: tuple
+
+
+def _regular_input(path, max_size=None):
+    metadata = path.lstat()
+    if not stat.S_ISREG(metadata.st_mode) or not metadata.st_size:
+        raise ValueError("Helper input must be a nonempty regular file: " + path.name)
+    if max_size is not None and metadata.st_size > max_size:
+        raise ValueError("Oversized helper metadata: " + path.name)
+    return path
+
+
+def read_audio_helper(output, recipe, expected, system_version):
+    """Inspect a prebuilt native helper and its precise local provenance inputs."""
+    if expected.arch != "arm64":
+        raise ValueError("The optional audio helper currently supports native arm64 only")
+    directory = Path(output).resolve(strict=True)
+    if not directory.is_dir():
+        raise ValueError("Audio helper output is not a directory")
+    binary = _regular_input(directory / "ffmpeg")
+    if not binary.stat().st_mode & stat.S_IXUSR:
+        raise ValueError("Prebuilt helper is not executable")
+    archive_name = _regular_input(directory / "source.name", 256)
+    if archive_name.read_text(encoding="utf-8").strip() != FFMPEG_ARCHIVE:
+        raise ValueError("Unexpected FFmpeg source archive name")
+    archive = _regular_input(directory / FFMPEG_ARCHIVE)
+    if file_digest(archive) != FFMPEG_SOURCE_SHA256:
+        raise ValueError("FFmpeg source archive digest differs from the pinned source")
+    license_ = _regular_input(directory / "COPYING.LGPLv2.1", 256 * 1024)
+    # Read one known file from the pinned source; do not extract the archive.
+    with tarfile.open(archive, "r:xz") as source_tar:
+        member = source_tar.getmember(FFMPEG_ARCHIVE.removesuffix(".tar.xz") + "/COPYING.LGPLv2.1")
+        if not member.isfile() or member.size > 256 * 1024:
+            raise ValueError("Invalid FFmpeg source license entry")
+        with source_tar.extractfile(member) as stream:
+            if stream.read() != license_.read_bytes():
+                raise ValueError("FFmpeg license differs from the source archive")
+    recipe = _regular_input(Path(recipe), 256 * 1024)
+    build_info = _regular_input(directory / "BUILD-INFO.txt", 256 * 1024)
+    # These are necessarily local evidence, not an independent attestation
+    # that the helper was compiled from the source or is authorized to ship.
+    metadata = {}
+    for line in build_info.read_text(encoding="utf-8").splitlines():
+        key, delimiter, value = line.partition("=")
+        if delimiter and key in {"source_archive", "source_sha256", "helper_sha256",
+                                 "deployment_target", "runtime_probe"}:
+            if key in metadata:
+                raise ValueError("Duplicate helper build-info key: " + key)
+            metadata[key] = value
+    digest = file_digest(binary)
+    if (metadata.get("source_archive") != FFMPEG_ARCHIVE
+            or metadata.get("source_sha256") != FFMPEG_SOURCE_SHA256
+            or metadata.get("helper_sha256") != digest
+            or metadata.get("runtime_probe") != "passed"
+            or "deployment_target" not in metadata):
+        raise ValueError("Incomplete or inconsistent helper build-info")
+    helper_expected = inspect_macho(binary, "arm64", system_version)
+    if (_version(helper_expected.minimum) > _version(expected.minimum)
+            or _version(helper_expected.minimum) != _version(metadata["deployment_target"])):
+        raise ValueError("Helper requires a newer macOS version than the app or differs from build-info")
+    if any(not dep.startswith(("/usr/lib/", "/System/Library/Frameworks/"))
+           for dep in helper_expected.dependencies):
+        raise ValueError("Audio helper links outside approved system frameworks")
+    return AudioHelper(binary, digest, helper_expected, (
+        (archive, FFMPEG_ARCHIVE, FFMPEG_SOURCE_SHA256),
+        (license_, "COPYING.LGPLv2.1", file_digest(license_)),
+        (recipe, "build-audio-helper.sh", file_digest(recipe)),
+        (build_info, "BUILD-INFO.txt", file_digest(build_info)),
+        (archive_name, "source.name", file_digest(archive_name)),
+    ))
+
+
+def verify_extracted_app(archive, app, binary, plist, expected, system_version, files, root,
+                         helper=None):
     """Extract only our generated ZIP to private staging and verify without launching."""
     with tempfile.TemporaryDirectory(prefix=".extract-", dir=archive.parent) as temp:
         extracted = Path(temp)
@@ -175,15 +290,32 @@ def verify_extracted_app(archive, app, binary, plist, expected, system_version, 
         binary = extracted / binary.relative_to(root)
         expected_paths = {extracted / path.relative_to(root) for path in files}
         actual_paths = {path for path in extracted.rglob("*") if not path.is_dir() or path.is_symlink()}
-        if actual_paths != expected_paths or any(path.is_symlink() for path in actual_paths):
+        if actual_paths != expected_paths or any(not stat.S_ISREG(path.lstat().st_mode)
+                                                  for path in actual_paths):
             raise ValueError("Extracted ZIP does not match the expected regular files")
+        # Confirm all bytes and modes survived ZIP/extraction, including the
+        # contents of Resources and notices outside the signed app.
+        for source in files:
+            target = extracted / source.relative_to(root)
+            if (stat.S_IMODE(target.stat().st_mode) != stat.S_IMODE(source.stat().st_mode)
+                    or target.stat().st_size != source.stat().st_size
+                    or file_digest(target) != file_digest(source)):
+                raise ValueError("Extracted ZIP bytes or mode differ from staging: " +
+                                 str(source.relative_to(root)))
         if plistlib.loads((app / "Contents/Info.plist").read_bytes()) != plist:
             raise ValueError("Extracted Info.plist differs from staging")
         if stat.S_IMODE(binary.stat().st_mode) != 0o755:
             raise ValueError("Extracted executable mode is not 0755")
         if inspect_macho(binary, expected.arch, system_version) != expected:
             raise ValueError("Extracted Mach-O metadata differs from source")
-        subprocess.run(["codesign", "--verify", "--strict", "--verbose=2", str(app)], check=True)
+        if helper is not None:
+            nested = app / "Contents/Helpers/ffmpeg"
+            if stat.S_IMODE(nested.stat().st_mode) != 0o755:
+                raise ValueError("Extracted audio helper mode is not 0755")
+            if inspect_macho(nested, "arm64", system_version) != helper.expected:
+                raise ValueError("Extracted audio helper Mach-O metadata differs from source")
+            _verify_signature(nested)
+        _verify_signature(app)
 
 
 def _final_paths(output):
@@ -241,8 +373,9 @@ def _publish(staging, output, signed):
 
 
 def package_macos(output, source, app_name, plist, notices, expected, system_version,
-                  package_checker, signer=None):
-    """Stage a minimal app, verify extracted ZIP, sign if requested, then publish locally.
+                  package_checker, signer=None, *, resource_root=None,
+                  helper_output=None, helper_recipe=None):
+    """Stage an app, verify extracted ZIP, sign if requested, then publish locally.
 
     All packaging work lives in a unique private directory on the destination
     filesystem; a failed build or validation leaves the final names untouched.
@@ -251,6 +384,10 @@ def package_macos(output, source, app_name, plist, notices, expected, system_ver
     # module but must never execute macOS-specific paths.
     import fcntl
 
+    if (resource_root is not None or helper_output is not None) and signer is not None:
+        raise ValueError("Local resource/helper bundles cannot be publisher-signed")
+    if (helper_output is None) != (helper_recipe is None):
+        raise ValueError("Specify both a prebuilt audio helper output and its recipe")
     output, source = Path(output), Path(source)
     output.parent.mkdir(parents=True, exist_ok=True)
     # Keep one durable lock inode for cooperating local packagers.
@@ -263,7 +400,21 @@ def package_macos(output, source, app_name, plist, notices, expected, system_ver
             stage_output.mkdir()
             app = stage_output / app_name
             plist = dict(plist, LSMinimumSystemVersion=expected.minimum)
-            binary, files = build_app(app, source, plist)
+            helper = (read_audio_helper(helper_output, helper_recipe, expected, system_version)
+                      if helper_output is not None else None)
+            binary, files = build_app(app, source, plist, resource_root, helper)
+            if helper is not None:
+                nested = app / "Contents/Helpers/ffmpeg"
+                if inspect_macho(nested, "arm64", system_version) != helper.expected:
+                    raise ValueError("Staged audio helper Mach-O metadata differs from source")
+                for origin, name, digest in helper.notices:
+                    destination = stage_output / "licenses/ffmpeg" / name
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(origin, destination)
+                    destination.chmod(0o644)
+                    if file_digest(destination) != digest:
+                        raise ValueError("Copied helper notice differs from source: " + name)
+                    files.append(destination)
             if inspect_macho(binary, expected.arch, system_version) != expected:
                 raise ValueError("Staged Mach-O metadata differs from source")
             for origin, relative in notices:
@@ -280,7 +431,8 @@ def package_macos(output, source, app_name, plist, notices, expected, system_ver
             package_checker(stage_output)
             archive = staging / (output.name + ".zip")
             write_zip(archive, stage_output, files, binary)
-            verify_extracted_app(archive, app, binary, plist, expected, system_version, files, staging)
+            verify_extracted_app(archive, app, binary, plist, expected, system_version,
+                                 files, staging, helper)
             if signer is not None:
                 signer(archive)
             result = _publish(staging, output, signer is not None)

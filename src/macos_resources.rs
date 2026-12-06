@@ -115,6 +115,8 @@ pub fn select_and_configure(arguments: &[OsString]) -> Result<bool> {
             Ok(Some(path)) => match validate(&path) {
                 Ok(root) => {
                     root.activate()?;
+                    // Technical startup evidence without exposing a local path.
+                    eprintln!("MACOS_RESOURCE_ROOT_SOURCE=bundle");
                     return Ok(true);
                 }
                 Err(error) => previous_error = Some(format!("{error:#}")),

@@ -2,6 +2,8 @@
 mod store;
 #[cfg(any(target_os = "macos", test))]
 pub mod onboarding;
+#[cfg(any(target_os = "macos", test))]
+pub mod manifest;
 
 use std::{borrow::Cow, io, path::Path, sync::OnceLock};
 use store::{Descriptor, Store};

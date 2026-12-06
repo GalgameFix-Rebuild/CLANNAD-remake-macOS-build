@@ -47,7 +47,11 @@ impl Ui {
                     return Signal::None;
                 }
                 if !crate::render::hd_art::available() {
-                    self.notify("请到游戏发布页下载高清素材包，解压到 assets 后重启游戏");
+                    if cfg!(target_os = "macos") {
+                        self.notify("请下载官方高清素材 ZIP，再点击选择资源包");
+                    } else {
+                        self.notify("请到游戏发布页下载高清素材包，解压到 assets 后重启游戏");
+                    }
                     return Signal::None;
                 }
                 self.settings.hd_art = !self.settings.hd_art;
@@ -202,7 +206,7 @@ impl Ui {
     }
 
     pub fn wheel(&mut self, y: f32) -> Signal {
-        if y == 0. {
+        if self.hd_import.help || y == 0. {
             return Signal::None;
         }
         if self.view == View::Timeline {

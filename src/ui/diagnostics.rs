@@ -106,6 +106,7 @@ impl Ui {
     }
 
     pub fn mouse_pressed(&mut self, button: MouseButton) {
+        if self.hd_import.help { return; }
         if self.is_fast_forwarding() {
             self.stop_skipping();
             self.inputs.skip_clicks.insert(button);
@@ -160,6 +161,10 @@ impl Ui {
         artwork: &[PresentedArtwork],
         output: &mut impl Write,
     ) -> Signal {
+        if self.hd_import.help {
+            if button == MouseButton::Left { self.hd_help_click(); }
+            return Signal::None;
+        }
         let skip_click = self.inputs.skip_clicks.remove(&button);
         if !skip_click && button == MouseButton::Left && self.view == View::Timeline && self.timeline.release() {
             return Signal::None;

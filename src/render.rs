@@ -35,7 +35,8 @@ pub const CG_THUMBNAILS_TEXTURE: usize = TITLE_LIGHTS_TEXTURE + 1;
 pub const ACHIEVEMENT_ICONS_TEXTURE: usize = CG_THUMBNAILS_TEXTURE + 1;
 pub const TIMELINE_NAV_TEXTURE: usize = ACHIEVEMENT_ICONS_TEXTURE + 1;
 pub const UI_ICONS_TEXTURE: usize = TIMELINE_NAV_TEXTURE + 3;
-pub const TV_ENDING_TEXTURE: usize = UI_ICONS_TEXTURE + 1;
+pub const HD_HELP_TEXTURE: usize = UI_ICONS_TEXTURE + 1;
+pub const TV_ENDING_TEXTURE: usize = HD_HELP_TEXTURE + 1;
 #[derive(Clone, Copy)]
 pub enum UiIcon {
     ChevronDown = 2,
@@ -618,6 +619,11 @@ impl Renderer {
             None, None, None, // Three navigation maps, rasterized from the story layout on demand.
             Some(AssetData::Embedded(include_bytes!("../assets/ui/icons/controls.png").as_slice())),
         ]);
+        debug_assert_eq!(texture_bytes.len(), HD_HELP_TEXTURE);
+        #[cfg(any(target_os = "macos", test))]
+        texture_bytes.push(Some(AssetData::Embedded(include_bytes!("../assets/ui/help/hd-zip-install-guide.png"))));
+        #[cfg(not(any(target_os = "macos", test)))]
+        texture_bytes.push(None);
         debug_assert_eq!(texture_bytes.len(), TV_ENDING_TEXTURE);
         texture_bytes.extend(clannad_remake::movies::TV_FILM.pictures.iter().copied().map(|bytes| Some(AssetData::Embedded(bytes))));
         let textures = textures::TextureCache::new(layout, sampler, texture_bytes, hd_sources)?;

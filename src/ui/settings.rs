@@ -243,7 +243,9 @@ impl Ui {
             );
         }
         Self::settings_label(f, "hd_art_label", "高清素材", row_y(2));
-        if original {
+        if cfg!(target_os = "macos") {
+            self.draw_hd_import_controls(f, row_y(2), original);
+        } else if original {
             f.text.last_mut().unwrap().color = MUTED;
             let enabled = crate::render::hd_art::available() && self.settings.hd_art;
             self.labeled_settings_toggle(

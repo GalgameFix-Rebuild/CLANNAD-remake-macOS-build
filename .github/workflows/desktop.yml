@@ -85,7 +85,8 @@ jobs:
           bash tools/build.sh test --locked --lib asset_data:: -- --test-threads=1
           bash tools/build.sh test --locked --lib resource_image:: -- --test-threads=1
           bash tools/build.sh test --locked --lib persistence::atomic:: -- --test-threads=1
-          bash tools/build.sh test --locked --bin clannad-remake render::hd_art::tests:: -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake render::hd_art:: -- --test-threads=1
+          bash tools/build.sh test --locked --bin clannad-remake hd_help_modal_dismissal_and_input_isolation -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake macos_helper_discovery -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback -- --test-threads=1
           bash tools/build.sh test --locked --bin clannad-remake ffmpeg_fallback_real_synthetic_audio -- --ignored --test-threads=1
