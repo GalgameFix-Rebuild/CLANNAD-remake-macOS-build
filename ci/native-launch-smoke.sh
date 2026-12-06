@@ -41,7 +41,7 @@ test -x "$helper"
 # Use only the fixed fork checkout as the resource directory; no original audio.
 # This observes two WindowServer metadata samples, not the rendered contents.
 echo 'STARTUP_WITH_FIXED_ROOT'
-"$helper" "$app" --resource-root "$repo" --setup-original-audio
+NATIVE_PROCESS_ONLY=0 "$helper" "$app" --resource-root "$repo" --setup-original-audio
 # Re-selection first shows a system-owned notification; PID window attribution
 # is not reliable. Observe only process liveness, not the chooser or content.
 echo 'STARTUP_WITHOUT_RESOURCE_ROOT'

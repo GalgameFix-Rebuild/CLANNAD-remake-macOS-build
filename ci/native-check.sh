@@ -39,7 +39,7 @@ PLIST
     xcrun clang -arch arm64 -fobjc-arc -Wall -Wextra -framework Cocoa \
         "$workflow_root/ci/window-fixture.m" -o "$fixture/Contents/MacOS/window-fixture"
     codesign --force --sign - "$fixture"
-    "$NATIVE_WINDOW_HELPER" "$fixture" "$NATIVE_SMOKE_HOME"
+    NATIVE_PROCESS_ONLY=0 "$NATIVE_WINDOW_HELPER" "$fixture" "$NATIVE_SMOKE_HOME"
     echo 'SYNTHETIC_WINDOW_PREFLIGHT=PASS'
 fi
 # Fetch exactly the reviewed source from this same public fork; materialize
