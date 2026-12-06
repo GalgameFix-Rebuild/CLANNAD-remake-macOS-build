@@ -1,0 +1,14 @@
+workflows:
+  apple-silicon-environment-probe:
+    name: Apple Silicon environment probe (synthetic only)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: 26.6
+      vars:
+        CM_CLONE_DEPTH: "1"
+        CM_RECURSIVE_SUBMODULE_INIT: "false"
+    scripts:
+      - name: Verify native macOS, Metal and local audio capabilities
+        script: bash ci/probe.sh
+    # Manual builds only. No triggering, artifacts, publishing or signing secrets.
