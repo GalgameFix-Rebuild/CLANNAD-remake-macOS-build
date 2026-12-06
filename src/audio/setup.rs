@@ -88,19 +88,6 @@ fn requirements() -> Vec<Required> {
 
 const INDEX_FILE: &str = "audio-validation-v1.json";
 
-/// A portable private test folder can keep the player's own original data
-/// beside the signed app. This is only a discovery hint: every resource still
-/// goes through the ordinary startup verifier, and no files are copied.
-#[cfg(any(target_os = "macos", test))]
-pub(crate) fn adjacent_original_directory(executable: &Path) -> Option<PathBuf> {
-    let macos = executable.parent().filter(|path| path.ends_with("MacOS"))?;
-    let contents = macos.parent().filter(|path| path.ends_with("Contents"))?;
-    let app = contents.parent().filter(|path| path.extension() == Some(std::ffi::OsStr::new("app")))?;
-    let root = app.parent()?.join("OriginalData");
-    fs::symlink_metadata(&root).ok().filter(|metadata| metadata.is_dir())?;
-    root.canonicalize().ok()
-}
-
 pub fn startup_directory(saved: Option<PathBuf>) -> Option<PathBuf> {
     if saved
         .as_ref()
@@ -850,26 +837,6 @@ fn steam_installs(cancel: &AtomicBool) -> Result<Vec<PathBuf>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test]
-    fn adjacent_original_directory_requires_real_app_and_user_data_folder() {
-        let root = std::env::temp_dir().join(format!("clannad-adjacent-original-{}", std::process::id()));
-        let exe = root.join("Example Game.app/Contents/MacOS/program");
-        fs::create_dir_all(exe.parent().unwrap()).unwrap();
-        assert!(adjacent_original_directory(&exe).is_none());
-        let data = root.join("OriginalData");
-        fs::create_dir(&data).unwrap();
-        assert_eq!(adjacent_original_directory(&exe), Some(data.canonicalize().unwrap()));
-        assert!(adjacent_original_directory(&root.join("program")).is_none());
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::symlink;
-            fs::remove_dir(&data).unwrap();
-            symlink(root.join("Example Game.app"), &data).unwrap();
-            assert!(adjacent_original_directory(&exe).is_none());
-        }
-        fs::remove_dir_all(root).unwrap();
-    }
-
     #[test]
     fn paths_preserve_unicode_spaces_and_are_not_shell_commands() {
         assert_eq!(
