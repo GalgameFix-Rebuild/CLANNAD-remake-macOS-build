@@ -1,5 +1,5 @@
 workflows:
-  final-native-audit:
+  final-native-audit-retry:
     name: Final Apple Silicon private resource compatibility check
     instance_type: mac_mini_m2
     max_build_duration: 50

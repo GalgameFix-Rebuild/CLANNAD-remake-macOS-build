@@ -51,7 +51,12 @@ if __name__ == '__main__':
         sys.exit(1)
     if not run(exe, scratch, 'ORIGINAL_AUDIO', ['--check-original-audio', *arg], 480, ['original_audio result=passed']):
         sys.exit(1)
-    if not run(exe, scratch, 'RUNTIME_SMOKE', ['--smoke-test','--setup-original-audio', *arg], 180,
+    # macOS smoke tests deliberately require an explicit standard resource
+    # root; the two preceding native window probes already cover automatic
+    # bundle discovery without this test-only option.
+    resources = exe.parent.parent / 'Resources'
+    assert resources.is_dir()
+    if not run(exe, scratch, 'RUNTIME_SMOKE', ['--smoke-test','--setup-original-audio', '--resource-root', str(resources), *arg], 180,
                ['SMOKE_AUDIO_SETUP_CARD_PRESENTED','SMOKE_AUDIO_SETUP_OK','SMOKE_OK','audio=true']):
         sys.exit(1)
     print('PRIVATE_NATIVE_VALIDATION=PASS (automated path-entry and save/load; Finder gestures and physical Mac pending)')
