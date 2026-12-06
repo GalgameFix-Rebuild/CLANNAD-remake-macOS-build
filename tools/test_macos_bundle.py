@@ -74,6 +74,11 @@ class InventoryTests(unittest.TestCase):
             inventory(("data/a", 3), ("data/a/b", 3)),
             inventory(("data/a/b", 3), ("data/a", 3)),
             inventory(("assets/AUDIO/original.ogg", 3)),
+            inventory(("assets/other/example.NWA", 3)),
+            inventory(("data/example.ovk", 3)),
+            inventory(("data/example.G00", 3)),
+            inventory(("data/example.omv", 3)),
+            inventory(("data/example.WMV", 3)),
         ]:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 parse_inventory(raw)

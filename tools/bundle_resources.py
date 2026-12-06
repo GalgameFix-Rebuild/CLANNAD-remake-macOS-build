@@ -16,6 +16,7 @@ import unicodedata
 
 MAX_RESOURCE_BYTES = 64 * 1024 * 1024
 CHUNK_BYTES = 1024 * 1024
+ORIGINAL_FORMATS = {".nwa", ".ovk", ".g00", ".omv", ".wmv"}
 
 
 @dataclass(frozen=True)
@@ -64,6 +65,8 @@ def parse_inventory(raw):
         # audio policy by nesting its files in Contents/Resources.
         if [part.casefold() for part in parts[:2]] == ["assets", "audio"]:
             raise ValueError("Original audio must remain outside the bundle")
+        if Path(relative).suffix.casefold() in ORIGINAL_FORMATS:
+            raise ValueError("Original game resource formats must remain outside the bundle")
         if type(length) != int or not 0 <= length <= MAX_RESOURCE_BYTES:
             raise ValueError("Invalid external resource length: " + relative)
         for end in range(1, len(parts) + 1):
