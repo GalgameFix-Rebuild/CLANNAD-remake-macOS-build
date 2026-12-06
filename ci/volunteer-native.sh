@@ -10,7 +10,12 @@ source_sha=3582f4e32a8f5c2f0facbed73a11a89a00d004fc
 source_tree=ce6d331e28b2c6a172908cebff4a0dae12c0fcd2
 workflow_root="$(cd "$(dirname "$0")/.." && pwd -P)"
 scratch=$(mktemp -d)
-trap 'rm -rf -- "$scratch"' EXIT
+delivery_stage=""
+cleanup() {
+    rm -rf -- "$scratch"
+    if [[ -n "$delivery_stage" ]]; then rm -rf -- "$delivery_stage"; fi
+}
+trap cleanup EXIT
 export GIT_TERMINAL_PROMPT=0
 printf 'Workflow revision: %s\nSource revision: %s\n' "$(git -C "$workflow_root" rev-parse HEAD)" "$source_sha"
 sw_vers
@@ -125,17 +130,18 @@ echo 'BUNDLE_AUTOMATIC_ROOT_WINDOW_SIGNATURE=PASS'
 # controlled volunteer testing; do not generate/share public download URLs.
 export_dir="$workflow_root/volunteer-delivery"
 test ! -e "$export_dir"
-mkdir "$scratch/delivery"
+delivery_stage=$(mktemp -d "$workflow_root/.volunteer-delivery.XXXXXX")
 test_archive="CLANNAD-macOS-ARM64-test-${source_sha:0:8}.zip"
-mv "$archive" "$scratch/delivery/$test_archive"
+mv "$archive" "$delivery_stage/$test_archive"
 (
-    cd "$scratch/delivery"
+    cd "$delivery_stage"
     shasum -a 256 "$test_archive" > SHA256SUMS.txt
     ls -lh "$test_archive"
     cat SHA256SUMS.txt
     printf 'source_sha=%s\nsource_tree=%s\nmode=controlled-volunteer-test\nphysical_mac_acceptance=pending\n' "$source_sha" "$source_tree" > BUILD-SHA.txt
 )
-cp "$workflow_root/ci/volunteer-test-readme.txt" "$scratch/delivery/TEST-README.txt"
-mv "$scratch/delivery" "$export_dir"
+cp "$workflow_root/ci/volunteer-test-readme.txt" "$delivery_stage/TEST-README.txt"
+mv "$delivery_stage" "$export_dir"
+delivery_stage=""
 echo 'VOLUNTEER_TEST_ARTIFACT_READY (not a formal release; physical interaction pending)'
 df -h .
