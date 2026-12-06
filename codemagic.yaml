@@ -54,3 +54,21 @@ workflows:
         script: bash ci/native-check.sh
     # Manual only. No artifacts/publishing; official temporary SSH/VNC must
     # be enabled by an authorized present tester, not a scheduled idle job.
+  volunteer-native-test-delivery:
+    name: Controlled Apple Silicon volunteer test archive
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: 26.6
+      vars:
+        CM_CLONE_DEPTH: "1"
+        CM_RECURSIVE_SUBMODULE_INIT: "false"
+    scripts:
+      - name: Native bundle resources, helper, and extracted application acceptance
+        script: bash ci/volunteer-native.sh
+    artifacts:
+      - volunteer-delivery/*.zip
+      - volunteer-delivery/SHA256SUMS.txt
+      - volunteer-delivery/BUILD-SHA.txt
+      - volunteer-delivery/TEST-README.txt
+    # Manual only; authenticated build artifacts, no external publishing.

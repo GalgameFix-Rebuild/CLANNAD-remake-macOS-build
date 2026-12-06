@@ -64,7 +64,7 @@ static void summarizeLog(NSString *path, NSString *home) {
     if (!text) return;
     unsigned count = 0;
     for (NSString *line in [text componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
-        if (![line hasPrefix:@"Renderer:"] && ![line hasPrefix:@"Error:"] &&
+        if (![line hasPrefix:@"Renderer:"] && ![line hasPrefix:@"MACOS_RESOURCE_ROOT_SOURCE="] && ![line hasPrefix:@"Error:"] &&
             ![line hasPrefix:@"dyld"] && ![line hasPrefix:@"thread 'main' panicked"] &&
             ![line hasPrefix:@"Caused by:"]) continue;
         NSString *trimmed = [line stringByReplacingOccurrencesOfString:home withString:@"<private-home>"];
