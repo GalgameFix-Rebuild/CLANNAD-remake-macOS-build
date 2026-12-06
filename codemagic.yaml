@@ -15,7 +15,7 @@ workflows:
   reviewed-native-check:
     name: Reviewed native arm64 build and private archive
     instance_type: mac_mini_m2
-    max_build_duration: 60
+    max_build_duration: 40
     environment:
       xcode: 26.6
       vars:
