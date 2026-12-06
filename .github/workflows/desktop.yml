@@ -59,6 +59,11 @@ jobs:
       - name: Verify public audio distribution policy
         run: python tools/verify_audio_policy.py --source .
       - run: python tools/export_timeline.py --check
+      - name: Verify external resource descriptor alias compatibility
+        if: runner.os == 'Linux'
+        run: |
+          rustc --edition 2024 --test build_support/resource_descriptor.rs -o "$RUNNER_TEMP/resource-descriptor-tests"
+          "$RUNNER_TEMP/resource-descriptor-tests"
       - name: Verify macOS ZIP helper with synthetic fixtures on Linux
         if: runner.os == 'Linux'
         run: |

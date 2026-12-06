@@ -5,6 +5,9 @@ use std::{
     process::Command,
 };
 
+#[path = "build_support/resource_descriptor.rs"]
+mod resource_descriptor;
+
 /// Keep native Linux asset bytes out of Rust/LLVM's constant evaluator.
 /// They remain read-only data in the executable, with the same slice API.
 struct EmbeddedBytes {
@@ -282,11 +285,23 @@ fn main() {
     // On macOS, only the descriptor enters the executable. An authorized
     // local resource root supplies the payload later; no asset pack is made.
     let external_art = env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos");
+    let canonical_base = external_art.then(|| base.canonicalize().expect("source checkout root"));
+    println!("cargo:rerun-if-changed=build_support/resource_descriptor.rs");
     for (i, file) in arts.iter().enumerate() {
         println!("cargo:rerun-if-changed={}", file.display());
+        // The source checkout contains internal symlink aliases. Emit the
+        // canonical regular target, not the alias, to match the strict runtime
+        // resource store; never resolve a target outside the source root.
+        let external = canonical_base.as_ref().map(|root| {
+            let descriptor = resource_descriptor::external_descriptor(root, file)
+                .unwrap_or_else(|error| panic!("external resource descriptor {}: {error}", file.display()));
+            println!("cargo:rerun-if-changed={}", descriptor.canonical.display());
+            descriptor
+        });
+        let read_path = external.as_ref().map_or(file.as_path(), |d| d.canonical.as_path());
         let mut bytes = [0u8; 24];
         use std::io::Read;
-        fs::File::open(file).unwrap().read_exact(&mut bytes).unwrap();
+        fs::File::open(read_path).unwrap().read_exact(&mut bytes).unwrap();
         assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
         let width = u32::from_be_bytes(bytes[16..20].try_into().unwrap());
         let height = u32::from_be_bytes(bytes[20..24].try_into().unwrap());
@@ -312,9 +327,10 @@ fn main() {
         } else {
             [0., 0., 1280., 720.]
         };
-        let data = if external_art {
-            let length = fs::metadata(file).unwrap().len();
-            format!("crate::asset_data::AssetData::External {{ relative: {path:?}, length: {length} }}")
+        let data = if let Some(descriptor) = &external {
+            let relative = &descriptor.relative;
+            let length = descriptor.length;
+            format!("crate::asset_data::AssetData::External {{ relative: {relative:?}, length: {length} }}")
         } else {
             format!("crate::asset_data::AssetData::Embedded({})", embedded.slice(file))
         };
