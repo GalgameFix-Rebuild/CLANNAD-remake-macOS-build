@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Manual, private personal-test app build. No formal release, signing secrets,
-# player-owned original-game material, public posting, or external publishing.
+# public posting or external publishing. Player-owned data is a temporary
+# input only, outside the app and artifact directories.
 # Export only the exact verified test archive after every native check passes.
 set -euo pipefail
 umask 077
@@ -21,6 +22,9 @@ printf 'Workflow revision: %s\nSource revision: %s\n' "$(git -C "$workflow_root"
 sw_vers
 xcrun clang --version
 df -h .
+# Acquire the actual explicitly authorized private input before expensive work.
+python3 "$workflow_root/ci/private-qa-input.py" "$scratch"
+unset CLANNAD_PRIVATE_QA_INPUT
 # Compile the already-reviewed WindowServer observation probe without privileged
 # or synthetic input events. The real app must pass the observed native window.
 xcrun clang -arch arm64 -fobjc-arc -Wall -Wextra -framework Cocoa -framework CoreGraphics \
@@ -124,6 +128,9 @@ grep -F 'DIRECT_TECHNICAL_LOG: Renderer:' "$scratch/direct-evidence.log"
 NATIVE_DIRECT_CHILD=0 NATIVE_PROCESS_ONLY=0 "$scratch/launch-window" "$app" --setup-original-audio
 codesign --verify --strict --deep --verbose=2 "$app"
 echo 'BUNDLE_AUTOMATIC_ROOT_WINDOW_SIGNATURE=PASS'
+# Test the real extracted signed app against the player's own media, not a bundled copy.
+python3 "$workflow_root/ci/private-qa-native.py" "$exe" "$scratch"
+codesign --verify --strict --deep --verbose=2 "$app"
 
 # No exported files exist before all checks above. No publish configuration.
 # The user can download the authenticated Codemagic build artifact and arrange
@@ -138,7 +145,7 @@ mv "$archive" "$delivery_stage/$test_archive"
     shasum -a 256 "$test_archive" > SHA256SUMS.txt
     ls -lh "$test_archive"
     cat SHA256SUMS.txt
-    printf 'source_sha=%s\nsource_tree=%s\nmode=private-app-only-test\nphysical_mac_acceptance=pending\n' "$source_sha" "$source_tree" > BUILD-SHA.txt
+    printf 'source_sha=%s\nsource_tree=%s\nmode=private-app-only-test\nprivate_native_qa=passed\nphysical_mac_acceptance=pending\n' "$source_sha" "$source_tree" > BUILD-SHA.txt
 )
 cp "$workflow_root/ci/volunteer-test-readme.txt" "$delivery_stage/TEST-README.txt"
 mv "$delivery_stage" "$export_dir"
